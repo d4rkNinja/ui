@@ -1,4 +1,10 @@
-import { useLayoutEffect, useRef, type RefObject } from "react"
+import {
+  useCallback,
+  useLayoutEffect,
+  useRef,
+  useSyncExternalStore,
+  type RefObject,
+} from "react"
 
 /** Embla's duration is a spring attraction coefficient, not milliseconds.
  * Native gesture primitives keep ownership of pointer velocity. */
@@ -113,6 +119,186 @@ export function bindActionText(label: HTMLSpanElement | null) {
     target.removeEventListener("pointerdown", press)
     target.removeEventListener("keydown", press)
   }
+}
+
+// Expand a sheet or tray from its trigger rect, then release. The WAAPI
+// layer owns only the independent transform properties while the placement
+// slide keeps its own transition, so exit presence, Vaul drag, focus traps
+// and scroll lock keep their existing owners. Reduced motion and keyboard
+// focus stay instant.
+type Rect = { x: number; y: number; width: number; height: number }
+// Prefer the entering surface when exit presence still holds the closing
+// one. Rapid reversal briefly mounts two panels; the morph belongs on the
+// open one, never the dismissed twin.
+function findPanel(target: "side" | "tray"): HTMLElement | null {
+  const nodes = Array.from(
+    document.querySelectorAll<HTMLElement>(
+      target === "side" ? ".am-panel.side" : ".am-tray"
+    )
+  )
+  if (!nodes.length) return null
+  const visible = nodes.filter((node) => node.getClientRects().length > 0)
+  const open = visible.filter(
+    (node) => node.getAttribute("data-state") !== "closed"
+  )
+  return open[open.length - 1] ?? visible[visible.length - 1] ?? null
+}
+export function useExpandableSheet(
+  target: "side" | "tray"
+): ((trigger: HTMLElement | null) => void) | undefined {
+  // Keep SSR and reduced-motion trees identical to the current markup.
+  // The morph only attaches to pointer activation on the client.
+  const reduce = useSyncExternalStore(
+    (refresh) => {
+      const media = matchMedia(motion.reduced)
+      media.addEventListener("change", refresh)
+      return () => media.removeEventListener("change", refresh)
+    },
+    () => matchMedia(motion.reduced).matches,
+    () => true
+  )
+  const pending = useRef<{
+    key: object
+    origin: Rect
+    cancel: () => void
+  } | null>(null)
+  useLayoutEffect(
+    () => () => {
+      // Never leave a captured trigger waiting after unmount. The placement
+      // transition owns the surface when the morph has nowhere to release.
+      pending.current?.cancel()
+      pending.current = null
+    },
+    []
+  )
+  const play = useCallback(
+    (panel: HTMLElement, from: Rect, anchor: HTMLElement) => {
+      const to = panel.getBoundingClientRect()
+      if (!to.width || !to.height) return false
+      const style = getComputedStyle(panel)
+      const duration = milliseconds(style, "--edge-time")
+      // Never cover the placement transition or the focus ring. The morph
+      // composites above the settling slide, then hands back to the layer.
+      if (
+        !duration ||
+        matchMedia(motion.reduced).matches ||
+        document.activeElement?.matches(":focus-visible") ||
+        !anchor.isConnected
+      )
+        return false
+      const easing = style.getPropertyValue("--ease-edge").trim()
+      // Anchor the morph at the trigger edge so the sheet grows out of its
+      // source. Center origins read as zooms; matching edges read as shared
+      // geometry moving into place.
+      const edge = target === "side" ? "right center" : "center bottom"
+      const keep = morphPanel(panel, from, to, duration, easing, edge)
+      if (!keep) return false
+      keep.finished.then(
+        () => pending.current?.cancel(),
+        () => pending.current?.cancel()
+      )
+      return true
+    },
+    [target]
+  )
+  const capture = useCallback(
+    (trigger: HTMLElement | null) => {
+      if (reduce || !trigger || !trigger.isConnected) return
+      // The trigger commits before the portal exists, so the portal
+      // stylesheet is still cold. Read only the trigger rect here and defer
+      // every panel measurement until the portaled surface mounts.
+      const box = trigger.getBoundingClientRect()
+      if (!box.width || !box.height) return
+      pending.current?.cancel()
+      // Wait two frames so the placement transition commits before the morph
+      // samples it. One frame can still catch the panel at its off-canvas
+      // origin, which would double-count the entrance slide.
+      const key = {}
+      let first = 0
+      let second = 0
+      const cancel = () => {
+        if (pending.current?.key === key) pending.current = null
+        cancelAnimationFrame(first)
+        cancelAnimationFrame(second)
+        window.removeEventListener("resize", cancel)
+      }
+      pending.current = {
+        key,
+        origin: {
+          x: box.left + box.width / 2,
+          y: box.top + box.height / 2,
+          width: Math.max(box.width, 1),
+          height: Math.max(box.height, 1),
+        },
+        cancel,
+      }
+      first = requestAnimationFrame(() => {
+        second = requestAnimationFrame(() => {
+          // Bail when closed before paint, reduced mid-gesture, or unmounted.
+          const wait = pending.current
+          if (!wait || wait.key !== key || !trigger.isConnected) {
+            if (pending.current?.key === key) cancel()
+            return
+          }
+          const panel = findPanel(target)
+          if (!panel || !trigger.isConnected) {
+            cancel()
+            return
+          }
+          // A resize mid-morph invalidates the captured delta. Release the
+          // pending origin and let the placement transition own the surface
+          // instead of sliding from a stale frame.
+          window.addEventListener("resize", cancel, { once: true })
+          if (!play(panel, wait.origin, trigger)) cancel()
+        })
+      })
+    },
+    [play, reduce, target]
+  )
+  if (reduce) return undefined
+  return capture
+}
+function morphPanel(
+  panel: HTMLElement,
+  from: Rect,
+  to: DOMRect,
+  duration: number,
+  easing: string,
+  edge: string
+) {
+  // Skip degenerate rects rather than inverting or dividing by zero.
+  if (!from.width || !from.height || !to.width || !to.height) return
+  const scaleX = from.width / to.width
+  const scaleY = from.height / to.height
+  if (!isFinite(scaleX) || !isFinite(scaleY)) return
+  // Own only the independent CSS properties so the placement transform
+  // transition is never paused. A paused transition would drop its
+  // transitionrun/transitionend bookkeeping, and pausing a swipe-driven
+  // Vaul gesture would fight the pointer. The morph adds above the settling
+  // slide, then hands back to the layer when it finishes.
+  const dx = from.x - (to.left + to.width / 2)
+  const dy = from.y - (to.top + to.height / 2)
+  const wilt = edge === "right center" ? "rotateY(-14deg)" : "rotateX(12deg)"
+  const animation = panel.animate(
+    [
+      {
+        transformOrigin: edge,
+        rotate: wilt,
+        scale: scaleX.toFixed(4) + " " + scaleY.toFixed(4),
+        translate: dx.toFixed(1) + "px " + dy.toFixed(1) + "px",
+        opacity: 0.86,
+      },
+      {
+        transformOrigin: edge,
+        rotate: "0deg",
+        scale: "1 1",
+        translate: "0px 0px",
+        opacity: 1,
+      },
+    ],
+    { duration, easing }
+  )
+  return animation
 }
 
 // Read the actual in-flight position before a move, then let React commit the

@@ -7,6 +7,7 @@ import {
   useState,
   useSyncExternalStore,
   type ReactNode,
+  type SyntheticEvent,
 } from "react"
 import { Command } from "cmdk"
 import useEmblaCarousel from "embla-carousel-react"
@@ -51,7 +52,7 @@ import { Drawer } from "vaul"
 import { ActionText, Button } from "./controls"
 import { Print, Signature } from "./graphics"
 import { placement } from "./metrics"
-import { motion, watchStack } from "./motion"
+import { motion, useExpandableSheet, watchStack } from "./motion"
 
 export type Surface = { title: string; children: ReactNode; trigger: ReactNode }
 
@@ -69,61 +70,93 @@ export function Overlay({
   trigger,
   sheet = false,
 }: Surface & { sheet?: boolean }) {
+  const expand = useExpandableSheet("side")
+  const capture = sheet
+    ? (event: SyntheticEvent) => {
+        // Keep the Radix trigger, focus trap and Escape handling untouched.
+        // Read the trigger rect now; the portaled sheet mounts on next paint.
+        const trigger =
+          event.target instanceof HTMLElement
+            ? (event.target.closest("button") ?? event.target)
+            : null
+        if (expand) expand(trigger)
+      }
+    : undefined
   return (
-    <Dialog.Root>
-      <Dialog.Trigger asChild>{trigger}</Dialog.Trigger>
-      <Dialog.Portal>
-        <Dialog.Overlay data-edge={sheet || undefined} className="am-veil" />
-        <Dialog.Content
-          className={"am am-panel " + (sheet ? "side" : "")}
-          aria-describedby={undefined}
-        >
-          <div className="am-row">
-            <Dialog.Title>
-              <small>{sheet ? "Record / Detail" : "View / Detail"}</small>
-              {title}
-            </Dialog.Title>
-            <Dialog.Close asChild>
-              <Button kind="icon" aria-label="Close">
-                <X />
-              </Button>
-            </Dialog.Close>
-          </div>
-          {children}
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog.Root>
+    <span
+      className="am-expandable"
+      data-expandable={sheet || undefined}
+      onClickCapture={capture}
+    >
+      <Dialog.Root>
+        <Dialog.Trigger asChild>{trigger}</Dialog.Trigger>
+        <Dialog.Portal>
+          <Dialog.Overlay data-edge={sheet || undefined} className="am-veil" />
+          <Dialog.Content
+            className={"am am-panel " + (sheet ? "side" : "")}
+            aria-describedby={undefined}
+          >
+            <div className="am-row">
+              <Dialog.Title>
+                <small>{sheet ? "Record / Detail" : "View / Detail"}</small>
+                {title}
+              </Dialog.Title>
+              <Dialog.Close asChild>
+                <Button kind="icon" aria-label="Close">
+                  <X />
+                </Button>
+              </Dialog.Close>
+            </div>
+            {children}
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
+    </span>
   )
 }
 export function Tray({ title, children, trigger }: Surface) {
+  const expand = useExpandableSheet("tray")
   return (
-    <Drawer.Root autoFocus>
-      <Drawer.Trigger asChild>{trigger}</Drawer.Trigger>
-      <Drawer.Portal>
-        <Drawer.Overlay data-edge="" className="am-veil" />
-        <Drawer.Content className="am am-tray" aria-describedby={undefined}>
-          <Drawer.Handle />
-          <header className="am-row">
-            <Drawer.Title>{title}</Drawer.Title>
-            <Drawer.Close asChild>
-              <Button kind="icon" aria-label="Close drawer">
-                <X />
-              </Button>
-            </Drawer.Close>
-          </header>
-          <div className="am-tray-body" data-vaul-no-drag="">
-            <Scroll label={title}>
-              <div className="am-stack">{children}</div>
-            </Scroll>
-          </div>
-          <footer>
-            <Drawer.Close asChild>
-              <Button>Done</Button>
-            </Drawer.Close>
-          </footer>
-        </Drawer.Content>
-      </Drawer.Portal>
-    </Drawer.Root>
+    <span
+      className="am-expandable"
+      data-expandable=""
+      onClickCapture={(event: SyntheticEvent) => {
+        // Keep the Vaul trigger, drag handle and dismissal untouched.
+        const trigger =
+          event.target instanceof HTMLElement
+            ? (event.target.closest("button") ?? event.target)
+            : null
+        if (expand) expand(trigger)
+      }}
+    >
+      <Drawer.Root autoFocus>
+        <Drawer.Trigger asChild>{trigger}</Drawer.Trigger>
+        <Drawer.Portal>
+          <Drawer.Overlay data-edge="" className="am-veil" />
+          <Drawer.Content className="am am-tray" aria-describedby={undefined}>
+            <Drawer.Handle />
+            <header className="am-row">
+              <Drawer.Title>{title}</Drawer.Title>
+              <Drawer.Close asChild>
+                <Button kind="icon" aria-label="Close drawer">
+                  <X />
+                </Button>
+              </Drawer.Close>
+            </header>
+            <div className="am-tray-body" data-vaul-no-drag="">
+              <Scroll label={title}>
+                <div className="am-stack">{children}</div>
+              </Scroll>
+            </div>
+            <footer>
+              <Drawer.Close asChild>
+                <Button>Done</Button>
+              </Drawer.Close>
+            </footer>
+          </Drawer.Content>
+        </Drawer.Portal>
+      </Drawer.Root>
+    </span>
   )
 }
 export function Confirm({

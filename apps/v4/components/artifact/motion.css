@@ -157,9 +157,12 @@
   animation-name: none;
   will-change: auto;
 }
-/* The expandable trigger wrapper cannot disturb portal geometry or the
-   overlay size checks. Contents keeps the inline span out of layout so the
-   Radix and Vaul triggers measure exactly as they did before the morph. */
+/* The expandable trigger wrapper must not disturb portal geometry or the
+   overlay size checks. `display: contents` removes the inline span from
+   layout entirely, so Radix `asChild` and Vaul triggers measure exactly as
+   they did before the morph. Without this, the wrapper would become an
+   anonymous inline box that can shift trigger alignment and trip the
+   overlay-test.mjs viewport bounds assertions. */
 .am-expandable {
   display: contents;
 }

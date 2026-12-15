@@ -121,15 +121,27 @@ export function bindActionText(label: HTMLSpanElement | null) {
   }
 }
 
-// Expand a sheet or tray from its trigger rect, then release. The WAAPI
-// layer owns only the independent transform properties while the placement
-// slide keeps its own transition, so exit presence, Vaul drag, focus traps
-// and scroll lock keep their existing owners. Reduced motion and keyboard
-// focus stay instant.
+// ---------------------------------------------------------------------------
+// Expandable sheet morph (side sheet + bottom tray).
+//
+// What it does: when a trigger button opens a sheet or tray, the surface
+// grows out of the trigger rect instead of only sliding in from the edge.
+// This is a FLIP-style shared-element morph: First (trigger rect), Last
+// (panel rect), Invert (offset + shrink to the trigger), Play (animate to
+// identity). The placement slide keeps running underneath on its own CSS
+// transition; the morph composites above it on independent properties.
+//
+// What it never touches: Radix/Vaul exit presence, Vaul drag velocity,
+// focus trap, Escape handling, scroll lock, or the `transform` transition
+// bookkeeping that motion-test.mjs asserts on. Reduced motion and keyboard
+// focus skip the morph entirely and keep the instant path.
+// ---------------------------------------------------------------------------
 type Rect = { x: number; y: number; width: number; height: number }
 // Prefer the entering surface when exit presence still holds the closing
-// one. Rapid reversal briefly mounts two panels; the morph belongs on the
-// open one, never the dismissed twin.
+// one. Rapid reversal briefly mounts two panels with the same selector; the
+// morph belongs on the open one, never the dismissed twin. `data-state` is
+// the Radix/Vaul lifecycle attribute, and `getClientRects` filters out
+// display:none portals that match the selector but paint nothing.
 function findPanel(target: "side" | "tray"): HTMLElement | null {
   const nodes = Array.from(
     document.querySelectorAll<HTMLElement>(
@@ -145,9 +157,13 @@ function findPanel(target: "side" | "tray"): HTMLElement | null {
 }
 export function useExpandableSheet(
   target: "side" | "tray"
+  // Returns undefined under reduced motion so callers keep one code path:
+  // `if (expand) expand(trigger)` simply becomes a no-op there.
 ): ((trigger: HTMLElement | null) => void) | undefined {
-  // Keep SSR and reduced-motion trees identical to the current markup.
-  // The morph only attaches to pointer activation on the client.
+  // Subscribe to the OS reduced-motion setting and re-render on change.
+  // The `true` server snapshot keeps SSR markup identical to the client
+  // markup, so hydration never flashes a different tree. The morph only
+  // ever attaches to pointer activation on the client.
   const reduce = useSyncExternalStore(
     (refresh) => {
       const media = matchMedia(motion.reduced)
@@ -157,6 +173,9 @@ export function useExpandableSheet(
     () => matchMedia(motion.reduced).matches,
     () => true
   )
+  // One pending morph per hook instance. The key guards against stale
+  // frames: a second click cancels the first capture, and unmount/resize
+  // clears the slot so a dead trigger can never animate a live panel.
   const pending = useRef<{
     key: object
     origin: Rect
@@ -171,14 +190,20 @@ export function useExpandableSheet(
     },
     []
   )
+  // Step 2 of the FLIP: measure the mounted panel (Last), then morph from
+  // the captured trigger rect (First). Duration/easing come from the
+  // panel's own tokens (--edge-time/--ease-edge) so Studio theming flows
+  // through. Every bail path returns false so the caller falls back to the
+  // plain placement slide with no half-started animation left behind.
   const play = useCallback(
     (panel: HTMLElement, from: Rect, anchor: HTMLElement) => {
       const to = panel.getBoundingClientRect()
       if (!to.width || !to.height) return false
       const style = getComputedStyle(panel)
       const duration = milliseconds(style, "--edge-time")
-      // Never cover the placement transition or the focus ring. The morph
-      // composites above the settling slide, then hands back to the layer.
+      // Never cover the placement transition or the focus ring. Keyboard
+      // users get the focus target immediately; the morph composites above
+      // the settling slide for pointer users, then hands back to the layer.
       if (
         !duration ||
         matchMedia(motion.reduced).matches ||
@@ -187,12 +212,16 @@ export function useExpandableSheet(
       )
         return false
       const easing = style.getPropertyValue("--ease-edge").trim()
-      // Anchor the morph at the trigger edge so the sheet grows out of its
-      // source. Center origins read as zooms; matching edges read as shared
-      // geometry moving into place.
+      // Anchor the morph at the edge nearest the trigger: the sheet grows
+      // out of the screen edge by its source, the tray rises from the
+      // bottom edge by its source. Center origins would read as zooms;
+      // matching edges read as shared geometry moving into place.
       const edge = target === "side" ? "right center" : "center bottom"
       const keep = morphPanel(panel, from, to, duration, easing, edge)
       if (!keep) return false
+      // The morph is a one-shot overlay. Clearing the slot on settle lets
+      // the placement transition, exit presence and Vaul gestures own the
+      // surface from here without a stale origin lingering for the next open.
       keep.finished.then(
         () => pending.current?.cancel(),
         () => pending.current?.cancel()
@@ -201,6 +230,9 @@ export function useExpandableSheet(
     },
     [target]
   )
+  // Step 1 of the FLIP: capture the trigger rect (First) on click capture,
+  // before Radix/Vaul mount the portal. Only the trigger rect is readable
+  // here — the panel does not exist yet, and its stylesheet is still cold.
   const capture = useCallback(
     (trigger: HTMLElement | null) => {
       if (reduce || !trigger || !trigger.isConnected) return
@@ -224,6 +256,8 @@ export function useExpandableSheet(
       }
       pending.current = {
         key,
+        // Center + size is all the morph needs. Width/height floor at 1px
+        // so icon-only buttons still produce a valid (tiny) origin rect.
         origin: {
           x: box.left + box.width / 2,
           y: box.top + box.height / 2,
@@ -235,6 +269,8 @@ export function useExpandableSheet(
       first = requestAnimationFrame(() => {
         second = requestAnimationFrame(() => {
           // Bail when closed before paint, reduced mid-gesture, or unmounted.
+          // The `key` check drops frames from a superseded click; the whole
+          // pending slot was already replaced by the newer capture above.
           const wait = pending.current
           if (!wait || wait.key !== key || !trigger.isConnected) {
             if (pending.current?.key === key) cancel()
@@ -258,6 +294,10 @@ export function useExpandableSheet(
   if (reduce) return undefined
   return capture
 }
+// Steps 3-4 of the FLIP: Invert the panel into the trigger rect, then Play
+// to identity. `from` is the trigger center+size, `to` is the mounted panel
+// rect, and `edge` is the shared transform origin ("right center" for side
+// sheets, "center bottom" for trays).
 function morphPanel(
   panel: HTMLElement,
   from: Rect,
@@ -266,18 +306,25 @@ function morphPanel(
   easing: string,
   edge: string
 ) {
-  // Skip degenerate rects rather than inverting or dividing by zero.
+  // Skip degenerate rects rather than inverting or dividing by zero. A zero
+  // panel means the portal mounted but has no paintable box yet; returning
+  // undefined tells `play` to fall back to the plain placement slide.
   if (!from.width || !from.height || !to.width || !to.height) return
   const scaleX = from.width / to.width
   const scaleY = from.height / to.height
   if (!isFinite(scaleX) || !isFinite(scaleY)) return
-  // Own only the independent CSS properties so the placement transform
-  // transition is never paused. A paused transition would drop its
-  // transitionrun/transitionend bookkeeping, and pausing a swipe-driven
-  // Vaul gesture would fight the pointer. The morph adds above the settling
-  // slide, then hands back to the layer when it finishes.
+  // Own only the independent CSS properties (rotate/scale/translate) so the
+  // placement `transform` transition is never paused. A paused transition
+  // would drop its transitionrun/transitionend bookkeeping that
+  // motion-test.mjs asserts on, and pausing a swipe-driven Vaul gesture
+  // would fight the pointer. The morph adds above the settling slide, then
+  // hands back to the layer when it finishes (WAAPI composits and releases
+  // automatically since no fill mode is set).
   const dx = from.x - (to.left + to.width / 2)
   const dy = from.y - (to.top + to.height / 2)
+  // A slight tilt sells the sheet lifting off the trigger plane. It eases
+  // to flat by the end frame, so the resting surface is pixel-identical to
+  // the no-morph path (verified by overlay-test.mjs geometry checks).
   const wilt = edge === "right center" ? "rotateY(-14deg)" : "rotateX(12deg)"
   const animation = panel.animate(
     [

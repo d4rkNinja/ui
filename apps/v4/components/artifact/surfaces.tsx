@@ -70,11 +70,18 @@ export function Overlay({
   trigger,
   sheet = false,
 }: Surface & { sheet?: boolean }) {
+  // One hook instance per overlay. `expand` is undefined under reduced
+  // motion, which makes the capture below a silent no-op by construction.
   const expand = useExpandableSheet("side")
+  // Capture on the way down (before Radix opens the portal) because the
+  // panel does not exist yet — its rect can only be read two frames later
+  // inside the hook. Plain center dialogs pass `sheet={false}` and skip the
+  // morph entirely; only the `.am-panel.side` sheet morphs.
   const capture = sheet
     ? (event: SyntheticEvent) => {
-        // Keep the Radix trigger, focus trap and Escape handling untouched.
-        // Read the trigger rect now; the portaled sheet mounts on next paint.
+        // Resolve the real button even when the click lands on an icon or
+        // label padding inside it. Radix keeps its own trigger/focus/Escape
+        // ownership; this only records the rect the hook morphs from.
         const trigger =
           event.target instanceof HTMLElement
             ? (event.target.closest("button") ?? event.target)
@@ -83,6 +90,10 @@ export function Overlay({
       }
     : undefined
   return (
+    // `.am-expandable` is `display: contents` (see motion.css), so this
+    // span contributes no box or layout: Radix `asChild` triggers and the
+    // overlay-test.mjs size checks see the trigger exactly as if the
+    // wrapper were not there. `data-expandable` marks morph opt-in.
     <span
       className="am-expandable"
       data-expandable={sheet || undefined}
@@ -115,13 +126,18 @@ export function Overlay({
   )
 }
 export function Tray({ title, children, trigger }: Surface) {
+  // Bottom sheet variant of the same shared morph. Vaul keeps owning the
+  // drag handle, `autoFocus`, dismissal and overlay; the hook only adds a
+  // trigger-sized morph above the settling slide. Same wrapper contract as
+  // Overlay: layout-free span, capture-phase listener, no-op when reduced.
   const expand = useExpandableSheet("tray")
   return (
     <span
       className="am-expandable"
       data-expandable=""
       onClickCapture={(event: SyntheticEvent) => {
-        // Keep the Vaul trigger, drag handle and dismissal untouched.
+        // Same trigger resolution as the sheet: nearest button, else the
+        // clicked element itself. Never calls Vaul APIs or preventDefault.
         const trigger =
           event.target instanceof HTMLElement
             ? (event.target.closest("button") ?? event.target)

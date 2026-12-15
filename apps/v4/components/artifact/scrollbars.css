@@ -1,0 +1,73 @@
+/* A registration mark indicates the leading edge of the thumb. */
+:root:has(.am-gallery),
+.am,
+.am * {
+  scrollbar-color: var(--ink) var(--scroll-track);
+  scrollbar-width: thin;
+}
+@supports selector(::-webkit-scrollbar) {
+  :root:has(.am-gallery),
+  .am,
+  .am * {
+    scrollbar-color: auto;
+    scrollbar-width: auto;
+  }
+  :is(:root:has(.am-gallery), .am, .am *)::-webkit-scrollbar {
+    width: var(--scroll-size);
+    height: var(--scroll-size);
+  }
+  :is(:root:has(.am-gallery), .am, .am *)::-webkit-scrollbar-track {
+    background: var(--scroll-track);
+  }
+  :is(:root:has(.am-gallery), .am, .am *)::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb) padding-box;
+    border: var(--rule) solid transparent;
+    min-height: var(--control-small);
+  }
+  :is(:root:has(.am-gallery), .am, .am *)::-webkit-scrollbar-thumb:horizontal {
+    background: linear-gradient(
+        90deg,
+        var(--coral) var(--scroll-mark),
+        var(--ink) var(--scroll-mark)
+      )
+      padding-box;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :is(:root:has(.am-gallery), .am, .am *)::-webkit-scrollbar-thumb:hover {
+      background: var(--focus) padding-box;
+    }
+  }
+  :is(:root:has(.am-gallery), .am, .am *)::-webkit-scrollbar-corner {
+    background: var(--paper);
+  }
+}
+.am-scroll [data-orientation="vertical"] {
+  width: var(--scroll-size);
+  background: var(--scroll-track);
+  padding: var(--rule);
+  touch-action: none;
+  user-select: none;
+}
+.am-scroll [data-orientation="vertical"] > div {
+  background: var(--scroll-thumb);
+  cursor: grab;
+}
+@media (hover: hover) and (pointer: fine) {
+  .am-scroll [data-orientation="vertical"] > div:hover {
+    background: var(--focus);
+  }
+}
+.am-scroll:has(> [data-orientation="vertical"])
+  [data-radix-scroll-area-viewport] {
+  padding-inline-end: calc(var(--scroll-size) + var(--space-1));
+}
+@media (forced-colors: active) {
+  :root:has(.am-gallery),
+  .am,
+  .am * {
+    scrollbar-color: auto;
+  }
+  .am-scroll [data-orientation="vertical"] > div {
+    background: ButtonText;
+  }
+}

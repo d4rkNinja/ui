@@ -1,0 +1,735 @@
+"use client"
+
+import { useEffect, useState, type ReactNode } from "react"
+import { ArrowDownToLine, Copy, Redo2, RotateCcw, Undo2 } from "lucide-react"
+
+import { RecordsDemo } from "./advanced-data-spec"
+import { catalogue, Sizing } from "./catalogue"
+import { Button } from "./controls"
+import { DevicePicker } from "./devices"
+import { SegmentedMeasurement } from "./impressions"
+import { FieldMark } from "./impressions-spec"
+import { ReviewDesk } from "./interactions-spec"
+import { usePreviewMotion } from "./motion"
+import { collectionNames, PreviewIndex } from "./showcase"
+import { themeKey, useStoredTheme } from "./stored-theme"
+import {
+  defaults,
+  formats,
+  install,
+  luminance,
+  options,
+  parseTheme,
+  presets,
+  ranges,
+  type PaletteKey,
+  type Theme,
+} from "./theme"
+import { WorkspaceDemo } from "./workspace-spec"
+
+export function useThemeEditor() {
+  const saved = useStoredTheme()
+  const [edits, set] = useState<{ items: Theme[]; at: number }>()
+  const history = edits ?? { items: [saved], at: 0 }
+  const [error, warn] = useState("")
+  function commit(items: Theme[], at: number) {
+    set({ items, at })
+    try {
+      localStorage.setItem(themeKey, JSON.stringify(items[at]))
+      warn("")
+    } catch {
+      warn("Storage unavailable. Export your preset to keep changes.")
+    }
+  }
+  function change(next: Theme) {
+    const items = [...history.items.slice(0, history.at + 1), next].slice(-100)
+    commit(items, items.length - 1)
+  }
+  return {
+    theme: history.items[history.at],
+    change,
+    error,
+    undo: history.at ? () => commit(history.items, history.at - 1) : undefined,
+    redo:
+      history.at < history.items.length - 1
+        ? () => commit(history.items, history.at + 1)
+        : undefined,
+  }
+}
+const labels = {
+  primary: "Primary",
+  secondary: "Secondary",
+  accent: "Accent",
+  paper: "Background",
+  ink: "Foreground",
+  fog: "Surface",
+  stock: "Raised surface",
+  border: "Border",
+  green: "Success",
+  red: "Error",
+  warning: "Warning",
+  focus: "Focus / info",
+  thickness: "Border width",
+  radius: "Corners",
+  elevation: "Elevation",
+  intensity: "Pattern %",
+  density: "Screen dots",
+  contrast: "Contrast %",
+  body: "Body face",
+  heading: "Headings",
+  mono: "Metadata face",
+  base: "Base size",
+  scale: "Headings %",
+  weight: "Body weight",
+  bold: "Bold weight",
+  tracking: "Tracking %",
+  leading: "Leading %",
+  metadata: "Metadata size",
+  numbers: "Numerals",
+  height: "Control height",
+  padding: "Inline padding",
+  vertical: "Block padding",
+  gap: "Internal gap",
+  layout: "Layout gap",
+  icon: "Icon size",
+  input: "Input width",
+  card: "Card padding",
+  nav: "Navigation",
+  speed: "Speed %",
+  enter: "Enter ms",
+  exit: "Exit ms",
+  easing: "Easing",
+  text: "Text feedback",
+  hover: "Hover ms",
+  feedback: "Press %",
+  reduced: "Reduce motion",
+}
+const groups = {
+  Appearance: [
+    "thickness",
+    "radius",
+    "elevation",
+    "intensity",
+    "density",
+    "contrast",
+  ],
+  Typography: [
+    "body",
+    "heading",
+    "mono",
+    "base",
+    "scale",
+    "weight",
+    "bold",
+    "tracking",
+    "leading",
+    "metadata",
+    "numbers",
+  ],
+  Dimensions: [
+    "height",
+    "padding",
+    "vertical",
+    "gap",
+    "layout",
+    "icon",
+    "input",
+    "card",
+    "nav",
+  ],
+  Motion: [
+    "speed",
+    "enter",
+    "exit",
+    "easing",
+    "text",
+    "hover",
+    "feedback",
+    "reduced",
+  ],
+} as const
+const densities = {
+  Compact: {
+    height: 30,
+    padding: 8,
+    vertical: 2,
+    gap: 6,
+    layout: 12,
+    icon: 14,
+    input: 212,
+    card: 12,
+    nav: 32,
+  },
+  Balanced: Object.fromEntries(groups.Dimensions.map((k) => [k, defaults[k]])),
+  Comfortable: {
+    height: 42,
+    padding: 15,
+    vertical: 7,
+    gap: 12,
+    layout: 24,
+    icon: 18,
+    input: 312,
+    card: 24,
+    nav: 48,
+  },
+}
+function Setting({
+  name,
+  reset,
+  children,
+}: {
+  name: keyof typeof labels
+  reset: () => void
+  children: ReactNode
+}) {
+  return (
+    <div className="am-setting">
+      <label htmlFor={"setting-" + name}>{labels[name]}</label>
+      {children}
+      <button
+        aria-label={"Reset " + labels[name]}
+        title={"Reset " + labels[name]}
+        onClick={reset}
+      >
+        <RotateCcw />
+      </button>
+    </div>
+  )
+}
+type Saved = { name: string; theme: Theme }
+const library = themeKey + ":saved"
+export function Studio({
+  editor,
+  dark,
+  initial,
+}: {
+  initial?: string
+  editor: ReturnType<typeof useThemeEditor>
+  dark: boolean
+}) {
+  const { theme: t, change, undo, redo } = editor
+  const mode = dark ? "dark" : "light",
+    colors = t[mode]
+  const [name, rename] = useState("My edition"),
+    [saved, setSaved] = useState<Saved[]>([]),
+    [message, notify] = useState(""),
+    [device, resize] = useState("Desktop"),
+    [scene, select] = useState(initial ?? "Application"),
+    [variant, choose] = useState(0),
+    [format, output] =
+      useState<keyof ReturnType<typeof formats>>("Theme preset")
+  const [tab, open] = useState<keyof typeof groups | "Export">("Appearance")
+  useEffect(() => {
+    try {
+      const data: Saved[] = JSON.parse(localStorage.getItem(library) ?? "[]")
+      setSaved(
+        data.map((item) => ({
+          name: String(item.name),
+          theme: parseTheme(item.theme),
+        }))
+      )
+    } catch {
+      notify("Saved themes could not be read.")
+    }
+  }, [])
+  function save(duplicate: boolean) {
+    let title = name.trim() || "Untitled"
+    if (duplicate) {
+      let i = 1
+      while (saved.some((s) => s.name === title + " " + i)) i++
+      title += " " + i
+    }
+    const next = [
+      ...saved.filter((s) => s.name !== title),
+      { name: title, theme: t },
+    ]
+    try {
+      localStorage.setItem(library, JSON.stringify(next))
+      setSaved(next)
+      rename(title)
+      notify("Saved " + title)
+    } catch {
+      notify("Storage full. Download a preset instead.")
+    }
+  }
+  const exports = tab === "Export" ? formats(t) : undefined,
+    code = exports?.[format] ?? "",
+    css = format.startsWith("CSS") || format.startsWith("Tailwind")
+  async function copy(text: string) {
+    try {
+      await navigator.clipboard.writeText(text)
+      notify("Copied to clipboard")
+    } catch {
+      notify("Clipboard unavailable. Select the text to copy.")
+    }
+  }
+  const preview = usePreviewMotion(scene + ":" + variant, device)
+  const selected = catalogue.find((c) => c.name === scene)
+  const [revision, restart] = useState(0)
+  const [wide, widen] = useState(false)
+  const kind = selected?.category
+  const section =
+    kind && collectionNames.some((n) => n === kind) ? kind : "Library"
+  function loadScene(name: string) {
+    select(name)
+    choose(0)
+    const item = catalogue.find((c) => c.name === name)
+    const url = item
+      ? "#studio/" + item.id
+      : name === "Review desk"
+        ? "#studio/review-desk"
+        : "#studio"
+    history.replaceState(null, "", url)
+  }
+  const ratios = [
+    ["Text", colors.ink, colors.paper],
+    ["Surface", colors.ink, colors.fog],
+    ["Secondary", colors.ink, colors.secondary],
+  ].filter(([, a, b]) => {
+    const x = luminance(a),
+      y = luminance(b)
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05) < 4.5
+  })
+  return (
+    <div className="am-studio" data-wide={wide}>
+      <aside>
+        <div className="am-row">
+          <h1>Creator Studio</h1>
+          <div className="am-group">
+            <Button
+              kind="icon"
+              aria-label="Undo"
+              disabled={!undo}
+              onClick={undo}
+            >
+              <Undo2 />
+            </Button>
+            <Button
+              kind="icon"
+              aria-label="Redo"
+              disabled={!redo}
+              onClick={redo}
+            >
+              <Redo2 />
+            </Button>
+          </div>
+        </div>
+        <select
+          aria-label="Load theme"
+          value=""
+          onChange={(e) => {
+            const value = e.target.value
+            const item = saved[Number(value)]
+            change(presets[value] ?? item.theme)
+            rename(presets[value] ? value.slice(5) + " edit" : item.name)
+            notify("")
+          }}
+        >
+          <option value="" disabled>
+            Presets & saved themes
+          </option>
+          <optgroup label="Editions">
+            {Object.keys(presets).map((k) => (
+              <option key={k}>{k}</option>
+            ))}
+          </optgroup>
+          {!!saved.length && (
+            <optgroup label="On this device">
+              {saved.map(({ name }, i) => (
+                <option key={name} value={i}>
+                  {name}
+                </option>
+              ))}
+            </optgroup>
+          )}
+        </select>
+        <div className="am-row">
+          <input
+            type="text"
+            aria-label="Theme name"
+            value={name}
+            onChange={(e) => rename(e.target.value)}
+          />
+          <Button onClick={() => save(false)}>Save</Button>
+          <Button
+            kind="icon"
+            aria-label="Duplicate theme"
+            title="Duplicate theme"
+            onClick={() => save(true)}
+          >
+            <Copy />
+          </Button>
+        </div>
+        <div className="am-tabs-studio">
+          {([...Object.keys(groups), "Export"] as (typeof tab)[]).map((k) => (
+            <button
+              key={k}
+              aria-pressed={k === tab}
+              onClick={() => {
+                open(k)
+                notify("")
+              }}
+            >
+              {k}
+            </button>
+          ))}
+        </div>
+        <div role="status">
+          {(editor.error || message) && (
+            <span key={editor.error || message}>{editor.error || message}</span>
+          )}
+        </div>
+        {tab === "Export" ? (
+          <div className="am-stack">
+            <select
+              value={format}
+              aria-label="Export format"
+              onChange={(e) => output(e.target.value as typeof format)}
+            >
+              {Object.keys(exports ?? {}).map((k) => (
+                <option key={k}>{k}</option>
+              ))}
+            </select>
+            <textarea
+              rows={10}
+              aria-label="Theme source"
+              readOnly
+              value={code}
+            />
+            <div className="am-row">
+              <Button onClick={() => copy(code)}>Copy</Button>
+              <a
+                download={
+                  "artifact-" +
+                  format.toLowerCase().replaceAll(" ", "-") +
+                  (css ? ".css" : ".json")
+                }
+                href={
+                  "data:text/plain;charset=utf-8," + encodeURIComponent(code)
+                }
+              >
+                Download <ArrowDownToLine />
+              </a>
+            </div>
+            <small>Install / React 19</small>
+            <a href="/artifact/source">Download source (.zip) ↗</a>
+            <p>
+              Extract into your source directory. Install the dependencies and
+              load Tailwind v4, artifact/artifact.css and your exported CSS in
+              order. Wrap content in .am and set data-dark=&quot;true&quot; for
+              night mode.
+            </p>
+            <code>{install}</code>
+            <Button kind="quiet" onClick={() => copy(install)}>
+              Copy install command
+            </Button>
+            <p>Import preset or token JSON to resume editing.</p>
+          </div>
+        ) : (
+          <>
+            {tab === "Appearance" && (
+              <>
+                <small>{mode} / Pigments</small>
+                {ratios.length > 0 && (
+                  <p role="alert">
+                    Contrast below 4.5∶1 for{" "}
+                    {ratios.map((r) => r[0]).join(", ")}
+                  </p>
+                )}
+                {(Object.keys(colors) as PaletteKey[]).map((k) => {
+                  function update(value: string) {
+                    change({ ...t, [mode]: { ...colors, [k]: value } })
+                  }
+                  return (
+                    <Setting
+                      key={k}
+                      name={k}
+                      reset={() => update(defaults[mode][k])}
+                    >
+                      <input
+                        type="color"
+                        id={"setting-" + k}
+                        value={colors[k]}
+                        onChange={(e) => update(e.target.value)}
+                      />
+                      <code>{colors[k]}</code>
+                    </Setting>
+                  )
+                })}
+                <hr />
+              </>
+            )}
+            {tab === "Dimensions" && (
+              <div className="am-line">
+                {Object.entries(densities).map(([k, v]) => (
+                  <button key={k} onClick={() => change({ ...t, ...v })}>
+                    {k}
+                  </button>
+                ))}
+              </div>
+            )}
+            {tab === "Motion" && <MotionSample />}
+            {groups[tab].map((k) => {
+              const id = "setting-" + k,
+                value = t[k]
+              function update(v: string | number | boolean) {
+                change({ ...t, [k]: v })
+              }
+              const [min, max, step] = ranges[k as keyof typeof ranges] ?? []
+              return (
+                <Setting name={k} key={k} reset={() => update(defaults[k])}>
+                  {typeof value === "boolean" ? (
+                    <input
+                      id={id}
+                      type="checkbox"
+                      checked={value}
+                      onChange={(e) => update(e.target.checked)}
+                    />
+                  ) : typeof value === "string" ? (
+                    <select
+                      id={id}
+                      value={value}
+                      onChange={(e) => update(e.target.value)}
+                    >
+                      {options[k as keyof typeof options].map((v) => (
+                        <option key={v}>{v}</option>
+                      ))}
+                    </select>
+                  ) : (
+                    <>
+                      <input
+                        type="range"
+                        id={id}
+                        min={min}
+                        max={max}
+                        step={step}
+                        value={value}
+                        onChange={(e) => update(+e.target.value)}
+                      />
+                      <output>{value}</output>
+                    </>
+                  )}
+                </Setting>
+              )
+            })}
+          </>
+        )}
+        <hr />
+        <div className="am-row">
+          <label className="am-import">
+            Import JSON
+            <input
+              type="file"
+              accept=".json"
+              className="am-sr"
+              onChange={async (e) => {
+                const file = e.target.files?.[0]
+                e.target.value = ""
+                if (!file) return
+                try {
+                  if (file.size > 100000) throw Error()
+                  const data = JSON.parse(await file.text())
+                  change(parseTheme(data.preset ?? data))
+                  notify("Imported preset")
+                } catch {
+                  notify(
+                    "Invalid preset. Choose a Pixelcn preset or token JSON."
+                  )
+                }
+              }}
+            />
+          </label>
+          <button
+            onClick={() => {
+              change(defaults)
+              notify("Restored Carbon")
+            }}
+          >
+            Reset theme
+          </button>
+        </div>
+      </aside>
+      <div className="am-workbench">
+        <nav aria-label="Preview collections" className="am-px-switch">
+          {[
+            "Library",
+            ...collectionNames.filter((k) =>
+              catalogue.some((c) => c.category === k)
+            ),
+          ].map((k) => (
+            <button
+              key={k}
+              aria-pressed={k === section}
+              onClick={() => {
+                if (k !== section)
+                  loadScene(
+                    k === "Library"
+                      ? "Application"
+                      : catalogue.find((c) => c.category === k)!.name
+                  )
+              }}
+            >
+              {k}
+              {k !== "Library" && (
+                <small>
+                  {catalogue.filter((c) => c.category === k).length}
+                </small>
+              )}
+            </button>
+          ))}
+          <button onClick={() => widen(!wide)} aria-pressed={wide}>
+            {wide ? "Show editor" : "Hide editor"}
+          </button>
+        </nav>
+        {section !== "Library" && (
+          <PreviewIndex kind={section} active={scene} choose={loadScene} />
+        )}
+        <div className="am-row">
+          <select
+            aria-label="Preview scene"
+            value={scene}
+            onChange={(e) => {
+              loadScene(e.target.value)
+            }}
+          >
+            <optgroup label="Compositions">
+              {[
+                "Application",
+                "Review desk",
+                "Dashboard",
+                "Register",
+                "Controls",
+                "Print desk",
+              ].map((s) => (
+                <option key={s}>{s}</option>
+              ))}
+            </optgroup>
+            {collectionNames.map((k) => (
+              <optgroup label={k} key={k}>
+                {catalogue
+                  .filter((c) => c.category === k)
+                  .map((c) => (
+                    <option key={c.id}>{c.name}</option>
+                  ))}
+              </optgroup>
+            ))}
+            <optgroup label="Interactions">
+              {catalogue
+                .filter((c) => c.category === "Interactions")
+                .map((c) => (
+                  <option key={c.id}>{c.name}</option>
+                ))}
+            </optgroup>
+            <optgroup label="Components">
+              {catalogue
+                .filter(
+                  (c) =>
+                    c.category !== "Interactions" &&
+                    !collectionNames.some((k) => k === c.category)
+                )
+                .map((c) => c.name)
+                .sort()
+                .map((s) => (
+                  <option key={s}>{s}</option>
+                ))}
+            </optgroup>
+          </select>
+          {selected && selected.variants.length > 1 && (
+            <select
+              aria-label="Preview variant"
+              value={variant}
+              onChange={(e) => choose(+e.target.value)}
+            >
+              {selected.variants.map(([label], i) => (
+                <option value={i} key={label}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          )}
+          <div className="am-px-tools">
+            <DevicePicker value={device} set={resize} />
+            {selected && (
+              <>
+                <Button
+                  kind="icon"
+                  aria-label="Restart preview"
+                  title="Restart preview"
+                  onClick={() => restart((r) => r + 1)}
+                >
+                  <RotateCcw />
+                </Button>
+                <a href={"#" + selected.id}>Usage ↗</a>
+              </>
+            )}
+          </div>
+        </div>
+        <div
+          ref={preview}
+          data-kind={kind}
+          className="am-preview"
+          data-device={device}
+        >
+          <div className="am-row am-preview-label">
+            <small>
+              {scene} / {device}
+            </small>
+            <small>{mode} · 01</small>
+          </div>
+          {selected ? (
+            <div
+              className={"am-cell " + (selected.style ?? "")}
+              key={scene + ":" + revision + ":" + variant}
+            >
+              {selected.variants[variant]?.[1]}
+            </div>
+          ) : scene === "Review desk" ? (
+            <ReviewDesk />
+          ) : scene === "Application" ? (
+            <WorkspaceDemo />
+          ) : scene === "Controls" ? (
+            <Sizing />
+          ) : scene === "Register" ? (
+            <RecordsDemo />
+          ) : scene === "Dashboard" ? (
+            <div className="am-stack">
+              <div className="am-studio-grid">
+                {["Metric Card", "Chart", "Heatmap"].map((s) => (
+                  <div key={s} className="am-cell">
+                    {catalogue.find((c) => c.name === s)?.body}
+                  </div>
+                ))}
+              </div>
+              <RecordsDemo />
+            </div>
+          ) : (
+            <div className="am-studio-grid">
+              {catalogue.slice(0, 3).map((c) => (
+                <div key={c.id} className="am-cell">
+                  {c.body}
+                </div>
+              ))}
+              <FieldMark />
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function MotionSample() {
+  const [high, set] = useState(false)
+  return (
+    <div className="am-motion-sample am-stack">
+      <SegmentedMeasurement
+        label="Test signal"
+        value={high ? 90 : 20}
+        unit="%"
+      />
+      <Button onClick={() => set(!high)}>
+        {high ? "Lower signal" : "Raise signal"}
+      </Button>
+    </div>
+  )
+}

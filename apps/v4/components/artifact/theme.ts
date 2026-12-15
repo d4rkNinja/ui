@@ -1,0 +1,408 @@
+const paper = {
+  primary: "#13161a",
+  secondary: "#e5e8ea",
+  accent: "#ff6079",
+  paper: "#ffffff",
+  ink: "#12151a",
+  fog: "#f2f3f4",
+  stock: "#e9ebed",
+  border: "#d4d7da",
+  green: "#136148",
+  red: "#a92839",
+  warning: "#824400",
+  focus: "#364bbb",
+}
+const night: typeof paper = {
+  primary: "#f2f4f5",
+  secondary: "#33383d",
+  accent: "#ff7388",
+  paper: "#121416",
+  ink: "#f3f5f6",
+  fog: "#1e2124",
+  stock: "#292d30",
+  border: "#42474e",
+  green: "#90eabe",
+  red: "#ff909e",
+  warning: "#ffca74",
+  focus: "#a7baff",
+}
+export const defaults = {
+  light: paper,
+  dark: night,
+  thickness: 1,
+  radius: 14,
+  elevation: 0,
+  intensity: 95,
+  density: 24,
+  contrast: 70,
+  body: "Arial",
+  heading: "Arial",
+  mono: "Consolas",
+  base: 14,
+  scale: 100,
+  weight: 400,
+  bold: 600,
+  tracking: -2,
+  leading: 140,
+  metadata: 10,
+  numbers: "Tabular",
+  height: 34,
+  padding: 11,
+  vertical: 4,
+  gap: 8,
+  layout: 16,
+  icon: 16,
+  input: 256,
+  card: 18,
+  nav: 38,
+  speed: 100,
+  enter: 200,
+  exit: 150,
+  easing: "Smooth",
+  text: true,
+  hover: 140,
+  feedback: 100,
+  reduced: false,
+}
+export type Theme = typeof defaults
+export type PaletteKey = keyof typeof paper
+export const presets: Record<string, Theme> = {
+  "01 / Carbon": defaults,
+  "02 / Blueprint": {
+    ...defaults,
+    light: {
+      ...paper,
+      ink: "#112447",
+      primary: "#173eaf",
+      fog: "#eef3fd",
+      stock: "#dee7fa",
+      secondary: "#dae5ff",
+      accent: "#466dff",
+      border: "#bacbe7",
+    },
+    dark: { ...night, primary: "#a6c3ff", fog: "#16203b", accent: "#729bff" },
+    radius: 5,
+    density: 32,
+    heading: "Verdana",
+  },
+  "03 / Letterpress": {
+    ...defaults,
+    light: {
+      ...paper,
+      primary: "#87291c",
+      ink: "#2a231e",
+      paper: "#fffdf7",
+      fog: "#f3efe5",
+      stock: "#eae3d5",
+      accent: "#ef502c",
+      border: "#d8cdbd",
+      secondary: "#ebe2d0",
+    },
+    dark: {
+      ...night,
+      primary: "#ffd4ac",
+      paper: "#201915",
+      fog: "#302921",
+      accent: "#ff8359",
+    },
+    radius: 2,
+    heading: "Georgia",
+    density: 18,
+    tracking: 0,
+  },
+}
+export const ranges = {
+  thickness: [1, 3],
+  radius: [0, 28],
+  elevation: [0, 6],
+  intensity: [0, 100],
+  density: [12, 48],
+  contrast: [60, 100],
+  base: [12, 18],
+  scale: [80, 125],
+  weight: [300, 600, 50],
+  bold: [500, 900, 50],
+  tracking: [-5, 5],
+  leading: [115, 170],
+  metadata: [10, 14],
+  height: [30, 48],
+  padding: [6, 18],
+  vertical: [1, 8],
+  gap: [4, 14],
+  layout: [10, 28],
+  icon: [13, 21],
+  input: [160, 380],
+  card: [10, 30],
+  nav: [32, 54],
+  speed: [50, 200, 10],
+  enter: [80, 500, 10],
+  exit: [60, 400, 10],
+  hover: [0, 360, 10],
+  feedback: [0, 150, 5],
+}
+const fonts = [
+  "Arial",
+  "Georgia",
+  "Verdana",
+  "Trebuchet MS",
+  "system-ui",
+  "sans-serif",
+  "serif",
+]
+export const options = {
+  body: fonts,
+  heading: fonts,
+  mono: ["Consolas", "Courier New", "monospace"],
+  numbers: ["Tabular", "Proportional", "Mono"],
+  easing: ["Smooth", "Linear", "Snappy"],
+}
+export function parseTheme(value: unknown) {
+  const t = JSON.parse(JSON.stringify(defaults)) as Theme
+  if (!value || typeof value !== "object") throw Error("Invalid preset")
+  for (const key of Object.keys(t) as (keyof Theme)[]) {
+    const v = Object.hasOwn(value, key) ? (value as Theme)[key] : undefined
+    if (key === "light" || key === "dark") {
+      for (const color of Object.keys(paper) as PaletteKey[]) {
+        const c = (v as typeof paper)?.[color]
+        if (typeof c !== "string" || !/^#[0-9a-f]{6}$/i.test(c))
+          throw Error("Invalid pigment")
+        t[key][color] = c
+      }
+    } else if (typeof v === "number" && Object.hasOwn(ranges, key)) {
+      const [min, max] = ranges[key as keyof typeof ranges]
+      if (!Number.isInteger(v) || v < min || v > max)
+        throw Error("Invalid dimension")
+      Object.assign(t, { [key]: v })
+    } else if (
+      (typeof v === "string" &&
+        options[key as keyof typeof options]?.includes(v)) ||
+      (typeof v === "boolean" && typeof defaults[key] === "boolean")
+    )
+      Object.assign(t, { [key]: v })
+    else throw Error("Invalid setting")
+  }
+  return t
+}
+export function luminance(hex: string) {
+  const [r, g, b] = hex
+    .slice(1)
+    .match(/../g)!
+    .map((pair) => parseInt(pair, 16) / 255)
+    .map((n) => (n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4))
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+export function variables(t: Theme, dark = false) {
+  const c = dark ? t.dark : t.light
+  const px = (n: number) => Number(n.toFixed(2)) + "px",
+    ms = (n: number) => Math.round(t.reduced ? 0 : (n * 100) / t.speed) + "ms"
+  const ease = {
+    Smooth: "cubic-bezier(.22,.61,.36,1)",
+    Linear: "linear",
+    Snappy: "cubic-bezier(.16,1,.3,1)",
+  }[t.easing]!
+  const v: Record<string, string> = {
+    ...c,
+    "on-primary": luminance(c.primary) > 0.179 ? "#000000" : "#ffffff",
+    coral: c.accent,
+    orange: c.accent,
+    line: c.border,
+    quiet: c.border,
+    lilac: c.secondary,
+    rose: "color-mix(in srgb,var(--coral) 8%,var(--fog))",
+    mint: "color-mix(in srgb,var(--green) 9%,var(--fog))",
+    olive: "var(--stock)",
+    acid: "color-mix(in srgb,var(--coral) 26%,white)",
+    gray: "color-mix(in srgb,var(--ink) " + t.contrast + "%,var(--paper))",
+    hairline: px(t.thickness),
+    "sheet-radius": px(t.radius),
+    "control-radius": px(t.radius * 0.36),
+    shadow: t.elevation
+      ? "0 " +
+        px(t.elevation * 2) +
+        " " +
+        px(t.elevation * 10) +
+        " var(--shade)"
+      : "none",
+    pattern: String(t.intensity / 100),
+    density: String(t.density),
+    pitch: px(192 / t.density),
+    "font-sans": t.body + ", sans-serif",
+    "font-heading": t.heading + ", sans-serif",
+    mono: t.mono + ", monospace",
+    "text-body": px(t.base),
+    "text-regular": px(t.base),
+    "text-small": px(t.base - 1),
+    "text-caption": px(t.base - 2),
+    "text-micro": px(t.metadata),
+    "weight-normal": String(t.weight),
+    "weight-medium": String((t.weight + t.bold) / 2),
+    "weight-bold": String(t.bold),
+    "tracking-body": t.tracking / 100 + "em",
+    "leading-body": String(t.leading / 100),
+    "number-font": t.numbers === "Mono" ? "var(--mono)" : "var(--font-sans)",
+    numeric:
+      t.numbers === "Proportional" ? "proportional-nums" : "tabular-nums",
+    "control-medium": px(
+      Math.max(
+        t.height,
+        Math.ceil(((t.base - 1) * t.leading) / 100) + t.thickness * 2
+      )
+    ),
+    "control-small": px(
+      Math.max(
+        t.height - 4,
+        Math.ceil(((t.base - 2) * t.leading) / 100) + t.thickness * 2
+      )
+    ),
+    "control-large": px(Math.max(44, t.height + 6)),
+    "pad-x": px(t.padding),
+    "pad-y": px(t.vertical),
+    "space-2": px(t.gap),
+    "space-3": px(t.gap * 1.5),
+    "space-4": px(t.layout),
+    "icon-small": px(t.icon),
+    icon: px(t.icon + 2),
+    "field-width": px(t.input),
+    "card-pad": px(t.card),
+    "nav-height": px(t.nav),
+    ease,
+    "ease-enter": ease,
+    "ease-exit": ease,
+    "ease-move": ease,
+    "ease-fade": ease,
+    "ease-edge": ease,
+    "label-time": ms(t.text ? 160 : 0),
+    "label-drop": px((1.5 * t.feedback) / 100),
+    "motion-strength": String(t.feedback / 100),
+    pressed: String(1 - t.feedback * 0.0002),
+    press: ms(120),
+    release: ms(100),
+    fast: ms(t.hover),
+    menu: ms(160),
+    "ink-time": ms(t.hover),
+    motion: ms(200),
+    slow: ms(250),
+    stagger: ms(30),
+    cycle: ms(1400),
+    "float-time": ms(t.enter),
+    "panel-time": ms(t.enter),
+    "edge-time": ms(t.enter * 1.25),
+    "exit-time": ms(t.exit),
+  }
+  for (const [key, n] of Object.entries({
+    lead: 16,
+    title: 22,
+    heading: 20,
+    display: 28,
+    large: 34,
+    hero: 42,
+    number: 50,
+    masthead: 52,
+  }))
+    v["text-" + key] = px((((n * t.scale) / 100) * t.base) / 14)
+  return v
+}
+function rule(selector: string, values: Record<string, string>) {
+  return (
+    selector +
+    " {\n" +
+    Object.entries(values)
+      .map(([key, val]) => "  --" + key + ": " + val + ";")
+      .join("\n") +
+    "\n}"
+  )
+}
+export function themeCSS(t: Theme) {
+  return (
+    rule(":root .am, :root .am-veil, :root:has(.am-gallery)", variables(t)) +
+    "\n" +
+    rule(
+      ":root:has(.am[data-dark=true]) .am, :root:has(.am[data-dark=true]) .am-veil, :root:has(.am-gallery[data-dark=true])",
+      variables(t, true)
+    ) +
+    (t.reduced
+      ? "\n.am *, .am, .am-veil, .am *::after, .am *::before {animation:none!important;transition:none!important;scroll-behavior:auto!important}"
+      : "")
+  )
+}
+export const install =
+  "npm install react@19 react-dom@19 @base-ui/react cmdk embla-carousel-react input-otp lucide-react radix-ui react-day-picker@9 react-resizable-panels@4 sonner vaul"
+export function siteTokens(t: Theme, dark: boolean) {
+  const c = variables(t, dark)
+  return {
+    background: c.paper,
+    foreground: c.ink,
+    card: c.fog,
+    "card-foreground": c.ink,
+    popover: c.paper,
+    "popover-foreground": c.ink,
+    primary: c.primary,
+    "primary-foreground": c["on-primary"],
+    secondary: c.secondary,
+    "secondary-foreground": c.ink,
+    muted: c.stock,
+    "muted-foreground":
+      "color-mix(in srgb, " + c.ink + " " + t.contrast + "%, " + c.paper + ")",
+    accent: c.accent,
+    "accent-foreground": luminance(c.accent) > 0.179 ? "black" : "white",
+    destructive: c.red,
+    border: c.line,
+    input: c.line,
+    ring: c.focus,
+    radius: c["control-radius"],
+  }
+}
+export function formats(t: Theme) {
+  const css = themeCSS(t)
+  const mapped = (dark: boolean) => siteTokens(t, dark)
+  const json = (v: unknown) => JSON.stringify(v, null, 2)
+  return {
+    "Theme preset": json(t),
+    "CSS variables": css,
+    "Design tokens": json({
+      light: variables(t),
+      dark: variables(t, true),
+      preset: t,
+    }),
+    "Tailwind v4":
+      css +
+      "\n" +
+      rule(":root", mapped(false)) +
+      "\n" +
+      rule(".dark", mapped(true)) +
+      "\n" +
+      rule(
+        "@theme inline",
+        Object.fromEntries(
+          Object.keys(mapped(false)).map((k) => [
+            k === "radius" ? "radius-md" : "color-" + k,
+            "var(--" + k + ")",
+          ])
+        )
+      ),
+    shadcn: json({
+      $schema: "https://ui.shadcn.com/schema/registry-item.json",
+      name: "artifact",
+      type: "registry:theme",
+      cssVars: { light: mapped(false), dark: mapped(true) },
+      css: {
+        ...(t.reduced
+          ? {
+              ".am *, .am, .am-veil, .am *::after, .am *::before": {
+                animation: "none!important",
+                transition: "none!important",
+                "scroll-behavior": "auto!important",
+              },
+            }
+          : {}),
+        ":root .am, :root .am-veil": Object.fromEntries(
+          Object.entries(variables(t)).map(([k, v]) => ["--" + k, v])
+        ),
+        ":root:has(.am[data-dark=true]) .am, :root:has(.am[data-dark=true]) .am-veil":
+          Object.fromEntries(
+            Object.entries(variables(t, true)).map(([k, v]) => ["--" + k, v])
+          ),
+      },
+    }),
+  }
+}

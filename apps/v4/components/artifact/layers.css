@@ -1,0 +1,423 @@
+/* Layer triggers use the shared density scale. Popovers keep the same measure
+   when portaled outside the panel that opened them. */
+.am .am-menubar,
+.am .am-tabs {
+  flex-wrap: wrap;
+  row-gap: var(--space-1);
+}
+.am .am-menubar {
+  gap: var(--control-gap);
+}
+.am .am-menubar button,
+.am .am-option,
+.am .am-sidebar button,
+.am .am-fold button,
+.am .am-tabs button,
+.am .am-chapter button {
+  min-block-size: var(--control-height);
+  padding-block: var(--space-1);
+  gap: var(--control-gap);
+  overflow-wrap: anywhere;
+  font-size: var(--control-font);
+  letter-spacing: var(--tracking-body);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-body);
+}
+.am .am-menubar button,
+.am .am-option,
+.am .am-sidebar button {
+  padding-inline: var(--control-pad);
+}
+.am .am-menubar button[data-state="open"] {
+  background: var(--selected);
+}
+.am .am-sidebar .am-stamp {
+  margin-inline-start: auto;
+}
+.am .am-sidebar > button:first-child {
+  margin-block-end: var(--space-2);
+  font-size: var(--text-lead);
+}
+.am .am-sidebar[data-compact="true"] {
+  inline-size: var(--control-height);
+}
+.am .am-sidebar button[aria-current="true"] {
+  background: var(--selected);
+  color: var(--ink);
+}
+.am .am-tabs {
+  gap: var(--space-4);
+  margin-block-end: var(--space-4);
+}
+.am .am-tabs button,
+.am .am-chapter button,
+.am .am-fold button {
+  align-items: center;
+  font-size: var(--text-body);
+}
+.am .am-tabs button small {
+  padding-block-start: 0;
+}
+.am .am-chapter > div {
+  padding-inline: var(--space-6) 0;
+}
+.am-chapter .am-disclosure > div:after {
+  content: "";
+  display: block;
+  block-size: var(--space-3);
+}
+.am-fold {
+  border-block: var(--hairline) solid var(--line);
+}
+.am-fold button {
+  width: 100%;
+  display: flex;
+  text-align: start;
+  justify-content: space-between;
+}
+.am-fold button > span {
+  flex: 1;
+}
+.am-fold button[data-state="open"] svg {
+  rotate: 180deg;
+}
+.am-fold > div {
+  overflow: hidden;
+}
+.am-fold .am-disclosure {
+  padding-inline: var(--space-4);
+  color: var(--gray);
+  line-height: var(--leading-body);
+}
+.am-fold .am-disclosure > div:before,
+.am-fold .am-disclosure > div:after {
+  content: "";
+  display: block;
+  block-size: var(--space-1);
+}
+.am-fold .am-disclosure > div:after {
+  block-size: var(--space-3);
+}
+.am .am-slide-window {
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+}
+.am-slide-window > div {
+  display: flex;
+}
+.am-slide-window figure {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+.am .am-slides figcaption {
+  padding-block-start: var(--space-2);
+  padding-inline-end: calc(2 * var(--control-height) + var(--space-3));
+  font-size: var(--text-lead);
+  min-block-size: calc(var(--control-height) + var(--space-2));
+  overflow-wrap: anywhere;
+}
+.am .am-slides > .am-flex {
+  inset-block-end: 0;
+  gap: var(--space-1);
+}
+.am .am-slides button {
+  width: var(--control-height);
+  padding: 0;
+}
+.am .am-avatars {
+  flex-wrap: wrap;
+  gap: var(--control-gap);
+}
+.am .am-avatar[data-size="small"] {
+  width: var(--control-small);
+  height: var(--control-small);
+}
+.am .am-avatar[data-size="medium"] {
+  width: var(--control-height);
+  height: var(--control-height);
+}
+.am .am-avatar[data-size="large"] {
+  width: var(--control-large);
+  height: var(--control-large);
+}
+.am .am-avatar[data-size] svg {
+  max-width: 100%;
+  height: auto;
+}
+.am-print-counter {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: var(--text-title);
+  letter-spacing: var(--tracking-tight);
+}
+.am-print-counter svg {
+  color: var(--green);
+}
+.am .am-context {
+  width: 100%;
+  min-height: calc(3 * var(--control-height));
+  padding-block: var(--space-2);
+  padding-inline: 0;
+  gap: var(--space-1);
+  border-radius: var(--control-radius);
+}
+.am .am-context > * {
+  padding: var(--space-1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .am .am-context:hover {
+    background: var(--hover);
+  }
+}
+.am-index-list {
+  height: calc(5 * var(--control-height));
+  min-height: 0;
+  max-height: 100%;
+}
+.am .am-index-list p {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: var(--control-font);
+  min-height: var(--control-height);
+  padding: var(--space-1) var(--space-3) var(--space-1) 0;
+}
+.am-index-list p small {
+  font-variant-numeric: tabular-nums;
+}
+.am .am-scroll [data-radix-scroll-area-viewport]:focus-visible {
+  outline-offset: calc(-1 * var(--rule));
+}
+.am .am-split [role="separator"] {
+  width: var(--control-small);
+  margin-inline: 0;
+  background: radial-gradient(currentColor var(--dot), transparent var(--dot))
+    center/var(--pitch) var(--pitch);
+  mask: linear-gradient(transparent 25%, currentColor 45% 55%, transparent 75%)
+    center/var(--control-icon) 100% no-repeat;
+}
+.am .am-split [role="separator"]:focus-visible {
+  color: var(--focus);
+  mask: none;
+  outline-offset: calc(-1 * var(--rule));
+}
+@media (hover: hover) and (pointer: fine) {
+  .am
+    .am-split
+    [role="separator"]:is(:hover, [data-separator="active"]):not(
+      :focus-visible
+    ) {
+    color: var(--focus);
+    mask-size: 100% 180%;
+  }
+}
+.am .am-notice {
+  grid-template-columns: var(--control-icon) auto minmax(0, 1fr);
+  align-items: center;
+  overflow-wrap: anywhere;
+  gap: var(--control-gap);
+  padding: var(--space-1) 0 var(--space-1) var(--control-gap);
+  font-size: var(--control-font);
+  min-height: var(--control-small);
+}
+.am-notice.info {
+  --tone: var(--info);
+}
+.am-notice.error {
+  --tone: var(--error);
+}
+.am-notice.success {
+  --tone: var(--success);
+}
+.am-notice.warning {
+  --tone: var(--warning);
+}
+.am .am-notice.warning .am-notice-symbol {
+  color: var(--tone);
+}
+.am.am-toasts .am-notice {
+  display: flex;
+  border-inline-start-color: var(--tone);
+}
+.am.am-toasts button,
+.am.am-popup button[aria-label="Close"],
+.am.am-palette button[aria-label="Close command palette"] {
+  display: grid;
+  place-items: center;
+  inline-size: var(--control-height);
+  block-size: var(--control-height);
+  flex: none;
+}
+.am.am-sonner[data-sonner-toaster] {
+  max-width: calc(100vw - 2 * var(--space-3));
+  z-index: var(--layer-toast);
+  pointer-events: auto;
+}
+.am.am-sonner [data-sonner-toast] {
+  width: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  border-radius: var(--control-radius);
+}
+.am-dispatch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--control-gap);
+  padding: var(--space-3);
+}
+.am.am-panel,
+.am.am-tray {
+  gap: var(--space-4);
+  padding: clamp(var(--space-4), 4vw, var(--space-6));
+  max-height: calc(100dvh - var(--space-6));
+  overflow-wrap: anywhere;
+}
+.am.am-panel.side {
+  max-height: 100dvh;
+}
+.am.am-panel h2,
+.am.am-tray h2 {
+  font-size: var(--text-title);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+}
+.am.am-panel h2 small {
+  margin-block-end: var(--space-2);
+}
+.am.am-panel.am-palette {
+  padding: 0;
+}
+.am.am-palette [cmdk-list] {
+  max-height: min(48dvh, calc(100dvh - 4 * var(--control-height)));
+}
+.am.am-palette [cmdk-input] {
+  font-size: var(--text-lead);
+}
+.am.am-palette [cmdk-root] > .am-flex,
+.am.am-palette header {
+  padding: var(--space-3) var(--space-4);
+}
+.am.am-palette [cmdk-root] > .am-flex {
+  padding-block-start: 0;
+  gap: var(--control-gap);
+}
+.am.am-palette footer {
+  padding: var(--space-3) var(--space-4);
+}
+.am.am-popup {
+  overflow-wrap: anywhere;
+}
+.am.am-popup.am-profile,
+.am.am-popup:has(h3) {
+  padding: var(--space-4);
+}
+.am.am-hint {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: reduce) {
+  .am.am-tray[data-vaul-drawer],
+  .am.am-sonner [data-sonner-toast] {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.am.am-tray {
+  width: min(100%, var(--drawer-width));
+  max-height: min(92dvh, calc(100dvh - var(--space-4)));
+  padding: var(--space-3) clamp(var(--space-4), 4vw, var(--space-8))
+    max(var(--space-5), env(safe-area-inset-bottom));
+  gap: var(--space-3);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border-top: var(--hairline) solid var(--line);
+}
+.am-tray > [data-vaul-handle] {
+  flex: none;
+  width: var(--space-12);
+  height: var(--space-1);
+  opacity: 1;
+  background: var(--ink);
+  border-radius: 0;
+}
+.am-tray > header,
+.am-tray > footer {
+  flex: none;
+}
+.am-tray > header {
+  border-bottom: var(--rule) solid;
+  padding-bottom: var(--space-3);
+}
+.am.am-tray h2 {
+  font-size: clamp(var(--text-title), 6cqi, var(--text-large));
+  letter-spacing: var(--tracking-display);
+}
+.am-tray-body {
+  display: grid;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+}
+.am-tray-body .am-scroll {
+  min-height: 0;
+}
+.am-tray-body [data-radix-scroll-area-viewport] {
+  overscroll-behavior: contain;
+}
+.am-tray-body [data-radix-scroll-area-viewport] > div > .am-stack {
+  padding-block: var(--space-2);
+}
+.am-tray-body p {
+  color: var(--gray);
+  font-size: var(--text-regular);
+}
+.am-tray-body label.am-row {
+  border-top: var(--hairline) solid var(--line);
+  padding-block-start: var(--space-3);
+}
+.am .am-tray-body [role="radiogroup"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.25em), 1fr));
+  gap: var(--space-2);
+}
+.am-tray-body [role="radiogroup"] label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-2);
+  min-height: var(--control-large);
+  background: var(--paper);
+  border-bottom: var(--rule) solid var(--line);
+  font-size: var(--text-regular);
+}
+.am-tray-body [role="radiogroup"] label:has([aria-checked="true"]) {
+  border-color: var(--ink);
+  background: var(--selected);
+}
+.am-tray > footer {
+  display: flex;
+  justify-content: flex-end;
+  border-top: var(--hairline) solid var(--line);
+  padding-top: var(--space-3);
+}
+.am .am-tray > footer .am-btn {
+  min-width: min(100%, calc(4 * var(--control-height)));
+}
+@media (max-height: 480px) {
+  .am.am-tray {
+    gap: var(--space-1);
+    padding-block: var(--space-2);
+    max-height: 96dvh;
+  }
+  .am-tray > header,
+  .am-tray > footer {
+    padding-block: var(--space-1);
+  }
+  .am.am-tray h2 {
+    font-size: var(--text-heading);
+  }
+}

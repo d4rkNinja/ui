@@ -1,0 +1,136 @@
+/* One rule follows the selected tab across unequal widths and wrapped rows.
+   Font loads and resizes update the endpoint without a transition. */
+.am-tabs {
+  position: relative;
+}
+.am-tab-rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--hairline);
+  height: var(--rule);
+  transform-origin: left top;
+  background: var(--coral);
+  pointer-events: none;
+}
+.am-tab-rule:not([data-target]) {
+  visibility: hidden;
+}
+.am-tabs:not(:has(:focus-visible)) .am-tab-rule[data-slide] {
+  transition: transform var(--panel-time) var(--ease-enter);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .am-tabs:not(:has(:focus-visible)) button,
+  .am-menubar:not(:has(:focus-visible)) > button,
+  .am-sidebar > button:not(:focus-visible),
+  .am-chapter button:not(:focus-visible) > small {
+    transition: var(--ink-motion);
+  }
+  /* Radix owns the outgoing tab panel. Animate only the newly exposed
+     panel so two different lines of copy never overlap. */
+  .am-tab-set:not(:has(.am-tabs :focus-visible))
+    > [role="tabpanel"][data-state="active"] {
+    transition: var(--arrival);
+    @starting-style {
+      opacity: var(--hidden);
+      transform: translateY(var(--shift));
+    }
+  }
+  .am-slides:not(:has(:focus-visible)) figcaption {
+    transition: var(--arrival);
+  }
+  .am-slides:not(:has(:focus-visible)) figure[aria-hidden="true"] figcaption {
+    opacity: var(--disabled);
+    transform: translateY(var(--shift));
+  }
+  .am-slides button:enabled svg {
+    transition: transform var(--menu) var(--ease-enter);
+  }
+  .am-slides button:enabled:first-child:active svg {
+    transform: translateX(calc(-1 * var(--rule)));
+  }
+  .am-slides button:enabled:last-child:active svg {
+    transform: translateX(var(--rule));
+  }
+}
+
+/* The inner track keeps Radix's mount measurements separate from the
+   reversible transition. Its intrinsic height follows live content. */
+.am-disclosure {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: var(--rest);
+  transition:
+    grid-template-rows var(--panel-time) var(--ease-enter),
+    opacity var(--motion) var(--ease-fade);
+}
+.am-disclosure > div {
+  min-block-size: 0;
+  overflow: hidden;
+}
+[data-state="closed"] > .am-disclosure,
+.am-sidebar[data-compact="true"] > .am-disclosure {
+  grid-template-rows: 0fr;
+  opacity: var(--hidden);
+  transition-duration: var(--float-time), var(--menu);
+  transition-timing-function: var(--ease-exit);
+}
+.am-fold > button > svg,
+.am-sidebar button[aria-expanded] > svg,
+.am-chapter > h3 > button > svg {
+  transition: rotate var(--panel-time) var(--ease-enter);
+}
+
+/* Keep the icon rail under the pointer while text recedes. */
+.am .am-sidebar {
+  margin-block: 0;
+  /* Reflow only the rail. Keep its icons at their original coordinates. */
+  transition: inline-size var(--panel-time) var(--ease-enter);
+}
+.am .am-sidebar[data-compact="true"] {
+  transition: inline-size var(--float-time) var(--ease-exit);
+}
+.am .am-sidebar > button {
+  overflow: clip;
+  padding-inline-start: calc((var(--control-height) - var(--icon)) / 2);
+}
+.am .am-cell:has(> .am-sidebar) {
+  justify-content: flex-start;
+}
+.am-rail-label {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: var(--control-gap);
+  align-items: center;
+  opacity: var(--rest);
+  transition:
+    opacity var(--motion) var(--ease-fade),
+    transform var(--panel-time) var(--ease-enter);
+}
+.am-sidebar[data-compact="true"] .am-rail-label {
+  transform: translateX(calc(-1 * var(--lift)));
+  opacity: var(--hidden);
+  transition-duration: var(--menu), var(--float-time);
+  transition-timing-function: var(--ease-exit);
+  pointer-events: none;
+}
+.am-sidebar[data-compact="true"]:dir(rtl) .am-rail-label {
+  transform: translateX(var(--lift));
+}
+.am-rail-label,
+.am-rail-sections {
+  white-space: nowrap;
+}
+
+/* Keyboard changes resolve before focus can advance into a clipped row.
+   A single accordion selection also closes the previously open sibling. */
+.am .am-sidebar:has(button:focus-visible),
+.am-chapters:has(> .am-chapter > h3 > button:focus-visible)
+  :is(.am-disclosure, button[aria-expanded] > svg),
+.am-fold:has(> button:focus-visible) > div > .am-disclosure,
+.am-sidebar:has(button:focus-visible) :is(.am-rail-label, .am-disclosure),
+:is(.am-fold, .am-sidebar) button:focus-visible > svg {
+  transition: none;
+}

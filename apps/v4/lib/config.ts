@@ -11,15 +11,19 @@ export const siteConfig = {
   navItems: [
     {
       href: "/",
-      label: "Home",
+      label: "Pixelcn",
     },
     {
       href: "/docs/installation",
       label: "Docs",
     },
     {
-      href: "/docs/components",
+      href: "/artifact#components",
       label: "Components",
+    },
+    {
+      href: "/artifact#studio",
+      label: "Creator Studio",
     },
     {
       href: "/blocks",

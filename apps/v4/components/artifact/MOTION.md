@@ -1,0 +1,47 @@
+# Motion in Artifact Modernism
+
+Try the [18 interactive examples](http://localhost:4000/artifact#foundations) or open the [variant catalogue](http://localhost:4000/artifact#proofs). Import components from the client entry point to load artifact.css automatically. Keep the stylesheet available to portals in the document body.
+
+## Studio, records and print
+
+Open [Creator Studio](http://localhost:4000/artifact#studio) and choose Motion. Raise and lower the test signal to preview the current timing, easing and press feedback. Device changes keep the preview mounted, so entered values and selections survive. The device indicator follows the selected width.
+
+The gallery staggers only its opening row. Pointer sorting and Kanban drops measure the old and new positions, then animate the displacement with transforms. Keyboard sorting stays immediate. Either the operating system preference or Studio's reduced motion setting disables travel. Use `node collection-motion-test.mjs` with the site running to check these paths.
+
+## Review
+
+| Before                                                         | After                                                                                                         | Why                                                                    |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Floating panels shared a fixed origin or vanished at dismissal | The final placement and anchor determine the origin. The closing panel stops accepting input while it leaves. | A collision flip keeps the motion connected to the trigger.            |
+| Repeated selection could restart a reveal                      | Persistent indicators transition from their current position.                                                 | A second click can reverse the first.                                  |
+| Stacked notices moved abruptly                                 | Surviving titles interpolate their measured displacement with critical damping.                               | New notices can enter without interrupting a swipe.                    |
+| Opening a modal invalidated styles across the gallery          | The catalogue measures its rows and skips offscreen rendering until needed.                                   | The browser has less work before the first frame.                      |
+| The fifth active toast evicted a mounted notice                | Radix closes the oldest notice and retains its root through the exit.                                         | Bursts preserve dismissal feedback without resetting surviving timers. |
+| A second press reset the text to its resting position          | The next press starts at the current transform and opacity.                                                   | Rapid activation stays continuous while the hit target remains fixed.  |
+| A collision shift could leave the origin on the wrong edge     | Zero-size Radix arrows measure the anchor. Base UI provides its own resolved origin.                          | Scaling follows the actual trigger without changing panel dimensions.  |
+| A reduced-motion carousel still coasted on release             | Embla settles at the selected snap on pointer release.                                                        | Direct dragging remains available without inertia.                     |
+
+## Choosing a preset
+
+Use tokens.css for time, distance, scale, opacity and easing. Use motion.ts for carousel attraction, the reduced motion query and the notification spring. CSS transitions handle reversible states. Radix holds closing layers for the transition plus one 60 Hz frame to allow compositor completion. Closing layers ignore pointer input. Base UI supplies starting and ending attributes. Vaul, Embla and Sonner retain their gesture handling.
+
+| Family                                                                                                        | Behaviour                                                                                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tooltip, Command                                                                                              | Tooltip uses 140/120 ms. Command uses 180/140 ms. Shortcuts focus immediately with a 120/100 ms fade.                                                                      |
+| Dropdown Menu, Context Menu, Navigation Menu, Menubar, Popover, Hover Card, Select, Combobox, Calendar picker | 180 ms in, 160 ms out. Use the resolved side and origin for anchored surfaces.                                                                                             |
+| Dialog, Alert Dialog                                                                                          | Panel and backdrop share 220 ms in and 180 ms out.                                                                                                                         |
+| Drawer, Sheet                                                                                                 | Solid panels slide for 280 ms in and 250 ms out. Only the backdrop fades.                                                                                                  |
+| Toast, Sonner                                                                                                 | Toast uses 200/140 ms. Sonner uses 250/140 ms so the fade finishes within its 200 ms removal window. Swipes track the pointer directly.                                    |
+| Button, Button Group and text actions                                                                         | Only the label moves down 1.5px and returns over 160 ms. Icon-only buttons change ink without moving their focus rings. Use ActionText for a standalone menu label.        |
+| Toggle, Toggle Group, Switch, Radio Group, Checkbox, Calendar                                                 | Wipe the selected ink and check mark over 180 ms. Switch lettering travels for 220 ms. Month grids fade while calendar navigation stays fixed.                             |
+| Field, Form, Input, Input Group, Input OTP, Native Select, Textarea, Label                                    | Animate focus or control state. Keep typing and caret movement immediate. Supported fine pointers get the menu preset for single native selects.                           |
+| Accordion, Collapsible, Tabs, Sidebar, Carousel                                                               | Disclosures use intrinsic grid tracks over 220/180 ms. The sidebar keeps its sections mounted and inert when compact. Tabs and carousel use measured indicators and Embla. |
+| Slider, Resizable, Scroll Area, Message Scroller                                                              | Keep scrolling and drag values synchronized with input. Animate the slider ticks, resize grip and scrollbar ink independently.                                             |
+| Progress, Spinner, Skeleton                                                                                   | Interpolate progress over 200 ms. Use stepped rotation and density shifts while waiting. Reduced motion keeps a static state.                                              |
+| Badge, Attachment, Code Block, Message, Bubble, Questionnaire                                                 | Restore and dismiss files and badges in place. Crossfade confirmation icons and message colors. Reveal answers with the new question.                                      |
+| Card, Chart, Table, Item, Breadcrumb, Pagination, Trace                                                       | Reveal print textures, plotted series, usage bars and page markers. Table and trace details expand to their content height on supported browsers.                          |
+| Alert, Aspect Ratio, Avatar, Direction, Empty, Kbd, Marker, Separator                                         | Introduce symbols and engraved portraits once. Ease the print crop between formats. Fold notes and animate direction, key presses and separator marks.                     |
+
+The gallery introduces offscreen examples once as they enter view. A single observer stops watching each example on arrival. Embedded controls keep their own interaction feedback when used outside the gallery.
+
+Test normal and reduced motion with keyboard, pointer and touch. Run node interaction-motion-test.mjs for 27 non-overlay interactions in both motion modes. With the gallery on port 4000 run node motion-test.mjs for 17 overlay lifecycles and the native picker on supported browsers. After a Next production build run node motion-profile.mjs for reversal, nested menus, notifications, focus, touch and 4x CPU sampling. It uses port 4198 and writes artifact-motion-trace.json to the system temporary directory. Compare mount latency separately from frame intervals during a transition.

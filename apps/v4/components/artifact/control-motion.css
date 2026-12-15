@@ -1,0 +1,384 @@
+.am-action-text {
+  display: inline-block;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Keep state visible even when motion is disabled. Icons stay mounted so
+   a rapid reversal starts at the current opacity and position. */
+.am-tick > span,
+.am-radio > span {
+  opacity: var(--rest);
+}
+.am :is(.am-tick, .am-radio)[data-state="unchecked"] > span {
+  opacity: var(--hidden);
+  transform: scale(var(--enter-scale));
+}
+.am [role="progressbar"].am-track {
+  overflow: clip;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .am-bank.am-group .am-btn:hover:enabled,
+  .am-toggle:enabled:hover,
+  .am .am-segments button[data-state="off"]:enabled:hover {
+    background: var(--hover);
+  }
+  .am :is(.am-lever, .am-radio, .am-tick):enabled:hover:not(:focus-visible) {
+    outline: var(--hairline) solid var(--gray);
+    outline-offset: var(--rule);
+  }
+}
+
+.am-segment-face {
+  display: none;
+}
+.am .am-btn.icon:enabled:active {
+  background-color: var(--selected);
+  color: var(--ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .am-report-grid:before {
+    transition: opacity var(--float-time) var(--ease-fade);
+  }
+  .am-optical[role="status"] {
+    transition: var(--arrival);
+    @starting-style {
+      opacity: var(--hidden);
+      transform: translateY(var(--shift));
+    }
+  }
+  .am .am-btn:not(:focus-visible) {
+    transition:
+      background-color var(--menu) var(--ease-fade),
+      color var(--menu) var(--ease-fade),
+      opacity var(--fast) var(--ease-fade);
+  }
+  .am .am-btn:enabled:active {
+    transition-duration: var(--press);
+  }
+  .am .am-btn.solid:enabled:active {
+    background-color: color-mix(in srgb, var(--ink) 84%, var(--paper));
+  }
+  .am .am-btn:is(.quiet, .text):enabled:active {
+    background-color: var(--selected);
+  }
+  .am .am-btn.danger:enabled:active {
+    background-color: var(--rose);
+  }
+  .am
+    :is(
+      .am-toggle,
+      .am-lever,
+      .am-tick,
+      .am-segments button,
+      button.am-directory
+    ):not(:focus-visible) {
+    transition-property: background-color, color;
+    transition-duration: var(--menu);
+    transition-timing-function: var(--ease-fade);
+  }
+  /* Reveal both pigments together. The hidden face repeats only the
+     visual label, so the accessible name and tab order stay unchanged. */
+  .am .am-segments button {
+    position: relative;
+  }
+  .am .am-segments button[data-state="on"] {
+    color: var(--ink);
+    background-color: var(--fog);
+  }
+  .am-segment-face {
+    position: absolute;
+    inset: 0;
+    padding-inline: var(--control-gap);
+    display: grid;
+    place-items: center;
+    background: var(--ink);
+    color: var(--paper);
+    pointer-events: none;
+    clip-path: inset(0 50%);
+  }
+  .am-segment-face:before {
+    content: attr(data-label);
+    min-inline-size: 0;
+  }
+  [data-state="on"] > .am-segment-face {
+    clip-path: inset(0);
+  }
+  .am-segments:not(:has(:focus-visible)) .am-segment-face {
+    transition: clip-path var(--float-time) var(--ease-enter);
+  }
+  .am-segments:not(:has(:focus-visible)) [data-state="off"] > .am-segment-face {
+    transition: clip-path var(--fast) var(--ease-exit);
+  }
+  .am-toggle {
+    position: relative;
+    isolation: isolate;
+  }
+  .am-toggle[data-state="on"] {
+    background: transparent;
+  }
+  .am-toggle:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    z-index: -1;
+    background-color: var(--selected);
+    transform-origin: left;
+    transform: scaleX(var(--compact-scale));
+    opacity: var(--hidden);
+    clip-path: inset(0 100% 0 0);
+  }
+  .am-toggle:not(:focus-visible):before {
+    transition:
+      transform var(--float-time) var(--ease-enter),
+      opacity var(--menu) var(--ease-fade),
+      clip-path var(--float-time) var(--ease-enter);
+  }
+  .am-toggle[data-state="on"]:before {
+    transform: none;
+    opacity: var(--rest);
+    clip-path: inset(0);
+  }
+  .am .am-btn[aria-busy="true"] .am-spinner {
+    transition: var(--feedback);
+    @starting-style {
+      opacity: var(--hidden);
+      transform: scale(var(--enter-scale));
+    }
+  }
+  .am :is(.am-tick, .am-radio):not(:focus-visible) > span {
+    transition:
+      opacity var(--menu) var(--ease-fade),
+      transform var(--float-time) var(--ease-enter),
+      clip-path var(--float-time) var(--ease-enter);
+  }
+  .am :is(.am-tick, .am-radio)[data-state="unchecked"] > span {
+    transition-duration: var(--press);
+    transition-timing-function: var(--ease-exit);
+  }
+  .am-radio[data-state="unchecked"] > span {
+    clip-path: circle(10%);
+  }
+  .am-radio[data-state="checked"] > span {
+    clip-path: circle(72%);
+  }
+  .am-tick:not(:focus-visible) i {
+    transition: background-color var(--menu) var(--ease-fade);
+  }
+  .am-tick[data-state="unchecked"] > span {
+    clip-path: inset(0 100% 0 0);
+  }
+  .am-tick:not([data-state="unchecked"]) > span {
+    clip-path: inset(0);
+  }
+  .am .am-lever:not(:focus-visible) > span {
+    transition: translate var(--panel-time) var(--ease-edge);
+  }
+  /* The marker grows in place. The text, focus ring and validation message
+     are never delayed by a transition. */
+  .am-entry > span:not(.am-row):after {
+    transition:
+      transform var(--motion) var(--ease-enter),
+      background-color var(--menu) var(--ease-fade);
+  }
+  .am-entry > span:not(.am-row):focus-within:after {
+    transform: scaleY(var(--marker-grow));
+  }
+  .am
+    :is(
+      .am-label small,
+      .am-counter,
+      .am-label-input,
+      .am-input-group,
+      .am-entry textarea,
+      .am-entry > label small,
+      .am-native-select small,
+      .am-input-group > :is(small, svg),
+      .am-entry > span,
+      .am-directory,
+      .am-field legend,
+      .am-form-status,
+      .am-form header > small
+    ) {
+    transition:
+      border-bottom-color var(--menu) var(--ease-fade),
+      background-color var(--menu) var(--ease-fade),
+      color var(--menu) var(--ease-fade);
+  }
+  .am-entry:not([data-error="true"]):focus-within > label small,
+  .am-native-select:focus-within small,
+  .am-input-group:focus-within > :is(small, svg),
+  .am-form:focus-within header > small,
+  .am-entry:focus-within .am-counter,
+  .am-field:focus-within legend {
+    color: var(--focus);
+  }
+  /* Confirm the completed code once. Typing and caret movement stay immediate. */
+  .am-otp[data-complete="true"] span {
+    transition: border-bottom-color var(--menu) var(--ease-fade);
+  }
+  .am-otp[data-complete="true"] span:nth-last-child(-n + 3) {
+    transition-delay: var(--stagger);
+  }
+  .am-native-select select:open {
+    border-color: var(--focus);
+  }
+  /* Keep touch pickers and listboxes native. The browser may flip the
+     picker above its anchor, so contract only along the shared width. */
+  @media (pointer: fine) {
+    @supports (appearance: base-select) and selector(::picker(select)) and
+      (transition-behavior: allow-discrete) {
+      .am-native-select select:not([multiple], [size]) {
+        appearance: base-select;
+        background: transparent;
+        border-radius: 0;
+        &::picker(select) {
+          appearance: base-select;
+          background: var(--paper);
+          color: var(--ink);
+          border: var(--hairline) solid var(--line);
+          border-radius: var(--sheet-radius);
+          box-shadow: var(--shadow);
+          padding: var(--space-1);
+          opacity: var(--hidden);
+          transform: scaleX(var(--compact-scale));
+          pointer-events: none;
+          transition:
+            opacity var(--menu) var(--ease-exit),
+            transform var(--menu) var(--ease-exit),
+            display var(--menu) allow-discrete,
+            overlay var(--menu) allow-discrete;
+        }
+        &:open::picker(select) {
+          pointer-events: auto;
+          opacity: var(--rest);
+          transform: none;
+          transition-duration: var(--float-time);
+          transition-timing-function: var(--ease-fade), var(--ease-enter);
+          @starting-style {
+            opacity: var(--hidden);
+            transform: scaleX(var(--compact-scale));
+          }
+        }
+        &:is(:focus-visible, :has(:focus-visible))::picker(select) {
+          transition: none;
+        }
+        & option {
+          min-height: var(--control-height);
+          padding-inline: var(--control-pad);
+          border-radius: var(--control-radius);
+          &:disabled {
+            color: var(--gray);
+          }
+          &:focus-visible {
+            outline: var(--rule) solid var(--focus);
+            outline-offset: calc(-1 * var(--rule));
+          }
+          @media (hover: hover) {
+            &:enabled:hover {
+              background: var(--hover);
+            }
+          }
+        }
+      }
+    }
+  }
+  .am :is(.am-form-status[data-success="true"], .am-entry [role="alert"]) {
+    transition:
+      transform var(--float-time) var(--ease-enter),
+      opacity var(--menu) var(--ease-fade),
+      color var(--menu) var(--ease-fade);
+    @starting-style {
+      opacity: var(--hidden);
+      transform: translateY(var(--shift));
+    }
+  }
+  .am :is(.am-select, .am-find) svg:last-child {
+    transition: var(--indicator-motion);
+  }
+  .am .am-select [aria-expanded="true"] > svg:last-child,
+  .am .am-find:has([aria-expanded="true"]) button > svg:last-child {
+    transform: rotate(180deg);
+  }
+
+  /* Preserve direct manipulation and immediate numerical readouts. */
+  .am .am-slider:not([data-disabled]) .am-thumb {
+    transition: transform var(--fast) var(--ease-enter);
+  }
+  /* A track press focuses the nearest thumb without pressing it directly. */
+  .am .am-slider:not([data-disabled]):active {
+    & .am-ticks i {
+      transition: background-color var(--release) var(--ease-fade);
+    }
+    & .am-thumb:focus {
+      transition-duration: var(--press);
+      transform: scaleY(var(--handle-press));
+    }
+    &[data-orientation="vertical"] .am-thumb:focus {
+      transform: scaleX(var(--handle-press));
+    }
+  }
+  .am-scale output {
+    font-variant-numeric: tabular-nums;
+    transition: transform var(--menu) var(--ease-enter);
+  }
+  .am-scale:has(.am-slider:active:not([data-disabled])) output {
+    transform: translateY(calc(-1 * var(--rule)));
+  }
+  .am-screen g {
+    transition: opacity var(--fast) var(--ease);
+  }
+  .am-screen[data-active="false"] g {
+    opacity: var(--disabled);
+  }
+  .am-screen[data-active="true"] g:nth-child(2) {
+    transition-delay: var(--stagger);
+  }
+  .am-screen[data-active="true"] g:nth-child(3) {
+    transition-delay: calc(2 * var(--stagger));
+  }
+
+  .am [role="progressbar"].am-track:not([data-state="indeterminate"]) > div {
+    transition: transform var(--motion) linear;
+  }
+  .am [role="progressbar"].am-track[data-state="indeterminate"] > div {
+    animation: am-register calc(var(--slow) * 4) var(--ease-move) infinite
+      alternate;
+  }
+  .am-spinner svg {
+    animation: am-sweep calc(var(--motion) * 5) steps(8) infinite;
+  }
+  .am-skeleton {
+    animation: am-density var(--cycle) var(--ease-move) infinite alternate;
+  }
+  .am-cal:focus-within:not(:has(:focus-visible))
+    :is(.rdp-range_start, .rdp-range_end)
+    button:before {
+    transition: var(--feedback);
+    @starting-style {
+      opacity: var(--hidden);
+      transform: scale(var(--enter-scale));
+    }
+  }
+  .am-ledger tr[data-selected] {
+    transition: background-color var(--press) ease;
+  }
+}
+
+@keyframes am-sweep {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes am-register {
+  to {
+    transform: translateX(233.333%);
+  }
+}
+@keyframes am-density {
+  to {
+    opacity: var(--disabled);
+  }
+}

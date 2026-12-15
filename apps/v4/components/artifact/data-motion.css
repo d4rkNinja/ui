@@ -1,0 +1,108 @@
+@media (prefers-reduced-motion: no-preference) {
+  /* Reveal the halftone and line together. The crosshair follows its point
+     immediately even on a fast sweep across the entire chart. */
+  .am-trend .am-series {
+    transform-origin: bottom;
+    transition: var(--arrival);
+    @starting-style {
+      opacity: var(--hidden);
+      transform: scaleY(var(--compact-scale));
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .am-trend:not(:has(:focus-visible)) :is(svg > line, svg > circle, output) {
+      transition: opacity var(--release) var(--ease-fade);
+      @starting-style {
+        opacity: var(--hidden);
+      }
+    }
+    .am-cal :is(td, nav) button {
+      transition: background-color var(--press) var(--ease-fade);
+    }
+  }
+
+  /* Keep day targets stationary while the new month settles. */
+  .am-cal:has(nav button:focus:not(:focus-visible)) .rdp-month_grid {
+    transition: opacity var(--float-time) var(--ease-fade);
+    @starting-style {
+      opacity: var(--hidden);
+    }
+  }
+  .am-cal nav button:not(:focus-visible) svg {
+    transition: transform var(--release) var(--ease-enter);
+  }
+  .am-cal .rdp-button_previous:enabled:active svg {
+    transform: translateX(calc(-1 * var(--rule)));
+  }
+  .am-cal .rdp-button_next:enabled:active svg {
+    transform: translateX(var(--rule));
+  }
+  .am-cal:focus-within:not(:has(:focus-visible)) .rdp-selected:before {
+    transition: var(--feedback);
+    @starting-style {
+      opacity: var(--hidden);
+      transform: scaleX(var(--compact-scale));
+    }
+  }
+
+  /* The page rule and legend underline share a reversible ink reveal.
+     Preserve the original page border's space and hit area. */
+  .am-pages button:not(.am-btn),
+  .am-legend {
+    position: relative;
+  }
+  .am-pages [aria-current] {
+    border-top-color: transparent;
+  }
+  .am-legend[aria-pressed="true"] {
+    box-shadow: none;
+  }
+  .am-pages button:not(.am-btn):before,
+  .am-legend:after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    pointer-events: none;
+    opacity: var(--hidden);
+    clip-path: inset(0 50%);
+  }
+  .am-pages button:not(.am-btn):before {
+    bottom: 100%;
+    height: var(--space-1);
+    background: var(--orange);
+  }
+  .am-legend:after {
+    top: 100%;
+    height: var(--rule);
+    background: currentColor;
+  }
+  .am-pages:not(:has(:focus-visible)) button:not(.am-btn):before,
+  .am-comparison:not(:has(:focus-visible)) .am-legend:after {
+    transition:
+      opacity var(--fast) var(--ease-fade),
+      clip-path var(--float-time) var(--ease-enter);
+  }
+  .am-pages button[aria-current]:not(.am-btn):before,
+  .am-legend[aria-pressed="true"]:after {
+    opacity: var(--rest);
+    clip-path: inset(0);
+  }
+  .am-ledger th button:not(:focus-visible) svg {
+    transition: transform var(--panel-time) var(--ease-enter);
+  }
+  .am-ledger th[aria-sort="ascending"] svg {
+    transform: rotate(180deg);
+  }
+
+  /* Keep filtering instant. Masked bars retain their original stripe pitch. */
+  .am-ledger:not(:has(input:focus, :focus-visible)) .am-usage i,
+  .am-comparison:not(:has(:focus-visible)) .am-bars [data-current] {
+    clip-path: inset(0);
+    transition:
+      opacity var(--float-time) var(--ease-fade),
+      clip-path var(--panel-time) var(--ease-enter);
+    @starting-style {
+      clip-path: inset(0 100% 0 0);
+    }
+  }
+}

@@ -1,0 +1,111 @@
+/* Give a new record one point of emphasis. Child controls remain usable
+   throughout and keep their own focus, press and selection transitions. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Follow the intrinsic box used by Radix so the caption and controls
+     move with the changing crop. */
+  .am-ratio [data-radix-aspect-ratio-wrapper] {
+    transition: padding-bottom var(--panel-time) var(--ease-enter);
+  }
+  .am-stack:has(.am-segments :focus-visible)
+    > .am-ratio
+    [data-radix-aspect-ratio-wrapper] {
+    transition: none;
+  }
+  .am
+    :is(
+      .am-notice-symbol,
+      .am-avatar > img,
+      .am-avatar > [role="img"],
+      .am-stamp[data-removable="false"]:not(.am-sidebar *, .status, .version),
+      .am-blank h3,
+      .am-print-counter > svg,
+      .am-collection .am-sun
+    ) {
+    transition: var(--arrival);
+    @starting-style {
+      opacity: var(--hidden);
+      transform: translateY(var(--shift)) scale(var(--compact-scale));
+    }
+  }
+  .am .am-avatars .am-avatar:nth-child(2) > * {
+    transition-delay: var(--stagger);
+  }
+  .am .am-avatars .am-avatar:nth-child(n + 3) > * {
+    transition-delay: calc(2 * var(--stagger));
+  }
+  .am .am-avatars .am-avatar:nth-child(n + 4) > * {
+    transition-delay: calc(3 * var(--stagger));
+  }
+  .am .am-notice {
+    transition: border-color var(--menu) var(--ease-fade);
+  }
+
+  /* Reveal the printed artwork within its existing crop. */
+  .am
+    :is(
+      .am-collection > canvas,
+      .am-feature .am-orbit,
+      .am-groove,
+      .am-stack > .am-print
+    ),
+  .am :is(.am-vacancy, .am-misprint)::after {
+    transition: clip-path var(--slow) var(--ease-enter);
+    clip-path: inset(0);
+    @starting-style {
+      clip-path: inset(0 100% 0 0);
+    }
+  }
+  .am .am-collection > canvas {
+    @starting-style {
+      clip-path: inset(100% 0 0 0);
+    }
+  }
+  .am .am-collection .icon svg {
+    transition: var(--indicator-motion);
+  }
+  .am .am-collection:has(.icon[aria-expanded="true"]) .am-sun {
+    transform: translateY(calc(-1 * var(--lift)));
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .am .am-collection:has(.icon:hover) .am-sun {
+      transform: translateY(calc(-1 * var(--lift)));
+    }
+    .am .am-collection .icon:hover svg {
+      transform: translate(var(--rule), calc(-1 * var(--rule)));
+    }
+    .am :is(.am-avatars, button) .am-avatar {
+      transition: var(--indicator-motion);
+    }
+    .am .am-avatars .am-avatar:hover,
+    .am button:hover .am-avatar {
+      transform: translateY(calc(-1 * var(--rule)));
+    }
+  }
+  /* Keep the separator's hit area fixed as the perforations open. */
+  .am .am-split [role="separator"]:not(:focus-visible) {
+    transition:
+      mask-size var(--motion) var(--ease-enter),
+      color var(--menu) var(--ease-fade);
+  }
+  .am
+    .am-split
+    [role="separator"]:is(:active, [data-separator="active"]):not(
+      :focus-visible
+    ) {
+    color: var(--focus);
+    mask-size: 100% 180%;
+  }
+  /* Animate the ink only. ScrollArea drives the thumb transform directly. */
+  .am-scroll [data-orientation="vertical"] > div {
+    transition: clip-path var(--menu) var(--ease-enter);
+    clip-path: inset(0 var(--hairline));
+  }
+  .am-scroll [data-orientation="vertical"]:active > div {
+    clip-path: inset(0);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .am-scroll [data-orientation="vertical"]:hover > div {
+      clip-path: inset(0);
+    }
+  }
+}

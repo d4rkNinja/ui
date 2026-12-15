@@ -1,0 +1,232 @@
+/* State transitions retarget on reversal. Radix Presence listens to an
+   animationend on the portaled node, so hold it for the exit transition
+   without ever driving its visual properties from a restarting keyframe. */
+@keyframes am-presence {
+  from,
+  to {
+    pointer-events: none;
+  }
+}
+/* Radix positions the portal with a second, full-size hit target. Let
+   clicks through that wrapper as soon as the surface starts closing. */
+[data-radix-popper-content-wrapper]:has(
+  > :is(.am-popup, .am-hint)[data-state="closed"]
+) {
+  pointer-events: none;
+}
+.am-popup[data-side],
+.am-hint,
+.am-nav-layer {
+  --enter-scale: var(--compact-scale);
+  --layer-time: var(--float-time);
+  --leave-time: var(--menu);
+  --layer-offset: translateY(calc(-1 * var(--shift)));
+  transform-origin: var(
+    --radix-popper-transform-origin,
+    var(--transform-origin, top center)
+  );
+}
+:is(.am-popup, .am-hint)[data-side="top"] {
+  --layer-offset: translateY(var(--shift));
+}
+:is(.am-popup, .am-hint)[data-side="left"] {
+  --layer-offset: translateX(var(--shift));
+}
+:is(.am-popup, .am-hint)[data-side="right"] {
+  --layer-offset: translateX(calc(-1 * var(--shift)));
+}
+.am.am-hint {
+  --layer-time: var(--fast);
+  --leave-time: var(--press);
+}
+.am-nav-layer {
+  transform-origin: top left;
+}
+.am-nav-layer:dir(rtl) {
+  transform-origin: top right;
+}
+.am-panel,
+.am-veil {
+  --enter-scale: var(--compact-scale);
+  --layer-time: var(--panel-time);
+  --leave-time: var(--float-time);
+  --layer-offset: translateY(var(--lift));
+  transform-origin: var(--origin);
+}
+.am-veil {
+  --layer-offset: translateY(0);
+  --enter-scale: var(--rest);
+}
+.am-palette,
+.am-veil[data-palette] {
+  --layer-time: var(--float-time);
+  --leave-time: var(--fast);
+  --layer-offset: translateY(var(--shift));
+}
+.am-veil[data-palette] {
+  --layer-offset: translateY(0);
+}
+.am-panel.side,
+.am-tray,
+.am-veil[data-edge] {
+  --layer-time: var(--edge-time);
+  --leave-time: var(--slow);
+  --enter-scale: var(--rest);
+  --layer-ease: var(--ease-edge);
+}
+.am-panel.side {
+  --layer-offset: translateX(100%);
+}
+.am-panel.side,
+.am-tray {
+  /* The scrim fades. Keep the moving sheet solid against it. */
+  --layer-alpha: var(--rest);
+}
+.am-tray {
+  --layer-offset: translateY(100%);
+}
+.am-toasts > li {
+  --layer-time: var(--motion);
+  --leave-time: var(--fast);
+  --layer-offset: translateY(var(--lift));
+  --enter-scale: var(--pressed);
+  transform-origin: bottom right;
+}
+.am-toasts {
+  display: grid;
+  gap: var(--space-2);
+  max-height: calc(100dvh - var(--space-12));
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.am-toasts > li {
+  min-width: 0;
+}
+.am-toasts > li[data-state="closed"] {
+  pointer-events: none;
+}
+.am-toasts > li[data-state="open"]:not([data-swipe]) {
+  overflow: visible;
+}
+.am-toasts > li[data-swipe="move"] {
+  transition: none;
+  transform: translateX(var(--radix-toast-swipe-move-x));
+}
+.am-toasts > li[data-swipe="end"] {
+  --layer-offset: translateX(100%);
+}
+.am.am-sonner [data-sonner-toast] {
+  transition-property: transform, opacity;
+  transition-duration: var(--slow);
+  transition-timing-function: var(--ease-edge);
+}
+.am.am-sonner [data-sonner-toast][data-removed="true"] {
+  /* Leave a scheduling margin before Sonner's fixed unmount deadline. */
+  transition-duration: var(--fast);
+  transition-timing-function: var(--ease-exit);
+  pointer-events: none;
+}
+.am.am-sonner [data-sonner-toast][data-swiping="true"] {
+  transition: none;
+}
+
+/* Retain the gesture engine's pointer tracking and velocity calculation. */
+.am.am-tray[data-vaul-drawer][data-state][data-vaul-drawer-direction],
+.am-veil[data-vaul-overlay][data-state] {
+  animation-name: none;
+  will-change: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(
+    .am-popup[data-side],
+    .am-hint,
+    .am-nav-layer,
+    .am-panel,
+    .am-tray,
+    .am-veil,
+    .am-toasts > li
+  ) {
+    opacity: var(--rest);
+    transform: none;
+    transition:
+      transform var(--layer-time) var(--layer-ease, var(--ease-enter)),
+      opacity var(--layer-time) var(--ease-fade);
+  }
+  @starting-style {
+    :is(
+      .am-popup[data-side],
+      .am-hint,
+      .am-nav-layer,
+      .am-panel,
+      .am-tray,
+      .am-veil,
+      .am-toasts > li
+    ) {
+      opacity: var(--layer-alpha, var(--hidden));
+      transform: var(--layer-offset) scale(var(--enter-scale));
+    }
+  }
+  :is(
+    .am-popup[data-side],
+    .am-hint,
+    .am-nav-layer,
+    .am-panel,
+    .am-tray,
+    .am-veil,
+    .am-toasts > li
+  ):is([data-state="closed"], [data-ending-style], [data-starting-style]) {
+    opacity: var(--layer-alpha, var(--hidden));
+    transform: var(--layer-offset) scale(var(--enter-scale));
+    pointer-events: none !important;
+    transition-duration: var(--leave-time);
+    transition-timing-function: var(--ease-exit);
+  }
+  :is(
+    .am-popup[data-side],
+    .am-hint,
+    .am-nav-layer,
+    .am-panel,
+    .am-tray,
+    .am-veil,
+    .am-toasts > li
+  )[data-state="closed"] {
+    animation: am-presence calc(var(--leave-time) + var(--presence-buffer)) both !important;
+  }
+  /* Keep focus and typing immediate on shortcut paths. */
+  .am-veil[data-state],
+  .am.am-hint[data-state="instant-open"],
+  .am-palette[data-shortcut] {
+    transition-property: opacity;
+  }
+  .am.am-hint[data-state="instant-open"],
+  .am-palette[data-shortcut],
+  .am-veil[data-shortcut] {
+    --layer-time: var(--press);
+    --leave-time: var(--release);
+    --layer-offset: translateY(0);
+    --enter-scale: var(--rest);
+  }
+}
+.am-tray[data-vaul-drawer][data-state="closed"] {
+  transform: translateY(100%) !important;
+}
+.am.am-tray[data-vaul-drawer][data-state][data-vaul-drawer-direction] {
+  transition-duration: var(--layer-time);
+  transition-timing-function: var(--ease-edge);
+}
+.am.am-tray[data-vaul-drawer][data-state="closed"],
+.am-veil[data-vaul-overlay][data-state="closed"] {
+  /* A swipe release can leave an inline transition on both Vaul nodes. */
+  transition-duration: var(--leave-time) !important;
+  transition-timing-function: var(--ease-exit) !important;
+}
+.am-veil[data-vaul-overlay][data-state="closed"] {
+  opacity: 0 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .am.am-tray[data-vaul-drawer][data-state],
+  .am-veil[data-vaul-overlay][data-state] {
+    animation: none !important;
+    transition: none !important;
+  }
+}

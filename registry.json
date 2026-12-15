@@ -1,0 +1,67 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "pixelcn",
+  "homepage": "https://github.com/d4rkNinja/ui",
+  "items": [
+    {
+      "name": "expandable-sheet",
+      "type": "registry:ui",
+      "title": "Expandable Sheet",
+      "description": "Side sheet that morphs out of its trigger (FLIP shared-element open) above the standard slide. Reduced motion and keyboard focus fall back to the plain slide.",
+      "dependencies": ["radix-ui", "lucide-react"],
+      "files": [
+        {
+          "path": "registry/pixelcn/expandable-sheet.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        ".am-expandable": {
+          "display": "contents"
+        },
+        "[data-expandable-panel]": {
+          "--edge-time": "250ms",
+          "--ease-edge": "cubic-bezier(0.22, 0.61, 0.36, 1)"
+        }
+      },
+      "categories": ["overlay", "sheet"]
+    },
+    {
+      "name": "expandable-drawer",
+      "type": "registry:ui",
+      "title": "Expandable Drawer",
+      "description": "Bottom drawer that morphs up out of its trigger (FLIP shared-element open) above the Vaul slide. Drag, dismissal and focus stay with Vaul.",
+      "dependencies": ["vaul", "lucide-react"],
+      "files": [
+        {
+          "path": "registry/pixelcn/expandable-drawer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        ".am-expandable": {
+          "display": "contents"
+        },
+        "[data-expandable-panel]": {
+          "--edge-time": "250ms",
+          "--ease-edge": "cubic-bezier(0.22, 0.61, 0.36, 1)"
+        }
+      },
+      "categories": ["overlay", "drawer"]
+    },
+    {
+      "name": "expandable-sidebar",
+      "type": "registry:ui",
+      "title": "Expandable Sidebar",
+      "description": "Collapsible workspace rail: expanded list, collapsed icon rail, sections disclosure. No portal; pair with the expandable sheet on mobile.",
+      "dependencies": ["lucide-react"],
+      "files": [
+        {
+          "path": "registry/pixelcn/expandable-sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": ["navigation", "sidebar"]
+    }
+  ]
+}

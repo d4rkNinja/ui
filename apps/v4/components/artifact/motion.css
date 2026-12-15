@@ -14,6 +14,17 @@
 ) {
   pointer-events: none;
 }
+/* The expandable beat owns only the independent scale property. Placement
+   transforms and opacity stay on the established layer paths, so collision
+   flips, exit presence, and gesture drawers keep their current behavior. */
+@keyframes am-expand {
+  from {
+    scale: var(--enter-compact, 0.9);
+  }
+  to {
+    scale: 1;
+  }
+}
 .am-popup[data-side],
 .am-hint,
 .am-nav-layer {
@@ -72,6 +83,7 @@
   --layer-time: var(--edge-time);
   --leave-time: var(--slow);
   --enter-scale: var(--rest);
+  --enter-compact: 1;
   --layer-ease: var(--ease-edge);
 }
 .am-panel.side {
@@ -130,6 +142,15 @@
   transition: none;
 }
 
+/* The floating Base UI layers reuse the body popup path once mounted. */
+.am-combobox-layer,
+.am-submenu {
+  --enter-scale: var(--compact-scale);
+  --layer-time: var(--float-time);
+  --leave-time: var(--menu);
+  --enter-compact: 0.9;
+}
+
 /* Retain the gesture engine's pointer tracking and velocity calculation. */
 .am.am-tray[data-vaul-drawer][data-state][data-vaul-drawer-direction],
 .am-veil[data-vaul-overlay][data-state] {
@@ -139,6 +160,8 @@
 @media (prefers-reduced-motion: no-preference) {
   :is(
     .am-popup[data-side],
+    .am-combobox-layer,
+    .am-submenu,
     .am-hint,
     .am-nav-layer,
     .am-panel,
@@ -148,13 +171,30 @@
   ) {
     opacity: var(--rest);
     transform: none;
+    scale: 1;
     transition:
       transform var(--layer-time) var(--layer-ease, var(--ease-enter)),
       opacity var(--layer-time) var(--ease-fade);
   }
+  /* Expand the footprint on its own property, after the surface lands.
+     The second scale beat restarts from the rendered frame on reversal. */
+  :is(
+    .am-popup[data-side],
+    .am-combobox-layer,
+    .am-submenu,
+    .am-hint,
+    .am-nav-layer,
+    .am-panel,
+    .am-tray
+  ) {
+    animation: am-expand var(--layer-time)
+      var(--layer-ease, var(--ease-enter));
+  }
   @starting-style {
     :is(
       .am-popup[data-side],
+      .am-combobox-layer,
+      .am-submenu,
       .am-hint,
       .am-nav-layer,
       .am-panel,
@@ -168,6 +208,8 @@
   }
   :is(
     .am-popup[data-side],
+    .am-combobox-layer,
+    .am-submenu,
     .am-hint,
     .am-nav-layer,
     .am-panel,
@@ -183,6 +225,8 @@
   }
   :is(
     .am-popup[data-side],
+    .am-combobox-layer,
+    .am-submenu,
     .am-hint,
     .am-nav-layer,
     .am-panel,
@@ -191,6 +235,154 @@
     .am-toasts > li
   )[data-state="closed"] {
     animation: am-presence calc(var(--leave-time) + var(--presence-buffer)) both !important;
+  }
+  /*
+    Staggered content arrival. The first overlay block lands with the
+    footprint; later siblings add one stagger quantum each. Only direct
+    overlay children participate, so nested menus and portals keep their
+    own timing. Exiting and focus-visible paths stay immediate.
+  */
+  :is(
+    .am-popup,
+    .am-combobox-layer,
+    .am-submenu,
+    .am-panel,
+    .am-tray,
+    .am-nav-layer
+  )
+    > :nth-child(2) {
+    --grow-delay: var(--stagger);
+  }
+  :is(
+    .am-popup,
+    .am-combobox-layer,
+    .am-submenu,
+    .am-panel,
+    .am-tray,
+    .am-nav-layer
+  )
+    > :nth-child(n + 3) {
+    --grow-delay: calc(2 * var(--stagger));
+  }
+  :is(
+    .am-popup,
+    .am-combobox-layer,
+    .am-submenu,
+    .am-panel,
+    .am-tray,
+    .am-nav-layer
+  )
+    > :is(
+      header,
+      h1,
+      h2,
+      h3,
+      div,
+      form,
+      section,
+      table,
+      ul,
+      ol,
+      footer,
+      .am-row,
+      .am-flex,
+      .am-stack,
+      .am-tray-body,
+      [cmdk-root]
+    ) {
+    transition:
+      opacity var(--menu) var(--ease-fade),
+      transform var(--float-time) var(--ease-enter),
+      filter var(--float-time) var(--ease-fade);
+    transition-delay: var(--grow-delay, 0ms);
+  }
+  @starting-style {
+    :is(
+      .am-popup,
+      .am-combobox-layer,
+      .am-submenu,
+      .am-panel,
+      .am-tray,
+      .am-nav-layer
+    )
+      > :is(
+        header,
+        h1,
+        h2,
+        h3,
+        div,
+        form,
+        section,
+        table,
+        ul,
+        ol,
+        footer,
+        .am-row,
+        .am-flex,
+        .am-stack,
+        .am-tray-body,
+        [cmdk-root]
+      ) {
+      opacity: var(--hidden);
+      filter: blur(var(--rule));
+      transform: translateY(var(--shift));
+    }
+  }
+  :is(
+    .am-popup,
+    .am-combobox-layer,
+    .am-submenu,
+    .am-panel,
+    .am-tray,
+    .am-nav-layer
+  ):is([data-state="closed"], [data-ending-style], [data-starting-style])
+    > :is(
+      header,
+      h1,
+      h2,
+      h3,
+      div,
+      form,
+      section,
+      table,
+      ul,
+      ol,
+      footer,
+      .am-row,
+      .am-flex,
+      .am-stack,
+      .am-tray-body,
+      [cmdk-root]
+    ) {
+    transition: none;
+  }
+  :is(
+    .am-popup,
+    .am-combobox-layer,
+    .am-submenu,
+    .am-panel,
+    .am-tray,
+    .am-nav-layer
+  ):has(:focus-visible)
+    > :is(
+      header,
+      h1,
+      h2,
+      h3,
+      div,
+      form,
+      section,
+      table,
+      ul,
+      ol,
+      footer,
+      .am-row,
+      .am-flex,
+      .am-stack,
+      .am-tray-body,
+      [cmdk-root]
+    ) {
+    transition: none;
   }
   /* Keep focus and typing immediate on shortcut paths. */
   .am-veil[data-state],

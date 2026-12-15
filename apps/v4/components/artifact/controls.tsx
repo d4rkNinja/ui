@@ -560,11 +560,15 @@ export function Passcode({
   onComplete,
   label = "Verification code",
   maxLength = 6,
+  size,
   ...props
 }: {
   onComplete?: (code: string) => void
   label?: string
   maxLength?: 4 | 6
+  /** Slot height follows the shared control sizes; omit for the ambient
+   *  --control-height of the surrounding [data-size] context. */
+  size?: "small" | "medium" | "large"
 } & Pick<
   ComponentProps<typeof OTPInput>,
   | "name"
@@ -588,6 +592,7 @@ export function Passcode({
       render={({ slots }) => (
         <div
           className="am-otp"
+          data-size={size}
           data-length={maxLength}
           data-complete={slots.every((slot) => slot.char !== null)}
           data-disabled={props.disabled}

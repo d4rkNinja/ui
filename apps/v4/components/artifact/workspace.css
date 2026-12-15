@@ -228,10 +228,10 @@
   min-width: 0;
 }
 .am-ws-split {
-  height: calc(6 * var(--control-height));
+  height: calc(6 * var(--control-height) + 2 * var(--card-pad));
 }
 .am-ws-split[data-vertical="true"] {
-  height: calc(9 * var(--control-height));
+  height: calc(9 * var(--control-height) + 2 * var(--card-pad));
 }
 .am-ws-split [data-panel] > div > div {
   padding: calc(2 * var(--card-pad) / 3);
@@ -313,7 +313,7 @@
 }
 .am-ws-board > section {
   container: am-lane / inline-size;
-  flex: 1 1 max(10.5em, calc(4 * var(--control-height)));
+  flex: 1 1 calc(5 * var(--control-height));
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -417,6 +417,52 @@
   .am-ws-card .am-screen,
   .am-ws-card > small:last-child {
     display: none;
+  }
+}
+/* Narrow-pane collapse: detail stacks, lanes go full width. Container queries
+   are stripped of literals by build.mjs, matching the existing rail pattern. */
+.am-ws-detail {
+  container: am-detail / inline-size;
+}
+@container am-detail (max-width:34rem) {
+  .am-ws-detail nav,
+  .am-ws-detail > div {
+    flex-basis: 100%;
+  }
+  .am-ws-detail nav button {
+    flex-basis: calc(3 * var(--control-height));
+  }
+}
+@container am-lane (max-width:12rem) {
+  .am-ws-board > section {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 700px) {
+  .am-ws-split {
+    height: calc(8 * var(--control-height));
+  }
+  .am-ws-split[data-vertical="true"] {
+    height: calc(10 * var(--control-height));
+  }
+  .am-ws-board > section {
+    flex-basis: 100%;
+  }
+  .am-ws-files nav {
+    flex-wrap: wrap;
+  }
+}
+@media (pointer: coarse) {
+  .am-ws-board article {
+    min-block-size: var(--control-large);
+  }
+  .am-ws-links button,
+  .am-ws-actions button,
+  .am-ws-dock button,
+  .am-ws-detail nav button,
+  .am-ws-files > button,
+  .am-ws-files nav button {
+    min-block-size: var(--control-large);
   }
 }
 @container am-lane (min-width:12rem) and (max-width:16rem) {

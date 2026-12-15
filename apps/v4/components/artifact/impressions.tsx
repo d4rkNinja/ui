@@ -447,10 +447,7 @@ export function PigmentLabel({
   children: ReactNode
 }) {
   return (
-    <small
-      className="am-pigment"
-      style={{ "--pigment": "var(--" + tone + ")" } as React.CSSProperties}
-    >
+    <small className="am-pigment" data-tone={tone}>
       {children}
     </small>
   )

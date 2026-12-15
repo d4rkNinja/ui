@@ -155,7 +155,10 @@ try {
   await click(".am-proofs .quiet")
   await page.waitForSelector(".am-panel.side")
   await escape()
-  await click(".am-proofs button:last-child")
+  // Each proof trigger is the only child of its expandable wrapper, so
+  // `button:last-child` matches all three and clicks the dialog. Target the
+  // tray wrapper (the one with data-expandable="") instead.
+  await click('.am-proofs .am-expandable[data-expandable=""] button')
   await page.waitForSelector(".am-tray")
   await page.keyboard.press("Escape")
   await page.waitForSelector(".am-tray", { hidden: true })

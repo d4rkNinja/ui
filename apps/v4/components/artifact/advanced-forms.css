@@ -45,14 +45,14 @@
   display: flex;
   align-items: center;
   min-block-size: var(--control-height);
-  gap: var(--space-1);
+  gap: var(--control-gap);
 }
 .am-af-tags,
 .am-af-edit {
   background: var(--paper);
   border: var(--hairline) solid var(--line);
   border-radius: var(--control-radius);
-  padding-inline: var(--control-gap);
+  padding-inline: var(--control-pad);
   text-align: start;
   justify-content: space-between;
 }
@@ -69,7 +69,8 @@
 }
 .am .am-af-tags input:not([type="hidden"]) {
   flex: 1 1 6em;
-  min-block-size: calc(var(--control-height) - var(--space-1));
+  block-size: var(--control-height);
+  min-block-size: 0;
 }
 .am .am-af-tags input:focus-visible {
   outline: none;
@@ -77,9 +78,9 @@
 .am-af-tag {
   display: flex;
   align-items: center;
+  min-block-size: calc(var(--control-height) - var(--space-2));
   max-inline-size: 100%;
   gap: var(--space-1);
-  margin-block: var(--space-half);
   padding-inline-start: var(--space-2);
   background: var(--fog);
   color: var(--ink);
@@ -134,7 +135,8 @@
   );
   background-position: 0 0;
   background-size: var(--pitch) var(--pitch);
-  padding: var(--space-5) var(--control-pad);
+  min-block-size: calc(4 * var(--control-height));
+  padding: var(--space-3) var(--control-pad);
   border: var(--hairline) dashed var(--gray);
   border-radius: var(--sheet-radius);
   text-align: center;
@@ -154,7 +156,7 @@
 .am-af-steps {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1);
+  gap: var(--control-gap);
   list-style: none;
   padding: 0;
   inline-size: 100%;
@@ -222,11 +224,45 @@
   white-space: nowrap;
 }
 .am .am-entry > span:has(.am-af-number) > .am-btn.icon,
-.am .am-af > .am-entry > span > .am-btn.icon,
-.am .am-entry input.am-af-color {
+.am .am-af > .am-entry > span > .am-btn.icon {
   block-size: calc(var(--control-height) - var(--rule));
+  inline-size: var(--control-height);
+  flex: none;
+  min-block-size: 0;
+}
+.am .am-entry input.am-af-color {
+  block-size: var(--control-height);
+  inline-size: var(--control-height);
   min-block-size: 0;
 }
 .am .am-af > .am-entry > span > .am-swap {
   background: transparent;
+}
+/* Rows holding advanced controls sit flush with core Entry/Button/NativeSelect
+   rows in mixed lines (e.g. FilterBuilder .am-data-line). */
+.am .am-data-line :is(.am-af-tags, .am-af-edit, .am-af-stars) {
+  flex: 1 1 8em;
+  min-inline-size: min(100%, 7em);
+}
+.am .am-data-line .am-af-range {
+  flex: 1 1 16em;
+  min-inline-size: 0;
+  align-items: flex-end;
+}
+.am .am-data-line :is(.am-af-tags, .am-af-edit) > input:not([type="hidden"]) {
+  min-inline-size: 0;
+}
+.am .am-af-range > .am-render,
+.am .am-af-range > * {
+  min-inline-size: 0;
+}
+/* Fine-pointer rows keep entry height; coarse pointers take the large kit. */
+@media (pointer: coarse) {
+  .am .am-af-tags input:not([type="hidden"]) {
+    block-size: var(--control-large);
+  }
+  .am .am-af-tag button {
+    inline-size: calc(var(--control-large) - var(--space-2));
+    block-size: calc(var(--control-large) - var(--space-2));
+  }
 }

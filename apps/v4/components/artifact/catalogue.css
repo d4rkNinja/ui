@@ -12,8 +12,42 @@
 .am-proof .am-grid {
   align-items: start;
 }
+/*
+ * Component detail (#slug): at most four tight columns; device widths still
+ * come from studio.css data-device rules (Mobile 390 / Tablet 768 tokenized).
+ */
+.am-gallery .am-proof .am-proof-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-3);
+}
+.am-gallery .am-proof .am-proof-grid > section {
+  grid-column: span 1;
+}
+.am-gallery .am-proof .am-proof-grid > section:only-child {
+  grid-column: 1/-1;
+}
+.am-gallery .am-proof .am-proof-grid .am-cell {
+  min-height: 0;
+}
+.am-gallery .am-proof .am-proof-grid .am-caption {
+  font-size: var(--text-small);
+  padding-block-start: var(--space-1);
+}
+@media (max-width: 1030px) {
+  .am-gallery .am-proof .am-proof-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .am-gallery .am-proof .am-proof-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .am-gallery .am-proof .am-proof-grid > section {
+    grid-column: 1/-1;
+  }
+}
 .am-proof {
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-4);
 }
 .am-proof h2 a {
   display: inline-flex;
@@ -24,15 +58,15 @@
 .am-proof > p {
   max-width: 64ch;
   color: var(--gray);
-  margin-block: var(--space-2) var(--space-5);
+  margin-block: var(--space-1) var(--space-3);
 }
 .am-back,
 .am-sizing form {
   border-block-start: var(--rule) solid;
-  padding-block: var(--space-3);
+  padding-block: var(--space-2);
 }
 .am-sizing {
-  margin-top: var(--space-8);
+  margin-top: var(--space-5);
   max-width: var(--form-width);
 }
 .am-grid > .am-cell .am-row > i {
@@ -128,8 +162,8 @@
   overflow-wrap: anywhere;
 }
 .am-motion-examples {
-  margin-top: var(--space-8);
-  padding-top: var(--space-4);
+  margin-top: var(--space-5);
+  padding-top: var(--space-3);
   border-top: var(--rule) solid;
 }
 .am-motion-examples > p,
@@ -140,6 +174,96 @@
 .am-motion-examples .am-caption + p {
   margin-top: var(--space-1);
   font-size: var(--text-body);
+}
+
+/*
+ * Compact gallery chrome. Selectors carry .am-gallery so they win over the
+ * later-loaded print.css sheet without editing it (or base.css).
+ */
+.am-gallery > header .am-wrap {
+  min-height: var(--nav-height);
+  padding-block: var(--space-1);
+}
+.am-gallery .am-brand {
+  font-size: var(--text-heading);
+  gap: var(--space-2);
+}
+.am-gallery .am-brand svg {
+  width: var(--space-6);
+  height: var(--space-6);
+}
+.am-gallery > header nav {
+  gap: var(--space-4);
+  margin-inline-start: var(--space-5);
+  flex-wrap: wrap;
+}
+.am-gallery .am-hero {
+  padding-block: var(--space-4) var(--space-3);
+  gap: var(--space-4);
+  align-items: start;
+}
+.am-gallery .am-hero h1 {
+  font-size: clamp(var(--text-heading), 3vw, var(--text-title));
+  margin-block-start: var(--space-1);
+}
+.am-gallery .am-imprint {
+  width: min(30%, calc(41 * var(--unit)));
+}
+.am-gallery .am-filter {
+  margin-bottom: var(--space-3);
+}
+.am-gallery .am-filter nav {
+  gap: var(--space-4);
+}
+.am-gallery .am-filter nav button {
+  padding-block: var(--space-2);
+}
+.am-gallery .am-grid {
+  gap: var(--space-4) var(--space-3);
+}
+.am-gallery .am-grid > section {
+  gap: 0;
+}
+.am-gallery .am-caption {
+  gap: var(--space-2);
+  padding-block-start: var(--space-2);
+  font-size: var(--text-small);
+}
+.am-gallery .am-proof .am-grid {
+  gap: var(--space-3) var(--space-3);
+}
+.am-gallery .am-proof h2 {
+  font-size: var(--text-heading);
+  letter-spacing: var(--tracking-tight);
+}
+.am-gallery .am-proof h2 a svg {
+  width: var(--icon-small);
+  height: var(--icon-small);
+}
+.am-gallery .am-cell:not(.full):not([data-plate]) {
+  padding: var(--card-pad);
+  gap: var(--space-3);
+}
+.am-gallery .am-px-board .am-preview {
+  padding: var(--space-3);
+}
+.am-gallery
+  .am-cell
+  :is(
+    .am-signal,
+    .am-collection,
+    .am-analytics,
+    .am-id,
+    .am-record,
+    .am-editorial,
+    .am-feature,
+    .am-status
+  ) {
+  min-height: 0;
+}
+.am-gallery .am-publishing {
+  margin-top: var(--space-4);
+  padding-block: var(--space-2);
 }
 
 @media (prefers-reduced-motion: no-preference) {

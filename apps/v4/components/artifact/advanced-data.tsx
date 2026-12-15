@@ -186,6 +186,8 @@ export type DataColumn<T> = Option & {
   /** Initial width in em. */
   width?: number
   mobile?: "summary" | "details"
+  /** Secondary in the tablet (compact) tier even when the column budget fits. */
+  hideTablet?: boolean
   mobileRender?: (record: T) => ReactNode
 }
 export type DataTableProps<T> = {
@@ -197,6 +199,8 @@ export type DataTableProps<T> = {
   primary?: string
   pageSize?: number
   mode?: "auto" | "scroll" | "cards"
+  /** Container width in em below which the tablet (compact) tier engages. Defaults to 64. */
+  compactBelow?: number
   actions?: (row: T) => ReactNode
   details?: (row: T) => ReactNode
   childrenOf?: (row: T) => readonly T[] | undefined
@@ -236,6 +240,7 @@ export function DataTable<T>({
   selected,
   onSelectionChange,
   mode = "auto",
+  compactBelow: rawCompactBelow = 64,
 }: DataTableProps<T>) {
   const { ref, width, em } = useMeasure()
   const captureRows = useReorderMotion(
@@ -264,6 +269,13 @@ export function DataTable<T>({
     Math.max(7, widths[c.id] ?? c.width ?? 10)
   const available = width / em
   const cards = mode === "cards" || (mode === "auto" && available < 38)
+  const compactBelow = Math.max(39, rawCompactBelow || 64)
+  // Tablet tier: below compactBelow, hideTablet columns are always secondary.
+  const tablet =
+    !cards &&
+    mode === "auto" &&
+    width > 0 &&
+    available < compactBelow
   // Reserve space for selection, disclosure and the contextual action.
   const overhead = 8 + (actions ? 9 : 0)
   let budget = available - overhead - (key ? columnSize(key) : 0)
@@ -271,7 +283,11 @@ export function DataTable<T>({
   for (const c of visible
     .slice()
     .sort((a, b) => (b.priority ?? 0) - (a.priority ?? 0))) {
-    if (c !== key && (mode === "scroll" || budget >= columnSize(c))) {
+    if (
+      c !== key &&
+      !(tablet && c.hideTablet && c !== key) &&
+      (mode === "scroll" || budget >= columnSize(c))
+    ) {
       kept.add(c)
       budget -= columnSize(c)
     }
@@ -283,6 +299,12 @@ export function DataTable<T>({
     ),
   ]
   const secondary = visible.filter((c) => !shown.includes(c))
+  const layout: "table" | "compact" | "cards" = cards
+    ? "cards"
+    : mode === "scroll" || (!tablet && !secondary.length)
+      ? "table"
+      : "compact"
+  // Below compactBelow the tablet tier engages even when every column fits.
   const sorted = visible.find((c) => c.id === sort.id)
   function changeSort(id: string) {
     order({ id, desc: id === sort.id && !sort.desc })
@@ -507,7 +529,7 @@ export function DataTable<T>({
       role="region"
       aria-label={label}
       className="am-stack am-records"
-      data-layout={cards ? "cards" : secondary.length ? "compact" : "table"}
+      data-layout={layout}
     >
       <SearchToolbar
         fields={columns}
@@ -524,7 +546,7 @@ export function DataTable<T>({
           go(0)
         }}
       >
-        {(cards || secondary.length > 0) && (
+        {layout !== "table" && (
           <NativeSelect
             label="Sort by"
             value={sorted?.id ?? ""}
@@ -538,7 +560,7 @@ export function DataTable<T>({
             ))}
           </NativeSelect>
         )}
-        {(cards || secondary.length > 0) && sorted && (
+        {layout !== "table" && sorted && (
           <Button
             kind="icon"
             aria-label="Reverse sort"

@@ -94,18 +94,18 @@
   width: var(--space-8);
 }
 .am-hero {
-  padding-block: var(--space-6);
+  padding-block: var(--space-4);
 }
 .am-hero h1 {
   margin-block-start: var(--space-2);
-  font-size: clamp(var(--text-display), 4.5vw, var(--text-masthead));
+  font-size: clamp(var(--text-heading), 3vw, var(--text-title));
 }
 .am-edition:before {
   filter: blur(var(--hairline));
   box-shadow: 0 0 var(--space-2) var(--coral);
 }
 .am-imprint {
-  width: min(38%, calc(85 * var(--unit)));
+  width: min(38%, calc(52 * var(--unit)));
 }
 .am-imprint:before {
   display: none;
@@ -138,7 +138,7 @@
   align-content: space-between;
   background: var(--fog);
   padding: var(--card-pad);
-  gap: var(--space-4);
+  gap: var(--space-3);
   border-radius: var(--sheet-radius);
   margin: auto;
   overflow-wrap: anywhere;
@@ -179,7 +179,8 @@
 .am-pass,
 .am-technical {
   max-width: calc(61 * var(--unit));
-  min-height: calc(78 * var(--unit));
+  /* Was 78 units tall: space-between spread short content over an empty plate. */
+  min-height: calc(8 * var(--control-height));
 }
 .am-identity-slip > .am-row > small {
   max-width: 8ch;
@@ -205,6 +206,19 @@
   background: var(--coral);
   box-shadow: 0 0 var(--space-2) var(--coral);
 }
+/* PigmentLabel tones reach the dot through --pigment (impressions.tsx). */
+.am-pigment[data-tone="green"] {
+  --pigment: var(--green);
+}
+.am-pigment[data-tone="red"] {
+  --pigment: var(--red);
+}
+.am-pigment[data-tone="warning"] {
+  --pigment: var(--warning);
+}
+.am-pigment[data-tone="focus"] {
+  --pigment: var(--focus);
+}
 .am-registration {
   display: grid;
   grid-template-columns: 1fr 5fr 1fr 4fr 1fr 2fr;
@@ -228,7 +242,6 @@
   grid-template-columns: 24% 1fr;
   align-items: center;
   gap: var(--space-3);
-  padding: var(--space-5);
 }
 .am-specimen > div:last-child {
   display: grid;
@@ -291,7 +304,7 @@
   flex: 1;
   background: var(--line);
   border-radius: var(--space-1);
-  height: var(--space-6);
+  height: var(--control-height);
 }
 .am-measure-bars i[data-lit="true"] {
   background: var(--primary);
@@ -319,7 +332,7 @@
   opacity: var(--pattern);
 }
 .am-headshot {
-  width: min(100%, calc(32 * var(--unit)));
+  width: min(100%, calc(4 * var(--control-height)));
   margin: auto;
   aspect-ratio: 1;
   overflow: hidden;
@@ -454,4 +467,20 @@
     background-color var(--ink-time) var(--ease),
     color var(--ink-time) var(--ease),
     transform var(--press) var(--ease);
+}
+/* Compact-balanced density for base.css card plates (loaded after base.css):
+   65-85 units of forced height left short records floating in empty fog. */
+.am :is(.am-signal, .am-collection, .am-id, .am-editorial, .am-feature) {
+  min-height: calc(10 * var(--control-height));
+  padding: var(--card-pad);
+  gap: var(--space-3);
+}
+.am :is(.am-signal, .am-collection, .am-id, .am-editorial, .am-feature) h3 {
+  font-size: var(--text-title);
+}
+.am-progress-print circle {
+  fill: var(--coral);
+}
+.am-progress-print [data-lit="false"] {
+  fill: var(--quiet);
 }

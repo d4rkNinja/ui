@@ -6,7 +6,8 @@ import { screen } from "./metrics"
 
 const width = screen.pitch * screen.columns,
   height = screen.pitch * screen.rows
-// A fixed screen pitch keeps the ink texture visible at small reproduction sizes.
+// Canvas backing store keeps the metrics.ts pitch; density still follows
+// --pitch, read at runtime in the effect below.
 function noise(x: number, y: number) {
   const hash = (a: number, b: number) => {
     const n = Math.sin(a * 127.1 + b * 311.7) * 43758.5453
@@ -30,11 +31,15 @@ function relief(x: number, y: number) {
 export function Print({ scene = 0 }: { scene?: number }) {
   const ref = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
-    const ctx = ref.current!.getContext("2d")!
+    const node = ref.current!
+    const ctx = node.getContext("2d")!
+    const style = getComputedStyle(node)
     ctx.clearRect(0, 0, width, height)
-    ctx.fillStyle = getComputedStyle(ref.current!)
-      .getPropertyValue("--print-ink")
-      .trim()
+    ctx.fillStyle = style.getPropertyValue("--print-ink").trim()
+    // Ink density follows --pitch: a wider screen pitch thins the dots.
+    // Backing-store size stays fixed so attribute strings remain valid pre-mount.
+    const pitch = parseFloat(style.getPropertyValue("--pitch")) || screen.pitch
+    const scale = Math.min(2, Math.max(0.5, screen.pitch / pitch))
     for (let j = 0; j <= screen.rows; j++) {
       for (let i = 0; i <= screen.columns; i++) {
         const x = (i + (j % 2) / 2) / screen.columns,
@@ -71,7 +76,10 @@ export function Print({ scene = 0 }: { scene?: number }) {
         ctx.arc(
           x * width,
           y * height,
-          Math.min(screen.maximum, Math.sqrt(ink) * screen.radius),
+          Math.min(
+            screen.maximum * scale,
+            Math.sqrt(ink) * screen.radius * scale
+          ),
           0,
           Math.PI * 2
         )
@@ -189,7 +197,14 @@ export function Orbit() {
 }
 export function Signature({ seed = 1 }: { seed?: number }) {
   return (
-    <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden>
+    <svg
+      viewBox="0 0 36 36"
+      style={{
+        width: "calc(var(--control-height) * 1.06)",
+        height: "calc(var(--control-height) * 1.06)",
+      }}
+      aria-hidden
+    >
       {/* The seed controls the angle and length of each cut. */}
       <g fill="currentColor" transform={`rotate(${(seed % 4) * 90} 18 18)`}>
         {Array.from({ length: 8 }, (_, i) => {

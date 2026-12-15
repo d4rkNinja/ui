@@ -32,6 +32,48 @@
     scroll-behavior: auto !important;
   }
 }
+/*
+ * Compact responsive guardrails. .am-gallery-scoped so these hold over the
+ * later-loaded print.css sheet. Container queries below are untouched.
+ */
+.am-gallery > header .am-wrap {
+  max-width: 100%;
+  flex-wrap: wrap;
+  row-gap: var(--space-1);
+}
+.am-gallery .am-hero {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.am-gallery .am-hero > * {
+  min-width: 0;
+}
+.am-gallery .am-hero h1 {
+  overflow-wrap: anywhere;
+}
+.am-gallery .am-grid > section,
+.am-gallery .am-cell,
+.am-gallery .am-preview,
+.am-gallery .am-px-board,
+.am-gallery .am-px-frame,
+.am-gallery .am-reference > div {
+  min-width: 0;
+  max-width: 100%;
+}
+.am-gallery .am-px-board {
+  overflow-x: hidden;
+}
+.am-gallery .am-proof .am-grid > section {
+  min-width: 0;
+}
+.am-gallery .am-publishing {
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.am-gallery .am-publishing > * {
+  min-width: 0;
+}
+
 @media (max-width: 1200px) {
   .am-wrap {
     width: 94%;
@@ -97,20 +139,20 @@
     width: calc(var(--unit) * 7.5);
   }
   .am-hero {
-    padding: var(--space-8) 0 var(--space-5);
+    padding: var(--space-4) 0 var(--space-3);
     position: relative;
   }
   .am-hero[data-index="false"] h1 {
     max-width: none;
-    font-size: clamp(var(--text-display), 9vw, var(--text-hero));
+    font-size: clamp(var(--text-heading), 6vw, var(--text-title));
   }
   .am-hero[data-index="false"] .am-imprint {
     display: none;
   }
   .am-hero h1 {
-    font-size: 11vw;
-    max-width: 6em;
-    line-height: var(--leading-display);
+    font-size: clamp(var(--text-heading), 6vw, var(--text-title));
+    max-width: 12em;
+    line-height: var(--leading-tight);
   }
   .am-imprint {
     position: absolute;
@@ -119,7 +161,7 @@
     width: 35%;
   }
   .am-filter {
-    margin-bottom: var(--space-5);
+    margin-bottom: var(--space-3);
   }
   .am-panel {
     padding: var(--space-4);
@@ -169,6 +211,64 @@
   }
   .am-filter .am-group {
     margin-inline-start: auto;
+  }
+  .am-gallery .am-imprint {
+    width: min(38%, calc(34 * var(--unit)));
+  }
+  .am-gallery .am-cell:not(.full):not([data-plate]) {
+    padding: var(--space-3);
+  }
+  .am-gallery .am-px-frame {
+    max-height: calc(110 * var(--unit));
+  }
+}
+/* Small phones: page inset, hero and board padding tighten; nav wraps as a row. */
+@media (max-width: 420px) {
+  .am-gallery .am-wrap {
+    width: min(94%, 100%);
+  }
+  .am-gallery > header .am-wrap {
+    padding-inline: var(--space-2);
+    padding-block: var(--space-2);
+    gap: var(--space-1);
+  }
+  .am-gallery > header nav {
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+    margin-inline-start: 0;
+  }
+  .am-gallery > header nav button {
+    font-size: var(--text-caption);
+    min-height: var(--control-small);
+    padding-block: var(--space-1);
+  }
+  .am-gallery .am-search {
+    gap: var(--space-2);
+  }
+  .am-gallery .am-hero {
+    padding-block: var(--space-3) var(--space-2);
+  }
+  .am-gallery .am-hero h1 {
+    font-size: clamp(var(--text-heading), 7vw, var(--text-title));
+  }
+  .am-gallery .am-filter {
+    margin-bottom: var(--space-2);
+  }
+  .am-gallery .am-grid {
+    gap: var(--space-3) var(--space-2);
+  }
+  .am-gallery .am-cell:not(.full):not([data-plate]) {
+    padding: var(--space-2);
+  }
+  .am-gallery .am-px-board {
+    padding: var(--space-2);
+  }
+  .am-gallery .am-px-frame {
+    max-height: calc(90 * var(--unit));
+  }
+  .am-gallery .am-caption {
+    gap: var(--space-2);
+    padding-block-start: var(--space-1);
   }
 }
 @container (max-width:320px) {

@@ -254,7 +254,9 @@ export function Studio({
   }
   const exports = tab === "Export" ? formats(t) : undefined,
     code = exports?.[format] ?? "",
-    css = format.startsWith("CSS") || format.startsWith("Tailwind")
+    css = format.startsWith("CSS") || format.startsWith("Tailwind"),
+    appUsage =
+      'import "./artifact/artifact.css"\n\nexport default function App() {\n  return (\n    <div className="am" data-dark="true">\n      {/* content — omit data-dark for light */}\n    </div>\n  )\n}'
   async function copy(text: string) {
     try {
       await navigator.clipboard.writeText(text)
@@ -411,18 +413,24 @@ export function Studio({
                 Download <ArrowDownToLine />
               </a>
             </div>
-            <small>Install / React 19</small>
-            <a href="/artifact/source">Download source (.zip) ↗</a>
-            <p>
-              Extract into your source directory. Install the dependencies and
-              load Tailwind v4, artifact/artifact.css and your exported CSS in
-              order. Wrap content in .am and set data-dark=&quot;true&quot; for
-              night mode.
-            </p>
-            <code>{install}</code>
-            <Button kind="quiet" onClick={() => copy(install)}>
-              Copy install command
-            </Button>
+            <div className="am-install">
+              <small>Install</small>
+              <a href="/artifact/source">Download source (.zip) ↗</a>
+              <p>
+                Extract into your source directory. Install the dependencies
+                and load Tailwind v4, artifact/artifact.css and your exported
+                CSS in order. Wrap content in .am and set
+                data-dark=&quot;true&quot; for night mode.
+              </p>
+              <pre aria-label="Install command">{install}</pre>
+              <Button kind="quiet" onClick={() => copy(install)}>
+                Copy install command
+              </Button>
+              <pre aria-label="Usage">{appUsage}</pre>
+              <Button kind="quiet" onClick={() => copy(appUsage)}>
+                Copy usage
+              </Button>
+            </div>
             <p>Import preset or token JSON to resume editing.</p>
           </div>
         ) : (
@@ -460,12 +468,28 @@ export function Studio({
               </>
             )}
             {tab === "Dimensions" && (
-              <div className="am-line">
-                {Object.entries(densities).map(([k, v]) => (
-                  <button key={k} onClick={() => change({ ...t, ...v })}>
-                    {k}
-                  </button>
-                ))}
+              <div className="am-density-presets">
+                <small id="density-presets-label">Density preset</small>
+                <div
+                  className="am-line"
+                  role="group"
+                  aria-labelledby="density-presets-label"
+                >
+                  {Object.entries(densities).map(([k, v]) => {
+                    const active = groups.Dimensions.every(
+                      (key) => t[key] === (v as Record<string, unknown>)[key]
+                    )
+                    return (
+                      <button
+                        key={k}
+                        aria-pressed={active}
+                        onClick={() => change({ ...t, ...v })}
+                      >
+                        {k}
+                      </button>
+                    )
+                  })}
+                </div>
               </div>
             )}
             {tab === "Motion" && <MotionSample />}

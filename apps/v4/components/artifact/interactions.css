@@ -8,7 +8,7 @@
   overflow-wrap: anywhere;
 }
 .am-ix-art {
-  width: min(72%, calc(42 * var(--unit)));
+  width: min(72%, calc(6 * var(--control-height)));
   overflow: visible;
 }
 .am-ix-art .am-ix-leaf {
@@ -44,7 +44,7 @@
   font-weight: inherit;
 }
 .am-ix-gauge {
-  width: min(100%, calc(65 * var(--unit)));
+  width: min(100%, calc(10 * var(--control-height)));
   position: relative;
   margin-inline: auto;
 }
@@ -378,7 +378,7 @@
   border-radius: var(--control-radius);
 }
 .am-ix-review .am-ix-deck {
-  max-width: calc(112 * var(--unit));
+  max-width: calc(16 * var(--control-height));
   width: 100%;
   margin: auto;
 }

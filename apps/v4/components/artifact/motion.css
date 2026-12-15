@@ -166,6 +166,21 @@
 .am-expandable {
   display: contents;
 }
+/* Grid auto-placement merges consecutive display:contents wrappers into one
+   cell (Chrome), stacking their triggers on top of each other. Inside a
+   grid container the wrapper takes a box instead: auto-placement then sees
+   one item per trigger. The morph measures the trigger button itself, so
+   the wrapper box never affects the FLIP geometry. */
+.am-proofs > .am-expandable {
+  display: block;
+  min-width: 0;
+}
+/* The dialog trigger (solid button) spans the proofs grid; with wrapper
+   boxes the span belongs on the wrapper, not the button inside it. The
+   dialog Overlay is the only wrapper without data-expandable. */
+.am-proofs > .am-expandable:not([data-expandable]) {
+  grid-column: 1 / -1;
+}
 @media (prefers-reduced-motion: no-preference) {
   :is(
     .am-popup[data-side],
@@ -303,7 +318,7 @@
       opacity var(--menu) var(--ease-fade),
       transform var(--float-time) var(--ease-enter),
       filter var(--float-time) var(--ease-fade);
-    transition-delay: var(--grow-delay, 0ms);
+    transition-delay: var(--grow-delay, var(--presence-buffer));
   }
   @starting-style {
     :is(

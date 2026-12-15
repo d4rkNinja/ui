@@ -1,6 +1,6 @@
 "use client"
 
-import { useId, useState, type ReactNode } from "react"
+import { useEffect, useId, useRef, useState, type ReactNode } from "react"
 import {
   ArrowUpRight,
   CalendarDays,
@@ -38,6 +38,30 @@ export function Trend({
   title: string
 }) {
   const id = useId().replace(/:/g, "")
+  const patternRef = useRef<SVGPatternElement>(null)
+  // Screen density follows the --pitch token (Creator Studio "Screen
+  // dots"), same contract as Print in graphics.tsx: the authored geometry
+  // assumes pitch 6, wider pitches thin the dots and widen the tile.
+  // Direct DOM writes keep SSR markup identical to the authored geometry.
+  useEffect(() => {
+    const node = patternRef.current
+    if (!node) return
+    const pitch =
+      parseFloat(getComputedStyle(node).getPropertyValue("--pitch")) ||
+      screen.pitch
+    const scale = Math.min(2, Math.max(0.5, screen.pitch / pitch))
+    node.setAttribute("width", String(pitch))
+    const rows = Math.ceil(108 / pitch)
+    node.querySelectorAll("circle").forEach((circle, k) => {
+      circle.setAttribute("cx", String(pitch / 2))
+      circle.setAttribute("cy", String((k + 0.5) * pitch))
+      circle.setAttribute(
+        "r",
+        String((screen.chartRadius - k * screen.sampleStep) * scale)
+      )
+    })
+    node.setAttribute("data-rows", String(rows))
+  }, [])
   const [selected, set] = useState<number>()
   if (!values.length) return <p role="status">No readings for this interval.</p>
   const lo = Math.min(0, ...values),
@@ -54,6 +78,7 @@ export function Trend({
       <svg viewBox="0 0 330 108" preserveAspectRatio="none" aria-hidden>
         <defs>
           <pattern
+            ref={patternRef}
             id={id}
             width={screen.pitch}
             height="108"

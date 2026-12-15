@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 import {
   ActivityFeed,
@@ -113,6 +113,7 @@ export const columns: DataColumn<Edition>[] = [
     value: (r) => r.place,
     priority: 1,
     width: 9,
+    hideTablet: true,
   },
   {
     id: "copies",
@@ -130,6 +131,39 @@ export const columns: DataColumn<Edition>[] = [
   },
 ]
 export const rowId = (r: Edition) => r.name
+function TierNote() {
+  const [tier, setTier] = useState("table")
+  const note = useRef<HTMLParagraphElement>(null)
+  useEffect(() => {
+    const host =
+      note.current?.parentElement?.querySelector<HTMLElement>(".am-records")
+    if (!host) return
+    const sync = () =>
+      setTier(
+        (host.dataset.layout ?? "table") +
+          " · " +
+          Math.round(host.getBoundingClientRect().width) +
+          "px container"
+      )
+    sync()
+    const observer = new ResizeObserver(sync)
+    observer.observe(host)
+    const watcher = new MutationObserver(sync)
+    watcher.observe(host, {
+      attributes: true,
+      attributeFilter: ["data-layout"],
+    })
+    return () => {
+      observer.disconnect()
+      watcher.disconnect()
+    }
+  }, [])
+  return (
+    <p ref={note}>
+      <small role="status">{tier}</small>
+    </p>
+  )
+}
 export function RecordsDemo({
   mode = "auto",
   tree = false,
@@ -202,6 +236,7 @@ export function RecordsDemo({
   return (
     <div className="am-stack">
       {pinned}
+      <TierNote />
       <DataTable
         {...props}
         rows={editions}
@@ -349,7 +384,7 @@ export const advancedDataSpecs = {
   "Data Table": {
     category: "Data display",
     summary:
-      "Sort, filter and pin editions. Resize headers by dragging a divider or using its arrow keys. Selection and pagination survive layout changes.",
+      "Sort, filter and pin editions. Resize headers by dragging a divider or using its arrow keys. Selection and pagination survive layout changes. Below 64em the tablet tier keeps priority columns and moves the rest into expandable details; below 38em records become cards.",
     surface: "plain",
     variants: {
       "Adaptive register": <RecordsDemo />,

@@ -178,10 +178,10 @@
 }
 .am-item {
   display: flex;
-  gap: var(--space-3);
+  gap: var(--control-gap);
   align-items: center;
-  min-height: var(--control-large);
-  padding-block: var(--space-3);
+  min-height: var(--control-height);
+  padding-block: var(--space-2);
   border-top: var(--hairline) solid var(--line);
 }
 .am-item > div {
@@ -193,7 +193,7 @@
   color: var(--gray);
 }
 .am-item strong {
-  font-size: var(--text-lead);
+  font-size: var(--text-regular);
   font-weight: var(--weight-medium);
   letter-spacing: var(--tracking-body);
 }

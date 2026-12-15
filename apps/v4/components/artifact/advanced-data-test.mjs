@@ -78,6 +78,18 @@ try {
   await wrap(620)
   await layout("compact")
   assert.match(await content(table + "tbody"), /linen stock/)
+  // Header labels render uppercase (mono micro-labels), so innerText is
+  // uppercase here; match case-insensitively.
+  assert.match(await content(table + "thead"), /Edition/i)
+  assert.match(await content(table + "tbody"), /Ready|Proof|Draft/i)
+  assert.doesNotMatch(await content(table + "thead"), /Studio/i)
+  assert.match(await content(table), /Oslo|Tallinn|Malmö|Bergen|Turku|Aarhus|Helsinki/)
+  assert.equal(
+    await page.$eval(table + '[aria-label="Select Tidewatch"]', (el) =>
+      el.getAttribute("aria-checked")
+    ),
+    "true"
+  )
   await wrap(320)
   await layout("cards")
   assert.match(await content(table + "article"), /Tidewatch/)

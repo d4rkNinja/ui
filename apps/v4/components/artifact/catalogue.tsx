@@ -142,7 +142,7 @@ export function Proofs({ id }: { id: string }) {
             </div>
           )}
           <div
-            className="am-grid"
+            className="am-grid am-proof-grid"
             data-device={all ? undefined : device}
             data-size={size}
           >

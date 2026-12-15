@@ -1037,7 +1037,14 @@ export function Gallery() {
                 filter(0)
               }}
             >
-              <svg viewBox="0 0 40 32" width="40" height="32" aria-hidden>
+              <svg
+                viewBox="0 0 40 32"
+                style={{
+                  width: "var(--space-6)",
+                  height: "var(--space-6)",
+                }}
+                aria-hidden
+              >
                 <g stroke="currentColor" strokeWidth="7" strokeLinecap="round">
                   <path d="M4 27L14 5M15 27L25 5M26 27l4-9M36 5v.1" />
                 </g>

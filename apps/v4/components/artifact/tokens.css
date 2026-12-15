@@ -192,14 +192,14 @@
   --panel-time: 200ms;
   --edge-time: 250ms;
   --exit-time: 150ms;
-  --text-lead: 16px;
-  --text-title: 22px;
-  --text-heading: 20px;
-  --text-display: 28px;
-  --text-large: 34px;
-  --text-hero: 42px;
-  --text-number: 50px;
-  --text-masthead: 52px;
+  --text-lead: 15px;
+  --text-title: 20px;
+  --text-heading: 19px;
+  --text-display: 24px;
+  --text-large: 28px;
+  --text-hero: 32px;
+  --text-number: 36px;
+  --text-masthead: 38px;
 }
 :root:has(.am[data-dark="true"]) .am,
 :root:has(.am[data-dark="true"]) .am-veil,

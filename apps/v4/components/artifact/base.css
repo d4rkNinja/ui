@@ -57,7 +57,7 @@
   }
   & h3,
   & h2 {
-    font-size: clamp(var(--text-title), 2.1vw, var(--text-large));
+    font-size: clamp(var(--text-heading), 2.1vw, var(--text-title));
     letter-spacing: var(--tracking-display);
     font-weight: var(--weight-medium);
     line-height: var(--leading-tight);
@@ -131,21 +131,21 @@
 .am-gallery {
   background: var(--paper);
   min-height: 100vh;
-  padding-bottom: calc(var(--unit) * 25);
+  padding-bottom: calc(var(--unit) * 12);
 }
 .am-wrap {
   width: min(90%, calc(var(--unit) * 330));
   margin: auto;
 }
 .am-gallery > header .am-wrap {
-  height: calc(var(--unit) * 16);
+  height: calc(var(--unit) * 13);
   border-bottom: var(--hairline) solid var(--line);
 }
 .am-brand {
   display: flex;
   gap: var(--space-2);
   align-items: center;
-  font-size: var(--text-title);
+  font-size: var(--text-heading);
   font-weight: var(--weight-bold);
   letter-spacing: var(--tracking-display);
 }
@@ -182,7 +182,7 @@
   margin-left: var(--space-one-half);
 }
 .am-hero {
-  padding: clamp(var(--space-6), 3vw, calc(var(--unit) * 11)) 0 var(--space-5);
+  padding: var(--space-4) 0 var(--space-3);
 }
 .am-edition {
   display: flex;
@@ -197,8 +197,8 @@
   background: var(--orange);
 }
 .am-hero h1 {
-  margin: var(--space-4) 0 0 -0.045em;
-  font-size: clamp(var(--text-large), 5.3vw, var(--text-masthead));
+  margin: var(--space-3) 0 0 -0.045em;
+  font-size: clamp(var(--text-heading), 3vw, var(--text-title));
   line-height: var(--leading-display);
   letter-spacing: var(--tracking-display);
   font-weight: var(--weight-medium);
@@ -262,7 +262,7 @@
 .am-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--space-6) var(--space-4);
+  gap: var(--space-4) var(--space-3);
 }
 .am-grid > section,
 .am-grid > .am-cell {
@@ -292,8 +292,8 @@
   flex-direction: column;
   justify-content: center;
   min-width: 0;
-  padding: clamp(var(--space-4), 5cqi, var(--space-6));
-  gap: var(--space-4);
+  padding: var(--card-pad);
+  gap: var(--space-3);
   border-radius: var(--sheet-radius);
   background: var(--fog);
 }
@@ -382,8 +382,7 @@
   position: relative;
   overflow: hidden;
   gap: var(--space-3);
-  padding: clamp(var(--space-4), 5cqi, var(--space-6));
-  min-height: clamp(calc(var(--unit) * 65), 80cqi, calc(var(--unit) * 85));
+  padding: var(--card-pad);
 }
 .am-signal small,
 .am-analytics small,
@@ -427,6 +426,12 @@
 .am-analytics strong {
   font-size: clamp(var(--text-hero), 16.4cqi, var(--text-masthead));
   letter-spacing: var(--tracking-display);
+}
+.am-scale output {
+  font-size: clamp(var(--text-heading), 8.5cqi, var(--text-title));
+}
+.am-scale output span {
+  font-size: clamp(var(--text-title), 16.4cqi, var(--text-display));
 }
 .am-scale > small {
   display: block;
@@ -477,7 +482,7 @@
     width: var(--space-one-half);
   }
   & output span {
-    font-size: var(--text-large);
+    font-size: var(--text-title);
   }
   & .am-ticks i {
     height: var(--space-3);
@@ -496,7 +501,7 @@
 }
 .am-scale:is([data-track="stepped"], [data-track="continuous"]) {
   & output span {
-    font-size: var(--text-large);
+    font-size: var(--text-title);
   }
   & output {
     font-size: var(--text-heading);
@@ -540,7 +545,9 @@
   margin-top: var(--space-4);
 }
 .am-lever {
-  width: calc(var(--unit) * 14);
+  /* Wide ON/OFF tile: proportional to control height so it tracks density
+     presets instead of staying fixed while surrounding controls resize. */
+  width: calc(var(--control-height) * 1.65);
   height: var(--control-height);
   overflow: hidden;
   display: block;
@@ -711,12 +718,12 @@
   background: color-mix(in srgb, var(--ink) 7%, transparent);
 }
 @media (hover: hover) and (pointer: fine) {
-  .am-btn:is(.quiet, .icon):enabled:hover {
-    background: color-mix(in srgb, var(--ink) 14%, transparent);
+  .am-btn:is(.quiet, .icon, .text):enabled:hover {
+    background: var(--hover);
   }
 }
 .am-btn.text {
-  align-self: center;
+  align-self: auto;
 }
 .am-btn.danger {
   color: var(--red);
@@ -803,12 +810,12 @@
 }
 .am-radio {
   border-radius: 50%;
-  width: calc(var(--unit) * 5.25);
-  height: calc(var(--unit) * 5.25);
+  width: var(--indicator);
+  height: var(--indicator);
 }
 .am-radio span {
-  width: calc(var(--unit) * 3.25);
-  height: calc(var(--unit) * 3.25);
+  width: calc(var(--control-icon) - var(--space-1));
+  height: calc(var(--control-icon) - var(--space-1));
   border-radius: 50%;
   background: var(--orange);
   box-shadow: inset 0 0 0 var(--space-1) var(--ink);
@@ -930,8 +937,8 @@
 .am-otp span {
   display: grid;
   place-items: center;
-  width: min(12%, var(--control-large));
-  height: var(--control-large);
+  width: min(12%, var(--control-height));
+  height: var(--control-height);
   font-size: var(--text-title);
   letter-spacing: var(--tracking-tight);
   background: var(--paper);
@@ -2089,7 +2096,7 @@
   background: var(--orange);
 }
 .am-row:has(+ .am-track) output {
-  font-size: var(--text-large);
+  font-size: var(--text-title);
   letter-spacing: var(--tracking-display);
 }
 .am-skeleton {

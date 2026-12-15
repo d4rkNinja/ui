@@ -39,7 +39,7 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  min-height: var(--control-small);
+  min-height: var(--control-height);
   font-weight: var(--weight-medium);
 }
 .am-label small {
@@ -356,6 +356,10 @@
   min-width: var(--control-height);
   border-radius: var(--control-radius);
   white-space: normal;
+}
+.am :is(.am-tick, .am-radio) {
+  width: var(--control-icon);
+  height: var(--control-icon);
 }
 
 .am .am-btn.icon {

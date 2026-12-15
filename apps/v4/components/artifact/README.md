@@ -18,7 +18,7 @@ Run `node interactions-test.mjs` with the development server running. The clipbo
 
 ## Creator Studio
 
-[Open Studio](http://localhost:4000/artifact#studio) to edit the shared system. Start from Carbon, Blueprint or Letterpress. The moon button switches which palette you edit. Choose a scene or a component, then use the three device buttons to constrain its available width. The browser stores the active theme, named saves and duplicates locally. Saving with the same name replaces that save. Undo and redo cover the last 100 theme states in this tab.
+[Open Studio](http://localhost:4000/artifact#studio) to edit the shared system. Start from Carbon, Blueprint, Letterpress, Newsprint or Cobalt Screen. The moon button switches which palette you edit. Choose a scene or a component, then use the three device buttons to constrain its available width. The browser stores the active theme, named saves and duplicates locally. Saving with the same name replaces that save. Undo and redo cover the last 100 theme states in this tab.
 
 Download [the source ZIP](http://localhost:4000/artifact/source) and follow its README to install the components and the CSS exported by Studio. Preset and design token JSON can be imported. Tailwind v4 and shadcn exports include mappings to framework colors. Use the same font files on each device for identical text metrics.
 

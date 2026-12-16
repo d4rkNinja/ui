@@ -2,7 +2,7 @@
 
 Pixelcn is a React component library built on [shadcn/ui](https://github.com/shadcn-ui/ui). Browse live examples, adjust light and dark themes in Creator Studio, and download the source for your app.
 
-![Pixelcn homepage with an interactive contour print and controls for Peaks, Fold and Orbit](docs/images/pixelcn.png)
+![Pixelcn homepage with three animated green rings and a link to download the React source](docs/images/pixelcn.png)
 
 ## Explore the library
 

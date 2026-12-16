@@ -10,6 +10,7 @@ import { Sheet, Sonner, notify } from "@/components/artifact/layers"
 import { Button, Lever } from "@/components/artifact/controls"
 
 import "@/components/artifact/artifact.css"
+import { InkRings } from "./ink-rings"
 import "./motion.css"
 
 const EASE = "cubic-bezier(0.22, 0.61, 0.36, 1)"
@@ -363,6 +364,7 @@ export default function MotionPage() {
   return (
     <div className="motion-page" ref={rootRef}>
       <section className="mp-hero" id="hero_motion_stage" aria-labelledby="hero-heading">
+        <InkRings />
         <header className="mp-header">
           <a href="/" className="mp-word">
             <svg viewBox="0 0 40 32" aria-hidden="true">
@@ -370,6 +372,7 @@ export default function MotionPage() {
             </svg>
             Pixelcn
           </a>
+          <a className="mp-download" href="/artifact/source" download>Get source <ArrowDown /></a>
           <button type="button" className="mp-nav-toggle" aria-controls="mp-links"
             aria-expanded={navOpen} aria-label="Toggle navigation" onClick={() => setNavOpen(!navOpen)}>
             {navOpen ? <X /> : <Menu />}
@@ -378,23 +381,46 @@ export default function MotionPage() {
             <a href="/artifact#components">Components</a>
             <a href="/artifact#studio">Creator Studio</a>
             <a href="#motion_foundation">Motion guide</a>
-            <a href="#motion_faq">FAQ</a>
             <a href="https://github.com/d4rkNinja/ui">GitHub <ArrowUpRight /></a>
           </nav>
         </header>
-        <div className="mp-hero-grid">
-          <div className="mp-hero-rail">
-            <h1 id="hero-heading" data-hero-el>Components<br />in motion<span>.</span></h1>
-            <p className="mp-lead" data-hero-el>
-              React components with built-in motion. Try the controls, tune the theme in Creator Studio, and take the source code with you.
-            </p>
-            <div className="mp-hero-actions" data-hero-el>
-              <a className="mp-btn-primary mp-press" href="/artifact#components">Browse components <ArrowRight /></a>
-              <a className="mp-btn-secondary mp-press" href="#overlay_demos">Try demos</a>
+        <div className="mp-hero-copy">
+          <h1 id="hero-heading" data-hero-el>React components<br />with motion<br />built in.</h1>
+          <div className="mp-stack" data-hero-el>
+            <p>Built with</p>
+            <div>
+              <span>
+                <svg viewBox="-12 -12 24 24" aria-hidden="true" fill="none" stroke="currentColor">
+                  {[0,60,120].map(angle => <ellipse key={angle} rx="11" ry="4.2" transform={`rotate(${angle})`} />)}
+                  <circle r="1.6" fill="currentColor" />
+                </svg>
+                React
+              </span>
+              <span><b aria-hidden="true">TS</b>TypeScript</span>
+              <span>
+                <svg viewBox="0 0 24 16" aria-hidden="true" fill="currentColor">
+                  <path d="M12 1Q7 1 6 6Q9 2 13 6Q20 12 24 3Q21 6 17 3Q15 1 12 1M6 8Q1 8 0 13Q3 9 7 13Q14 19 18 10Q15 13 11 10Q9 8 6 8"/>
+                </svg>
+                Tailwind CSS
+              </span>
             </div>
           </div>
-          <PrintPreview />
         </div>
+        <div className="mp-intro">
+          <p>Explore the controls, change their timing in Creator Studio, and copy the React source into your project.</p>
+          <div className="mp-hero-actions">
+            <a className="mp-btn-primary mp-press" href="/artifact#components">Browse components <ArrowRight /></a>
+            <a className="mp-btn-secondary mp-press" href="#overlay_demos">Try demos</a>
+          </div>
+        </div>
+      </section>
+      <section className="mp-section mp-study" aria-labelledby="study-heading">
+        <div data-reveal="rise">
+          <h2 id="study-heading">Contour field</h2>
+          <p className="mp-body">Drag the sun to reshape the print. Use the arrow keys for finer adjustments.</p>
+          <a className="mp-text-link" href="/artifact#studio/press-room">Open in Creator Studio <ArrowUpRight /></a>
+        </div>
+        <PrintPreview />
       </section>
 
       <section className="mp-section mp-rail-grid" id="motion_foundation" aria-labelledby="foundation-heading">

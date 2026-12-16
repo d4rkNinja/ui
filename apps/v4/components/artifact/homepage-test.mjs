@@ -11,6 +11,18 @@ try {
   await page.setViewport({ width: 1344, height: 800 })
   await page.goto("http://localhost:4000/", { waitUntil: "networkidle2" })
   await page.waitForSelector(".mp-proof")
+  const playback = ".mp-playback"
+  if (await page.$(playback)) {
+    await page.click(playback)
+    await page.waitForSelector('[aria-label="Play animation"]')
+    await page.click(playback)
+    await page.waitForSelector('[aria-label="Pause animation"]')
+  }
+  await page.emulateMediaFeatures([
+    { name: "prefers-reduced-motion", value: "reduce" },
+  ])
+  await page.waitForSelector(".mp-rings", { hidden: true })
+  await page.emulateMediaFeatures([])
   const sun = () =>
     page.$eval(".mp-proof circle", (el) => el.getAttribute("cx"))
   const initialX = await sun()

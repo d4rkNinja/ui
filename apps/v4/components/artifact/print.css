@@ -117,7 +117,7 @@
   padding: var(--card-pad);
 }
 .am-cell:has(> .am-slip) {
-  padding: 0 !important;
+  padding: 0;
   border: 0;
   background: none;
 }
@@ -190,7 +190,6 @@
   background: var(--gray);
 }
 .am-beacon[data-active="true"]:before {
-  filter: blur(var(--rule));
   background: var(--coral);
 }
 /* PigmentLabel tones reach the dot through --pigment (impressions.tsx). */

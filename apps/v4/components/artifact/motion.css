@@ -308,8 +308,7 @@
     ) {
     transition:
       opacity var(--menu) var(--ease-fade),
-      transform var(--float-time) var(--ease-enter),
-      filter var(--float-time) var(--ease-fade);
+      transform var(--float-time) var(--ease-enter);
     transition-delay: var(--grow-delay, var(--presence-buffer));
   }
   @starting-style {
@@ -339,7 +338,6 @@
         [cmdk-root]
       ) {
       opacity: var(--hidden);
-      filter: blur(var(--rule));
       transform: translateY(var(--shift));
     }
   }

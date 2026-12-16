@@ -65,6 +65,29 @@ export function ContourField({
       viewBox="0 0 600 360"
       role="img"
       aria-label={label}
+      tabIndex={onChange ? 0 : undefined}
+      aria-keyshortcuts={
+        onChange ? "ArrowLeft ArrowRight ArrowUp ArrowDown" : undefined
+      }
+      onKeyDown={(event) => {
+        if (!onChange || event.altKey || event.ctrlKey || event.metaKey) return
+        const step = event.shiftKey ? 10 : 2
+        const dx =
+          event.key === "ArrowRight"
+            ? step
+            : event.key === "ArrowLeft"
+              ? -step
+              : 0
+        const dy =
+          event.key === "ArrowUp" ? step : event.key === "ArrowDown" ? -step : 0
+        if (!dx && !dy) return
+        event.preventDefault()
+        onChange({
+          ...settings,
+          phase: clamp(phase + dx),
+          rise: clamp(rise + dy),
+        })
+      }}
       onPointerDown={(e) => {
         if (onChange && e.isPrimary && e.button === 0) {
           e.currentTarget.setPointerCapture(e.pointerId)

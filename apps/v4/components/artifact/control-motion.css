@@ -394,3 +394,55 @@
     opacity: var(--disabled);
   }
 }
+
+/* Keep the hit area still while a glyph acknowledges a press. */
+@media (prefers-reduced-motion: no-preference) {
+  .am
+    :is(
+      .am-sidebar,
+      .am-ws-links,
+      .am-crumbs,
+      .am-tabs,
+      .am-pages,
+      .am-menubar,
+      .am-af-steps
+    )
+    button:enabled:not(.am-btn, :focus-visible) {
+    transition:
+      var(--ink-motion),
+      scale var(--press) var(--ease-enter);
+    &:active {
+      scale: var(--pressed);
+    }
+  }
+  .am :is(.am-tick, .am-radio, .am-lever):enabled:not(:focus-visible):active {
+    scale: var(--pressed);
+  }
+  .am .am-btn.icon:enabled > svg:only-child {
+    transition: scale var(--menu) var(--ease-enter);
+    @starting-style {
+      scale: var(--compact-scale);
+    }
+  }
+  .am .am-btn.icon:enabled:active > svg:only-child {
+    scale: var(--compact-scale);
+  }
+  .am
+    :is(
+      .am-entry[data-error="true"] em,
+      .am-form-status:not(:empty),
+      .am-notice[role="alert"]
+    ) {
+    transition: var(--arrival);
+    @starting-style {
+      opacity: var(--hidden);
+      transform: translateY(var(--shift));
+    }
+  }
+  .am .am-directory > svg:last-child {
+    transition: rotate var(--menu) var(--ease-enter);
+  }
+  .am .am-directory[aria-expanded="true"] > svg:last-child {
+    rotate: 180deg;
+  }
+}

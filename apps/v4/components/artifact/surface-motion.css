@@ -109,3 +109,49 @@
     }
   }
 }
+
+/* Standalone content can enter without a gallery wrapper. Target only a
+   newly mounted top-level surface, so filtering rows and typing stay still.
+   Component-specific transitions take priority over these defaults. */
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    :where(
+        .am:not(.am-gallery, .am-panel, .am-tray, .am-popup, .am-combobox-layer)
+      )
+      > :where(
+        .am-stack,
+        .am-row,
+        .am-flex,
+        .am-form,
+        .am-field,
+        .am-slip,
+        .am-signal,
+        .am-collection,
+        .am-id,
+        .am-feature,
+        .am-editorial,
+        .am-records,
+        .am-data-list,
+        .am-data-tree,
+        .am-data-compare,
+        .am-activity-log,
+        .am-event-log,
+        .am-analytics,
+        .am-ledger,
+        .am-ws-shell,
+        .am-ws-dashboard,
+        .am-pr-screen,
+        .am-in-app,
+        .am-dp-thread,
+        .am-dp-compose,
+        .am-status,
+        .am-blank
+      ):not(:focus-within) {
+      transition: var(--arrival);
+      @starting-style {
+        transform: translateY(calc(var(--shift) * var(--motion-strength)));
+        opacity: var(--hidden);
+      }
+    }
+  }
+}

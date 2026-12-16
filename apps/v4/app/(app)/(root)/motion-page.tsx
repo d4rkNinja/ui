@@ -1,8 +1,15 @@
 "use client"
 
 import * as React from "react"
-import { ArrowDown, ArrowRightLeft, MousePointerClick } from "lucide-react"
+import { toast } from "sonner"
+import { ArrowDown, ArrowRight, ArrowUpRight, ArrowRightLeft, MousePointerClick, Menu, X, Moon, Sun, RotateCcw, ChevronDown } from "lucide-react"
 
+import { ContourField, type FieldSettings } from "@/components/artifact/press"
+import { ActionMenu, Overlay } from "@/components/artifact/surfaces"
+import { Sheet, Sonner, notify } from "@/components/artifact/layers"
+import { Button, Lever } from "@/components/artifact/controls"
+
+import "@/components/artifact/artifact.css"
 import "./motion.css"
 
 const EASE = "cubic-bezier(0.22, 0.61, 0.36, 1)"
@@ -63,7 +70,7 @@ function installReferenceReveals(root: HTMLElement) {
     const type = (element as HTMLElement).dataset.reveal
     const transform =
       type === "media"
-        ? "scale(1.025)"
+        ? "scale(0.98)"
         : type === "slide"
           ? "translateX(-12px)"
           : "translateY(12px)"
@@ -72,7 +79,7 @@ function installReferenceReveals(root: HTMLElement) {
         { opacity: 0, transform },
         { opacity: 1, transform: "none" },
       ],
-      { duration: 600, easing: EASE, fill: "backwards" }
+      { duration: 320, easing: EASE, fill: "backwards" }
     )
     animation.pause()
     animation.onfinish = () => finish(element)
@@ -91,134 +98,47 @@ function installReferenceReveals(root: HTMLElement) {
   }
 }
 
-function MenuDemo({ id, label }: { id: string; label: string }) {
-  const [open, setOpen] = React.useState(false)
+function MenuDemo() {
+  const [sort, setSort] = React.useState("Date added")
   return (
-    <div className="mp-menu-demo">
-      <button
-        type="button"
-        className="mp-btn-secondary mp-press"
-        aria-expanded={open}
-        aria-controls={id}
-        onClick={() => setOpen((v) => !v)}
-      >
-        {label}
-      </button>
-      {open ? (
-        <div className="mp-menu" id={id} role="menu">
-          <button type="button" role="menuitem">Rename</button>
-          <button type="button" role="menuitem">Duplicate</button>
-          <button type="button" role="menuitem" className="mp-menu-danger">Delete</button>
-        </div>
-      ) : null}
-    </div>
-  )
-}
-
-function DialogDemo({ dark = false }: { dark?: boolean }) {
-  const [open, setOpen] = React.useState(false)
-  const firstRef = React.useRef<HTMLButtonElement>(null)
-  const closeRef = React.useRef<HTMLButtonElement>(null)
-  React.useEffect(() => {
-    if (open) closeRef.current?.focus()
-  }, [open])
-  const close = () => {
-    setOpen(false)
-    firstRef.current?.focus()
-  }
-  return (
-    <div className={`mp-dialog-demo${dark ? " mp-stage-dark" : ""}`}>
-      <button
-        ref={firstRef}
-        type="button"
-        className="mp-btn-secondary mp-press"
-        aria-expanded={open}
-        onClick={() => setOpen((v) => !v)}
-      >
-        Open dialog
-      </button>
-      {open ? (
-        <div className="mp-dialog-wrap">
-          <button
-            type="button"
-            className="mp-dialog-backdrop"
-            aria-label="Close dialog"
-            onClick={close}
-          />
-          <div
-            className="mp-dialog-panel"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={dark ? "rapid-dialog-title" : "hero-dialog-title"}
-            onKeyDown={(e) => {
-              if (e.key === "Escape") close()
-            }}
-          >
-            <h3 id={dark ? "rapid-dialog-title" : "hero-dialog-title"}>Motion is on</h3>
-            <p>The panel and backdrop settle together, then leave faster than they arrived.</p>
-            <button ref={closeRef} type="button" className="mp-btn-primary mp-press" onClick={close}>
-              Done
-            </button>
-          </div>
-        </div>
-      ) : null}
+    <div className="am">
+      <ActionMenu
+        label="Sort by"
+        trigger={<Button>{sort}<ChevronDown /></Button>}
+        options={{
+          "Date added": () => setSort("Date added"),
+          "Name": () => setSort("Name"),
+          "Last edited": () => setSort("Last edited"),
+        }}
+      />
     </div>
   )
 }
 
 function SheetDemo() {
-  const [open, setOpen] = React.useState(false)
+  const [archived, setArchived] = React.useState(false)
   return (
-    <div className="mp-sheet-demo">
-      <button
-        type="button"
-        className="mp-btn-secondary mp-press"
-        aria-expanded={open}
-        onClick={() => setOpen((v) => !v)}
-      >
-        Open sheet
-      </button>
-      <div className={`mp-sheet${open ? " open" : ""}`} aria-hidden={!open}>
-        <p>Filters</p>
-        <span>Region, all</span>
-        <span>Status, open</span>
-        <button type="button" className="mp-btn-primary mp-press" onClick={() => setOpen(false)}>
-          Apply
-        </button>
-      </div>
+    <div className="am">
+      <Sheet title="Filters" trigger={<Button>Open filters</Button>}>
+        <label><Lever checked={archived} onCheckedChange={setArchived} /> Include archived editions</label>
+      </Sheet>
     </div>
   )
 }
 
 function ToastDemo() {
-  const [toasts, setToasts] = React.useState<number[]>([])
-  const next = React.useRef(1)
-  const add = () => {
-    const id = next.current++
-    setToasts((t) => [...t.slice(-2), id])
+  const id = React.useId()
+  const add = () => notify(id, "Changes saved", "success")
+  const clear = () => {
+    for (const item of toast.getToasts()) {
+      if ("toasterId" in item && item.toasterId === id) toast.dismiss(item.id)
+    }
   }
   return (
-    <div className="mp-toast-demo">
-      <button type="button" className="mp-btn-secondary mp-press" onClick={add}>
-        Show toast
-      </button>
-      <button type="button" className="mp-btn-secondary mp-press" onClick={() => setToasts([])}>
-        Clear all
-      </button>
-      <div className="mp-toast-stack" aria-live="polite">
-        {toasts.map((id) => (
-          <div className="mp-toast" key={id}>
-            <span>Saved changes</span>
-            <button
-              type="button"
-              aria-label="Dismiss notification"
-              onClick={() => setToasts((t) => t.filter((x) => x !== id))}
-            >
-              ×
-            </button>
-          </div>
-        ))}
-      </div>
+    <div className="am am-flex">
+      <Button onClick={add}>Show toast</Button>
+      <Button kind="quiet" onClick={clear}>Clear all</Button>
+      <Sonner id={id} />
     </div>
   )
 }
@@ -250,9 +170,9 @@ function PlacementDemo() {
       <div className={`mp-placement-stage p-${placement}`}>
         <span className="mp-placement-trigger" aria-hidden="true">Trigger</span>
         <div className="mp-menu mp-placement-menu" key={`${placement}-${cycle}`} role="menu" aria-label={`${placement} menu`}>
-          <span role="menuitem">One</span>
-          <span role="menuitem">Two</span>
-          <span role="menuitem">Three</span>
+          <span role="menuitem">Rename</span>
+          <span role="menuitem">Duplicate</span>
+          <span role="menuitem">Archive</span>
         </div>
       </div>
     </div>
@@ -268,7 +188,7 @@ function Segmented({
 }) {
   const [value, setValue] = React.useState(0)
   return (
-    <div className="mp-seg" role="tablist" aria-label={label}>
+    <div className="mp-seg" role="group" aria-label={label}>
       <span
         className="mp-seg-ind"
         style={{ transform: `translateX(${value * 100}%)` }}
@@ -278,8 +198,7 @@ function Segmented({
         <button
           key={option}
           type="button"
-          role="tab"
-          aria-selected={value === index}
+          aria-pressed={value === index}
           onClick={() => setValue(index)}
         >
           {option}
@@ -306,10 +225,10 @@ function MicroDemos() {
           >
             Press me
           </button>
-          <p className="mp-frame-note" aria-live="polite">{presses} presses</p>
+          <p className="mp-frame-note" aria-live="polite">{presses} {presses === 1 ? "press" : "presses"}</p>
         </div>
         <h3>Press and release</h3>
-        <p>Scale floor 0.97 in 80 to 120ms. The click still lands instantly.</p>
+        <p>Hold the button to see it shrink by 2%. Release it to update the count.</p>
       </div>
       <div className="mp-micro" data-reveal="media">
         <p className="mp-index">002/</p>
@@ -345,12 +264,12 @@ function MicroDemos() {
           </button>
           <div className={`mp-expand${expanded ? " open" : ""}`}>
             <div className="mp-expand-inner">
-              <p>Content expands with a measured height over 160 to 250ms. Nothing else on the page moves.</p>
+              <p>The panel expands to fit its contents, even when text wraps.</p>
             </div>
           </div>
         </div>
         <h3>Expansion and collapse</h3>
-        <p>Measured height only where the content really grows.</p>
+        <p>Open the details and close them again halfway through.</p>
       </div>
       <div className="mp-micro" data-reveal="media">
         <p className="mp-index">004/</p>
@@ -367,7 +286,7 @@ function MicroDemos() {
             onChange={(e) => setValue(Number(e.target.value))}
           />
           <div className="mp-progress" role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={100} aria-label="Progress">
-            <span style={{ width: `${value}%` }} />
+            <span style={{ transform: `scaleX(${value / 100})` }} />
           </div>
         </div>
         <h3>Sliders and progress</h3>
@@ -379,8 +298,8 @@ function MicroDemos() {
 
 const FAQS: Array<[string, string]> = [
   [
-    "Do I configure animation per use?",
-    "No. Overlays and controls animate automatically when they become visible. Consumers write no animation code.",
+    "Do I need to set up animations?",
+    "Load artifact.css once. Controls and overlays read their timing from the theme.",
   ],
   [
     "What if a user prefers reduced motion?",
@@ -388,7 +307,7 @@ const FAQS: Array<[string, string]> = [
   ],
   [
     "Does motion change component APIs?",
-    "No. Public APIs, Escape dismissal, and outside-click behavior are preserved exactly as they are.",
+    "Use the existing props. The underlying primitives manage focus, dismissal, and keyboard input.",
   ],
   [
     "Will motion slow typing or keyboard navigation?",
@@ -396,30 +315,36 @@ const FAQS: Array<[string, string]> = [
   ],
 ]
 
-function Rail({ compact = false }: { compact?: boolean }) {
+const modes = ["Peaks", "Fold", "Orbit"] as const
+const initialField: FieldSettings = { mode: "Peaks", waves: 32, rise: 57, phase: 78 }
+
+function PrintPreview() {
+  const [settings, set] = React.useState(initialField)
+  const [night, invert] = React.useState(false)
   return (
-    <aside className="mp-rail" aria-label="Pixelcn">
-      <p className="mp-word">pixelcn</p>
-      {!compact ? (
-        <>
-          <p className="mp-rail-intro">
-            A component library where motion is already handled, from the first hover to the final exit.
-          </p>
-          <nav className="mp-rail-nav" aria-label="Page">
-            <p>Motion</p>
-            <a href="#motion_foundation">Foundation</a>
-            <a href="#timing_presets">Timing</a>
-            <a href="#overlay_demos">Live demos</a>
-            <a href="#lifecycle_accessibility">Accessibility</a>
-          </nav>
-          <nav className="mp-rail-nav" aria-label="Resources">
-            <p>Resources</p>
-            <a href="#motion_faq">FAQ</a>
-            <a href="#adoption_cta">Adopt</a>
-          </nav>
-        </>
-      ) : null}
-    </aside>
+    <figure className="mp-proof" data-hero-media data-night={night}>
+      <div className="mp-proof-art">
+        <div className="mp-proof-title">
+          <span>Contour field</span>
+          <span>Fig. 0{modes.indexOf(settings.mode) + 1}</span>
+        </div>
+        <ContourField settings={settings} onChange={set} label="Drag to change the contours, or use the arrow keys" />
+      </div>
+      <figcaption>
+        <div className="mp-modes" role="group" aria-label="Contour shape">
+          {modes.map(mode => (
+            <button key={mode} type="button" aria-pressed={mode === settings.mode}
+              onClick={() => set({ ...settings, mode })}>{mode}</button>
+          ))}
+        </div>
+        <div className="mp-proof-tools">
+          <button type="button" title="Reset print" aria-label="Reset print"
+            onClick={() => {set(initialField); invert(false)}}><RotateCcw /></button>
+          <button type="button" title="Invert paper" aria-label="Invert paper" aria-pressed={night}
+            onClick={() => invert(!night)}>{night ? <Sun /> : <Moon />}</button>
+        </div>
+      </figcaption>
+    </figure>
   )
 }
 
@@ -438,71 +363,48 @@ export default function MotionPage() {
   return (
     <div className="motion-page" ref={rootRef}>
       <section className="mp-hero" id="hero_motion_stage" aria-labelledby="hero-heading">
-        <div className="mp-hero-mobilebar">
-          <p className="mp-word">pixelcn</p>
-          <button
-            type="button"
-            className="mp-nav-toggle"
-            aria-expanded={navOpen}
-            aria-label="Toggle navigation menu"
-            onClick={() => setNavOpen((v) => !v)}
-          >
-            <span aria-hidden="true">≡</span>
+        <header className="mp-header">
+          <a href="/" className="mp-word">
+            <svg viewBox="0 0 40 32" aria-hidden="true">
+              <path d="M4 27L14 5M15 27L25 5M26 27l4-9M36 5v.1" stroke="currentColor" strokeWidth="7" strokeLinecap="round" />
+            </svg>
+            Pixelcn
+          </a>
+          <button type="button" className="mp-nav-toggle" aria-controls="mp-links"
+            aria-expanded={navOpen} aria-label="Toggle navigation" onClick={() => setNavOpen(!navOpen)}>
+            {navOpen ? <X /> : <Menu />}
           </button>
-        </div>
-        <div className={`mp-mobile-nav${navOpen ? " open" : ""}`}>
-          <a href="#motion_foundation" onClick={() => setNavOpen(false)}>Foundation</a>
-          <a href="#timing_presets" onClick={() => setNavOpen(false)}>Timing</a>
-          <a href="#overlay_demos" onClick={() => setNavOpen(false)}>Live demos</a>
-          <a href="#lifecycle_accessibility" onClick={() => setNavOpen(false)}>Accessibility</a>
-          <a href="#motion_faq" onClick={() => setNavOpen(false)}>FAQ</a>
-        </div>
+          <nav id="mp-links" aria-label="Main" data-open={navOpen} onClick={() => setNavOpen(false)}>
+            <a href="/artifact#components">Components</a>
+            <a href="/artifact#studio">Creator Studio</a>
+            <a href="#motion_foundation">Motion guide</a>
+            <a href="#motion_faq">FAQ</a>
+            <a href="https://github.com/d4rkNinja/ui">GitHub <ArrowUpRight /></a>
+          </nav>
+        </header>
         <div className="mp-hero-grid">
           <div className="mp-hero-rail">
-            <p className="mp-word" data-hero-el>pixelcn</p>
-            <h1 id="hero-heading" data-hero-el>Motion, built into every component</h1>
+            <h1 id="hero-heading" data-hero-el>Components<br />in motion<span>.</span></h1>
             <p className="mp-lead" data-hero-el>
-              Open a menu, dialog, or toast. The entrance, exit, and press feedback are already handled.
+              React components with built-in motion. Try the controls, tune the theme in Creator Studio, and take the source code with you.
             </p>
-            <p className="mp-lead-sub" data-hero-el>No per-use animation setup. No duplicated timing.</p>
-            <nav className="mp-rail-nav" aria-label="Motion" data-hero-el>
-              <p>Motion</p>
-              <a href="#motion_foundation">Foundation</a>
-              <a href="#timing_presets">Timing</a>
-              <a href="#overlay_demos">Live demos</a>
-              <a href="#lifecycle_accessibility">Accessibility</a>
-            </nav>
-            <nav className="mp-rail-nav" aria-label="Resources" data-hero-el>
-              <p>Resources</p>
-              <a href="#motion_faq">FAQ</a>
-              <a href="#adoption_cta">Adopt</a>
-            </nav>
             <div className="mp-hero-actions" data-hero-el>
-              <a className="mp-btn-primary mp-press" href="#overlay_demos">Try the live demos</a>
-              <a className="mp-btn-secondary mp-press" href="#timing_presets">Read the timing rules</a>
+              <a className="mp-btn-primary mp-press" href="/artifact#components">Browse components <ArrowRight /></a>
+              <a className="mp-btn-secondary mp-press" href="#overlay_demos">Try demos</a>
             </div>
           </div>
-          <div className="mp-hero-media">
-            <div className="mp-stage" data-hero-media>
-              <MenuDemo id="hero-menu" label="Open menu" />
-              <p className="mp-stage-note">Dropdown, from its trigger</p>
-            </div>
-            <div className="mp-stage" data-hero-media>
-              <DialogDemo />
-              <p className="mp-stage-note">Dialog, with its backdrop</p>
-            </div>
-          </div>
+          <PrintPreview />
         </div>
       </section>
 
       <section className="mp-section mp-rail-grid" id="motion_foundation" aria-labelledby="foundation-heading">
-        <Rail compact />
+        <a className="mp-chapter" href="#timing_presets">01 / Foundation <ArrowDown /></a>
         <div>
           <h2 id="foundation-heading" className="mp-statement" data-reveal="rise">
-            Duration, easing, origin, and exit behavior live in shared tokens and presets, not inside individual components.
+            Shared motion tokens
           </h2>
           <p className="mp-body" data-reveal="rise">
-            Overlays, menus, dialogs, drawers, tooltips, collapsible regions, selection indicators, notifications, and controls all consume the same presets. Fix a timing problem once and every component inherits the correction.
+            Change a timing value once to update every control that uses it. Start with these defaults or adjust them in Creator Studio.
           </p>
           <div className="mp-token-groups">
             <div data-reveal="rise">
@@ -511,7 +413,7 @@ export default function MotionPage() {
               <code>--menu: 160ms</code>
             </div>
             <div data-reveal="rise">
-              <h3>Easing and springs</h3>
+              <h3>Easing and exit</h3>
               <code>--ease: cubic-bezier(0.22, 0.61, 0.36, 1)</code>
               <code>--exit-time: 150ms</code>
             </div>
@@ -525,9 +427,9 @@ export default function MotionPage() {
       </section>
 
       <section className="mp-section mp-rail-grid" id="timing_presets" aria-labelledby="timing-heading">
-        <Rail compact />
+        <a className="mp-chapter" href="#overlay_demos">02 / Timing <ArrowDown /></a>
         <div>
-          <h2 id="timing-heading" data-reveal="slide">Timing by interaction class</h2>
+          <h2 id="timing-heading" data-reveal="slide">Timing by interaction</h2>
           <div className="mp-timing-rows">
             <div className="mp-timing-row" data-reveal="slide">
               <span className="mp-timing-num">01</span>
@@ -557,14 +459,14 @@ export default function MotionPage() {
 
       <section className="mp-section" id="overlay_demos" aria-labelledby="overlays-heading">
         <p className="mp-label mp-center" data-reveal="rise">Live demos</p>
-        <h2 id="overlays-heading" className="mp-center-heading" data-reveal="rise">Every overlay arrives and leaves on its own</h2>
+        <h2 id="overlays-heading" className="mp-center-heading" data-reveal="rise">Try the overlays</h2>
         <p className="mp-body mp-center mp-narrow" data-reveal="rise">
           Menus, popovers, and tooltips open from their triggers. Dialogs and panels settle with their backdrop. Toasts stack and dismiss without extra code.
         </p>
         <div className="mp-cards">
           <article className="mp-card" data-reveal="media">
             <div className="mp-frame mp-frame-tall">
-              <MenuDemo id="card-menu" label="Actions" />
+              <MenuDemo />
             </div>
             <p className="mp-pill">Menus and popovers</p>
             <h3>Menus grow from the button that opened them</h3>
@@ -618,17 +520,17 @@ export default function MotionPage() {
       </section>
 
       <section className="mp-section" id="micro_interactions" aria-labelledby="micro-heading">
-        <h2 id="micro-heading" className="mp-split-heading" data-reveal="rise">Small feedback, right where the hand already is</h2>
+        <h2 id="micro-heading" className="mp-split-heading" data-reveal="rise">Control feedback</h2>
         <p className="mp-body" data-reveal="rise">
-          Press any control below. Marks draw in, indicators slide, handles follow the pointer, and value changes confirm instantly. Typing, arrow-key navigation, and repeated data updates never wait for an animation to finish.
+          Switch views, expand a section, or drag the slider. Each control responds while you interact with it.
         </p>
         <MicroDemos />
       </section>
 
       <section className="mp-section" id="lifecycle_accessibility" aria-labelledby="lifecycle-heading">
         <div className="mp-split-head">
-          <h2 id="lifecycle-heading" data-reveal="slide">Exits finish cleanly, even mid-gesture</h2>
-          <p data-reveal="slide">Toggle as fast as you like. Motion reverses or settles without flicker, and nothing invisible remains to block the page.</p>
+          <h2 id="lifecycle-heading" data-reveal="slide">Reduced motion and focus</h2>
+          <p data-reveal="slide">Compare the dialog with and without motion. Press Escape to close it and return focus to the trigger.</p>
         </div>
         <div className="mp-life-grid">
           <article className="mp-card" data-reveal="media">
@@ -659,14 +561,18 @@ export default function MotionPage() {
               <p className="mp-token-line"><code>no permanent will-change</code></p>
             </div>
             <p className="mp-pill">Performance</p>
-            <h3>Built to hold frame rate</h3>
-            <p>Measured height is reserved for real expansion. Motion targets smooth playback under CPU throttling.</p>
+            <h3>Rendering cost</h3>
+            <p>Panels move with transforms. Only expanding content needs to change the surrounding layout.</p>
           </article>
           <article className="mp-life-stage" data-reveal="media">
             <div className={instant ? "rm-instant" : undefined}>
-              <DialogDemo dark />
+              <div className="am">
+                <Overlay title="Motion preview" trigger={<Button>Open dialog</Button>}>
+                  <p>{instant ? "Reduced motion is on." : "The backdrop and panel appear together."}</p>
+                </Overlay>
+              </div>
             </div>
-            <p className="mp-stage-caption">Rapid toggle test. Interruption reverses from the current position.</p>
+            <p className="mp-stage-caption">Try opening the dialog with reduced motion on and off.</p>
           </article>
         </div>
         <p className="mp-body" data-reveal="rise">
@@ -676,7 +582,7 @@ export default function MotionPage() {
 
       <section className="mp-section" id="motion_faq" aria-labelledby="faq-heading">
         <div className="mp-faq-head">
-          <h2 id="faq-heading" data-reveal="slide">Questions before you adopt it</h2>
+          <h2 id="faq-heading" data-reveal="slide">Common questions</h2>
           <p data-reveal="slide">Motion ships inside the components. Existing props, keyboard behavior, and focus handling stay as they are.</p>
         </div>
         <div className="mp-faq-grid">
@@ -704,7 +610,7 @@ export default function MotionPage() {
               )
             })}
           </div>
-          <div className="mp-faq-frame" data-reveal="media" aria-label="Sliding tab indicator demo">
+          <div className="mp-faq-frame" data-reveal="media" aria-label="Sliding selection demo">
             <Segmented options={["Overview", "Timing", "Demos"]} label="FAQ demo tabs" />
             <p className="mp-frame-note">The indicator slides. Focus follows the same path.</p>
           </div>
@@ -712,29 +618,15 @@ export default function MotionPage() {
       </section>
 
       <section className="mp-cta mp-stage-dark" id="adoption_cta" aria-labelledby="cta-heading">
-        <div className="mp-cta-bg" aria-hidden="true">
-          <span className="mp-cta-trigger">Actions</span>
-          <span className="mp-cta-menu"><span>One</span><span>Two</span><span>Three</span></span>
-        </div>
         <div className="mp-cta-copy" data-reveal="media">
           <p className="mp-label mp-label-light mp-center">Pixelcn motion</p>
-          <h2 id="cta-heading">Use the component. Motion comes with it.</h2>
-          <p>Open any demo above, press, toggle, and dismiss. Then ship the same components in your product and keep the behavior.</p>
-          <a className="mp-btn-primary mp-press" href="#overlay_demos">Browse the motion demos</a>
+          <h2 id="cta-heading">Make the library yours</h2>
+          <p>Download the React components, styles, and examples together. The archive includes setup instructions.</p>
+          <a className="mp-btn-primary mp-press" href="/artifact/source" download>Download source</a>
         </div>
       </section>
 
       <footer className="mp-footer">
-        <div className="mp-footer-strip" aria-hidden="true">
-          <div className="mp-footer-mini">
-            <span className="mp-footer-trigger">Open menu</span>
-            <span className="mp-footer-menu"><span>One</span><span>Two</span></span>
-          </div>
-          <div className="mp-footer-mini">
-            <span className="mp-footer-trigger">Open dialog</span>
-            <span className="mp-footer-panel">Panel settles with its backdrop</span>
-          </div>
-        </div>
         <div className="mp-footer-panel-main">
           <p className="mp-footer-text">
             Pixelcn components with motion included. Shared timing, trigger-anchored overlays, clean exits, and reduced-motion states ship with every component.

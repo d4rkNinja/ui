@@ -1,6 +1,22 @@
 # Pixel UI by Pixelcn
 
-This fork of [shadcn/ui](https://github.com/shadcn-ui/ui) includes the [Artifact component library](apps/v4/components/artifact/README.md), Creator Studio and three standalone registry components.
+Pixelcn is a React component library built on [shadcn/ui](https://github.com/shadcn-ui/ui). Browse live examples, adjust light and dark themes in Creator Studio, and download the source for your app.
+
+![Pixelcn homepage with an interactive contour print and controls for Peaks, Fold and Orbit](docs/images/pixelcn.png)
+
+## Explore the library
+
+Open `/artifact#components` on a running Pixelcn site. Filter by category or press Ctrl K or ⌘ K to search. Select a caption to see variants and example code.
+
+![Component library showing the graphic identity card, technical information card and specimen card](docs/images/library.png)
+
+## Creator Studio
+
+Open `/artifact#studio/press-room` to try the print editor. Drag the contours or use the arrow keys to move the sun. Change the palette, typography, spacing and motion, then export the theme as CSS, design tokens or a shadcn theme.
+
+![Creator Studio in dark mode with theme controls, a print preview and SVG export](docs/images/creator-studio.png)
+
+See the [Artifact guide](apps/v4/components/artifact/README.md) for setup, examples and testing.
 
 ## Agent skills
 

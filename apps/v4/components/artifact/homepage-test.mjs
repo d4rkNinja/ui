@@ -1,0 +1,71 @@
+import assert from "node:assert/strict"
+import puppeteer from "puppeteer"
+
+import { localPage } from "./local-page.mjs"
+
+const browser = await puppeteer.launch()
+try {
+  const page = await localPage(browser)
+  const errors = []
+  page.on("pageerror", (error) => errors.push(error.message))
+  await page.setViewport({ width: 1344, height: 800 })
+  await page.goto("http://localhost:4000/", { waitUntil: "networkidle2" })
+  await page.waitForSelector(".mp-proof")
+  const sun = () =>
+    page.$eval(".mp-proof circle", (el) => el.getAttribute("cx"))
+  const initialX = await sun()
+  await page.$eval(".mp-proof .am-pr-field", (el) => el.focus())
+  await page.keyboard.press("ArrowRight")
+  assert.notEqual(await sun(), initialX)
+  await page.click(".mp-modes button:nth-child(2)")
+  await page.waitForSelector(
+    '.mp-modes button:nth-child(2)[aria-pressed="true"]'
+  )
+  await page.click('[aria-label="Invert paper"]')
+  await page.waitForSelector('.mp-proof[data-night="true"]')
+  await page.click('[aria-label="Reset print"]')
+  assert.equal(await sun(), initialX)
+
+  for (const [trigger, surface] of [
+    ['#overlay_demos [aria-haspopup="menu"]', ".am-menu"],
+    ['#overlay_demos [aria-haspopup="dialog"]', ".am-panel.side"],
+  ]) {
+    await page.click(trigger)
+    await page.waitForSelector(surface, { visible: true })
+    await page.keyboard.press("Escape")
+    await page.waitForSelector(surface, { hidden: true })
+  }
+  await page.click('#lifecycle_accessibility [role="switch"]')
+  await page.click('.mp-life-stage [aria-haspopup="dialog"]')
+  await page.waitForSelector(".am-panel")
+  assert.equal(
+    await page.$eval(
+      ".am-panel",
+      (el) => getComputedStyle(el).transitionDuration
+    ),
+    "0s"
+  )
+  await page.keyboard.press("Escape")
+  await page.waitForSelector(".am-panel", { hidden: true })
+
+  for (const width of [1440, 1024, 768, 390, 320]) {
+    await page.setViewport({ width, height: 800 })
+    assert.ok(
+      await page.evaluate(() => document.body.scrollWidth <= innerWidth),
+      String(width)
+    )
+  }
+  await page.click(".mp-nav-toggle")
+  await page.click('#mp-links[data-open="true"] [href="#motion_foundation"]')
+  await page.waitForSelector('#mp-links[data-open="false"]')
+  await page.click("#overlay_demos .am-flex .solid")
+  await page.waitForSelector(".am-sonner [data-sonner-toast]")
+  await page.click("#overlay_demos .am-flex .quiet")
+  await page.waitForSelector(".am-sonner [data-sonner-toast]", { hidden: true })
+  assert.deepEqual(errors, [])
+  console.log(
+    "Homepage print, navigation, overlay demos and responsive layouts passed"
+  )
+} finally {
+  await browser.close()
+}

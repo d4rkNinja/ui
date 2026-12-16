@@ -1030,13 +1030,7 @@ export function Gallery() {
       <header>
         <div className="am-wrap am-row">
           <div className="am-flex">
-            <button
-              className="am-brand"
-              onClick={() => {
-                location.hash = "components"
-                filter(0)
-              }}
-            >
+            <a className="am-brand" href="/">
               <svg
                 viewBox="0 0 40 32"
                 style={{
@@ -1050,7 +1044,7 @@ export function Gallery() {
                 </g>
               </svg>
               Pixelcn
-            </button>
+            </a>
             <nav>
               {[
                 ["components", "Components"],
@@ -1131,7 +1125,7 @@ export function Gallery() {
                   ? detail.category +
                     " / " +
                     String(detail.number).padStart(2, "0")
-                  : "Pixelcn / System 01"}
+                  : "Pixelcn / Library"}
               </small>
               <h1>
                 {guide
@@ -1143,7 +1137,7 @@ export function Gallery() {
                         ? "All variants"
                         : ["Interactions", "Motion lab"].includes(groups[group])
                           ? groups[group]
-                          : "Artifact Modernism"))}
+                          : "Component library"))}
               </h1>
             </div>
             <div className="am-imprint">

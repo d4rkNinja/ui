@@ -403,7 +403,6 @@
   border-radius: 50%;
   width: var(--space-3);
   aspect-ratio: 1;
-  filter: blur(var(--space-half));
 }
 .am-ws-dashboard {
   container: am-dashboard / inline-size;

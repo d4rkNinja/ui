@@ -13,6 +13,7 @@
   --calendar-width: calc(7 * var(--control-large) + 2 * var(--space-4));
   --popup-gutter: var(--space-2);
   --unit: 0.25rem;
+  --touch-input-size: 1rem;
   --space-1: var(--unit);
   --space-5: calc(5 * var(--unit));
   --space-6: calc(6 * var(--unit));

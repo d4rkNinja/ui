@@ -320,31 +320,6 @@
 .am-gallery:has(.am-studio) {
   padding-bottom: 0;
 }
-@media (max-width: 700px) {
-  .am-filter nav button {
-    padding-block: var(--space-1);
-  }
-  .am-filter nav {
-    width: 100%;
-    flex-wrap: nowrap;
-    overflow: auto;
-    white-space: nowrap;
-  }
-  .am-filter {
-    margin-bottom: var(--space-2);
-    padding-block: var(--space-1);
-  }
-  .am-hero {
-    padding-block: var(--space-4);
-  }
-  .am-filter .am-group {
-    margin-left: 0;
-    width: 100%;
-  }
-  .am-filter .am-all {
-    margin-right: auto;
-  }
-}
 .am-publishing {
   margin-top: var(--space-3);
   padding-block: var(--space-3);

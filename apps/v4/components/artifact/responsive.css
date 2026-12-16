@@ -193,25 +193,6 @@
     justify-content: center;
     min-width: var(--control-height);
   }
-  .am-filter {
-    flex-wrap: wrap;
-    gap: var(--space-1);
-    padding-block: var(--space-2);
-  }
-  .am-filter nav {
-    flex-wrap: wrap;
-    gap: 0 var(--space-3);
-    white-space: normal;
-    overflow: visible;
-  }
-  .am-filter nav button {
-    font-size: var(--text-small);
-    min-height: var(--control-height);
-    padding-block: var(--space-1);
-  }
-  .am-filter .am-group {
-    margin-inline-start: auto;
-  }
   .am-gallery .am-imprint {
     width: min(38%, calc(34 * var(--unit)));
   }
@@ -228,8 +209,8 @@
     width: min(94%, 100%);
   }
   .am-gallery > header .am-wrap {
-    padding-inline: var(--space-2);
-    padding-block: var(--space-2);
+    padding-inline: 0;
+    padding-block: var(--space-1) 0;
     gap: var(--space-1);
   }
   .am-gallery > header nav {
@@ -333,5 +314,79 @@
   }
   .am-collection footer small {
     font-size: var(--text-micro);
+  }
+}
+
+/* Switch filters by available space, including narrow embedded galleries. */
+.am-gallery .am-filter {
+  container: filters / inline-size;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.am-gallery .am-category {
+  display: none;
+}
+.am-gallery .am-filter nav {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+@container filters (max-width: 65rem) {
+  .am-gallery .am-filter nav {
+    display: none;
+  }
+  .am-gallery .am-category {
+    display: flex;
+    position: relative;
+    min-width: 0;
+    flex: 1 1 calc(32 * var(--unit));
+    max-width: calc(64 * var(--unit));
+  }
+  .am-category select {
+    appearance: none;
+    width: 100%;
+    min-width: 0;
+    min-height: var(--control-large);
+    padding-inline: var(--space-2) var(--space-6);
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+    color: var(--ink);
+    background: var(--fog);
+    border-radius: var(--control-radius);
+    text-overflow: ellipsis;
+  }
+  .am-category svg {
+    position: absolute;
+    inset-inline-end: var(--space-1);
+    pointer-events: none;
+  }
+  .am-filter .am-group {
+    margin-inline-start: auto;
+  }
+}
+@media (pointer: coarse) {
+  .am .am-cal td button {
+    height: clamp(var(--control-medium), 13cqi, var(--control-large));
+  }
+  .am .am-cal nav button,
+  .am .am-pages button {
+    min-width: var(--control-large);
+    min-height: var(--control-large);
+  }
+  .am .am-cal .rdp-month_caption {
+    padding-inline-end: calc(2 * var(--control-large));
+    min-height: var(--control-large);
+    display: flex;
+    align-items: center;
+    line-height: var(--leading-tight);
+    margin-bottom: var(--space-2);
+    overflow-wrap: anywhere;
+  }
+  .am-gallery .am-grid > section > .am-caption,
+  .am-gallery .am-filter .am-all {
+    min-height: var(--control-large);
+    padding-block: var(--space-1);
+  }
+  .am :is(.am-entry, .am-input-group, .am-find) :is(input, textarea) {
+    font-size: max(var(--touch-input-size), var(--control-font));
   }
 }

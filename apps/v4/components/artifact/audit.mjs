@@ -10,7 +10,7 @@ import { checkLayers } from "./layers-test.mjs"
 import { localPage } from "./local-page.mjs"
 import { checkOverlays } from "./overlay-test.mjs"
 
-const url = "http://localhost:4000/artifact"
+const url = process.env.ARTIFACT_URL || "http://localhost:4000/artifact"
 const modules = fileURLToPath(
   new URL("../../../../node_modules/.pnpm/", import.meta.url)
 )
@@ -18,7 +18,7 @@ const axePath =
   modules +
   readdirSync(modules).find((s) => s.startsWith("axe-core@")) +
   "/node_modules/axe-core/axe.min.js"
-const widths = [320, 375, 480, 768, 1024, 1440, 1920]
+const widths = [320, 375, 480, 600, 601, 701, 768, 901, 1024, 1031, 1440, 1920]
 const mode = process.argv[2]
 const snapshots = !mode || mode === "visual" || mode === "record"
 // Keep rasterization consistent between visible and offscreen tiles.
@@ -337,6 +337,37 @@ try {
           await inspect(page, id, dark)
         await page.click('[aria-label="Toggle theme"]')
       }
+      await page.setViewport({ width: 320, height: 850, hasTouch: true })
+      await page.goto(url + "#components", {
+        waitUntil: "networkidle2",
+        timeout: 60000,
+      })
+      const picker = ".am-category select"
+      await page.waitForSelector(picker, { visible: true })
+      const total = await page.$$eval(
+        ".am-catalogue > section",
+        (els) => els.length
+      )
+      await page.select(picker, "4")
+      await page.waitForFunction(() => location.hash === "#category/forms")
+      await page.setViewport({ width: 1440, height: 850, hasTouch: true })
+      await page.waitForSelector(".am-filter nav button[aria-pressed=true]", {
+        visible: true,
+      })
+      assert.equal(
+        await page.$eval(".am-filter nav button[aria-pressed=true]", (el) =>
+          el.innerText.trim()
+        ),
+        "Forms"
+      )
+      await page.click(".am-filter nav button")
+      await page.waitForFunction(
+        (n) =>
+          document.querySelectorAll(".am-catalogue > section").length === n,
+        {},
+        total
+      )
+      await route(page, "proofs")
       await page.setViewport({ width: 375, height: 850, hasTouch: true })
       await page.waitForSelector(".am-proof")
       await page.addScriptTag({ path: axePath })

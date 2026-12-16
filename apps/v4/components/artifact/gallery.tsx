@@ -10,6 +10,7 @@ import {
 import {
   ArrowUpRight,
   Check,
+  ChevronDown,
   ChevronRight,
   Copy,
   Download,
@@ -997,6 +998,21 @@ export function Gallery() {
     example("Alert dialog", "Overlays", <Draft />),
   ]
   const examples = composed ? compositions : library
+  const categories = groups
+    .map((name, index) => ({ name, index }))
+    .filter(
+      ({ name }) =>
+        !composed || !["Motion lab", "Interactions", "Print"].includes(name)
+    )
+  function selectCategory(index: number) {
+    filter(index)
+    if (!composed)
+      history.replaceState(
+        null,
+        "",
+        index ? "#category/" + slug(groups[index]) : "#components"
+      )
+  }
   const actions = [
     {
       group: "Appearance",
@@ -1165,30 +1181,33 @@ export function Gallery() {
           ) : (
             <>
               <div className="am-row am-filter">
+                <label className="am-category">
+                  <select
+                    aria-label="Filter components"
+                    value={group}
+                    onChange={(event) =>
+                      selectCategory(Number(event.target.value))
+                    }
+                  >
+                    {categories.map(({ name, index }) => (
+                      <option key={name} value={index}>
+                        {name}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown aria-hidden />
+                </label>
                 <nav aria-label="Filter components">
-                  {groups.map((name, i) =>
-                    composed &&
-                    ["Motion lab", "Interactions", "Print"].includes(
-                      name
-                    ) ? null : (
-                      <button
-                        key={name}
-                        aria-pressed={i === group}
-                        onClick={() => {
-                          filter(i)
-                          if (!composed)
-                            history.replaceState(
-                              null,
-                              "",
-                              i ? "#category/" + slug(name) : "#components"
-                            )
-                        }}
-                      >
-                        <ActionText>{name}</ActionText>
-                        {!i && <sup>{examples.length}</sup>}
-                      </button>
-                    )
-                  )}
+                  {categories.map(({ name, index }) => (
+                    <button
+                      key={name}
+                      aria-pressed={index === group}
+                      onClick={() => selectCategory(index)}
+                    >
+                      <ActionText>{name}</ActionText>
+                      {!index && <sup>{examples.length}</sup>}
+                    </button>
+                  ))}
                 </nav>
                 <div className="am-group">
                   {!composed && (

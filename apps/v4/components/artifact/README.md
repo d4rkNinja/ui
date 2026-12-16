@@ -30,11 +30,11 @@ Set `size="small"`, `size="medium"` (default) or `size="large"` on the control. 
 
 | Size   | Height | Inline padding | Text | Icons | Gap |
 | ------ | -----: | -------------: | ---: | ----: | --: |
-| Small  |     30 |             10 |   12 |    14 |   6 |
-| Medium |     34 |             11 |   13 |    16 |   8 |
-| Large  |     44 |             15 |   14 |    18 |   8 |
+| Small  |     26 |              4 |   11 |    12 |   4 |
+| Medium |     30 |              8 |   12 |    14 |   4 |
+| Large  |     44 |             12 |   13 |    16 |   4 |
 
-These are CSS pixels at a 16px root. Coarse pointers use the large minimum control height. The square arrow tile and icon-only controls reserve their own space. Textareas and surfaces grow with content. The drawer fits the viewport up to 704px and keeps actions outside its scroll region. The calendar popup fits seven columns up to 340px. Scrollbars use a contrasting ink thumb with a coral marker on supported browsers. System-managed overlay scrollbars may be hidden until scrolling.
+These are CSS pixels for the default Compact density. Select Balanced or Comfortable under Dimensions in Creator Studio for roomier controls. Coarse pointers use the large minimum control height. The square arrow tile and icon-only controls reserve their own space. Textareas and surfaces grow with content. The drawer fits the viewport up to 704px and keeps actions outside its scroll region. The calendar popup fits seven columns up to 340px. Scrollbars use a contrasting ink thumb with a lime marker on supported browsers. System-managed overlay scrollbars may be hidden until scrolling.
 
 `tokens.css` defines surfaces, typography, spacing, controls and motion. `metrics.ts` supplies numeric primitive options and print geometry. `responsive.css` handles gallery breakpoints and narrow containers. The public entry point is `index.ts`.
 
@@ -51,7 +51,7 @@ The `Scale` component selects its track from the value array and step. Two value
 
 ## Visual consistency audit
 
-Use the opening three figures for scale and contrast, the actions for press feedback and the calendar for selection. Sheets use a 14px corner, small controls generally use 5px, and ink markings can have square ends. Circles have a specific job, such as marking a date or showing a point on a scale. The Foundations view reads its pigment samples from the active theme.
+Use the opening three figures for scale and contrast, the actions for press feedback and the calendar for selection. Sheets use a 10px corner, small controls generally use 3.6px, and ink markings can have square ends. Circles have a specific job, such as marking a date or showing a point on a scale. The Foundations view reads its pigment samples from the active theme.
 
 This table follows the Compositions view.
 

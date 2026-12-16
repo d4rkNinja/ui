@@ -7,8 +7,9 @@ import { ArrowDown, ArrowRight, ArrowUpRight, ArrowRightLeft, MousePointerClick,
 import { ContourField, type FieldSettings } from "@/components/artifact/press"
 import { ActionMenu, Overlay } from "@/components/artifact/surfaces"
 import { Sheet, Sonner, notify } from "@/components/artifact/layers"
-import { Button, Lever } from "@/components/artifact/controls"
+import { Button, Lever, Scale, Segments } from "@/components/artifact/controls"
 
+import { SegmentedMeasurement } from "@/components/artifact/impressions"
 import { useColorMode, useStoredTheme } from "@/components/artifact/stored-theme"
 import { spacingTokens, themeCSS, variables, type Theme } from "@/components/artifact/theme"
 
@@ -323,6 +324,38 @@ const FAQS: Array<[string, string]> = [
 const modes = ["Peaks", "Fold", "Orbit"] as const
 const initialField: FieldSettings = { mode: "Peaks", waves: 32, rise: 57, phase: 78 }
 
+function ComponentShelf({ dark }: { dark: boolean }) {
+  const [ink, setInk] = React.useState(64)
+  const [stock, setStock] = React.useState("Matte")
+  const [proof, setProof] = React.useState(true)
+  const samples = [
+    { name: "Slider", href: "/artifact#slider", content:
+      <Scale label="Ink density" value={[ink]} onValueChange={([value]) => setInk(value)} /> },
+    { name: "Toggle group", href: "/artifact#toggle-group", content:
+      <Segments label="Paper finish" items={["Matte", "Gloss", "Silk"]} value={stock} onValueChange={setStock} /> },
+    { name: "Switch", href: "/artifact#switch", content:
+      <label className="am-row">Live proof <Lever checked={proof} onCheckedChange={setProof} /></label> },
+    { name: "Segmented measurement", href: "/artifact#segmented-measurement", content:
+      <SegmentedMeasurement label={proof ? stock + " / Ink" : "Proof off"} value={proof ? ink : 0} unit="%" /> },
+  ]
+  return (
+    <section className="am mp-shelf" data-dark={dark} aria-labelledby="shelf-title">
+      <div className="am-row">
+        <h2 id="shelf-title">Print controls</h2>
+        <a href="/artifact#components">All components <ArrowUpRight /></a>
+      </div>
+      <div className="mp-samples">
+        {samples.map(({ name, href, content }) => (
+          <div key={name}>
+            <div className="am-cell">{content}</div>
+            <a className="am-caption" href={href}>{name} <ArrowUpRight /></a>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 function PrintPreview() {
   const [settings, set] = React.useState(initialField)
   const [night, invert] = React.useState(false)
@@ -358,6 +391,14 @@ function pagePalette(theme: Theme, dark: boolean) {
   const v = variables(theme, dark)
   return {
     ...Object.fromEntries(Object.entries(spacingTokens(theme)).map(([key, value]) => ["--" + key, value])),
+    "--text-body": v["text-body"],
+    "--text-small": v["text-small"],
+    "--text-h3": v["text-lead"],
+    "--text-h2": v["text-title"],
+    "--text-h1": v["text-large"],
+    "--page-control": v["control-medium"],
+    "--page-primary": v.primary,
+    "--page-on-primary": v["on-primary"],
     "--color-canvas": v.paper,
     "--color-surface": v.fog,
     "--color-surface-alt": v.stock,
@@ -398,60 +439,40 @@ export default function MotionPage() {
   return (
     <div className="motion-page" ref={rootRef} data-dark={dark} style={pagePalette(theme, dark)}>
       <style>{themeCSS(theme)}</style>
+      <header className="mp-header">
+        <a href="/" className="mp-word">
+          <svg viewBox="0 0 40 32" aria-hidden="true">
+            <path d="M4 27L14 5M15 27L25 5M26 27l4-9M36 5v.1" stroke="currentColor" strokeWidth="7" strokeLinecap="round" />
+          </svg>
+          Pixelcn
+        </a>
+        <button type="button" className="mp-mode" aria-label="Toggle theme" aria-pressed={dark} onClick={switchTheme}>
+          {dark ? <Sun /> : <Moon />}
+        </button>
+        <a className="mp-download" href="/artifact/source" download>Get source <ArrowDown /></a>
+        <button type="button" className="mp-nav-toggle" aria-controls="mp-links"
+          aria-expanded={navOpen} aria-label="Toggle navigation" onClick={() => setNavOpen(!navOpen)}>
+          {navOpen ? <X /> : <Menu />}
+        </button>
+        <nav id="mp-links" aria-label="Main" data-open={navOpen} onClick={() => setNavOpen(false)}>
+          <a href="/artifact#components">Components</a>
+          <a href="/artifact#studio">Creator Studio</a>
+          <a href="#motion_foundation">Motion guide</a>
+          <a href="https://github.com/d4rkNinja/ui">GitHub <ArrowUpRight /></a>
+        </nav>
+      </header>
       <section style={stage} className="mp-hero" id="hero_motion_stage" aria-labelledby="hero-heading">
         <InkRings />
-        <header className="mp-header">
-          <a href="/" className="mp-word">
-            <svg viewBox="0 0 40 32" aria-hidden="true">
-              <path d="M4 27L14 5M15 27L25 5M26 27l4-9M36 5v.1" stroke="currentColor" strokeWidth="7" strokeLinecap="round" />
-            </svg>
-            Pixelcn
-          </a>
-          <button type="button" className="mp-mode" aria-label="Toggle theme" aria-pressed={dark} onClick={switchTheme}>
-            {dark ? <Sun /> : <Moon />}
-          </button>
-          <a className="mp-download" href="/artifact/source" download>Get source <ArrowDown /></a>
-          <button type="button" className="mp-nav-toggle" aria-controls="mp-links"
-            aria-expanded={navOpen} aria-label="Toggle navigation" onClick={() => setNavOpen(!navOpen)}>
-            {navOpen ? <X /> : <Menu />}
-          </button>
-          <nav id="mp-links" aria-label="Main" data-open={navOpen} onClick={() => setNavOpen(false)}>
-            <a href="/artifact#components">Components</a>
-            <a href="/artifact#studio">Creator Studio</a>
-            <a href="#motion_foundation">Motion guide</a>
-            <a href="https://github.com/d4rkNinja/ui">GitHub <ArrowUpRight /></a>
-          </nav>
-        </header>
         <div className="mp-hero-copy">
-          <h1 id="hero-heading" data-hero-el>React components<br />with motion<br />built in.</h1>
-          <div className="mp-stack" data-hero-el>
-            <p>Built with</p>
-            <div>
-              <span>
-                <svg viewBox="-12 -12 24 24" aria-hidden="true" fill="none" stroke="currentColor">
-                  {[0,60,120].map(angle => <ellipse key={angle} rx="11" ry="4.2" transform={`rotate(${angle})`} />)}
-                  <circle r="1.6" fill="currentColor" />
-                </svg>
-                React
-              </span>
-              <span><b aria-hidden="true">TS</b>TypeScript</span>
-              <span>
-                <svg viewBox="0 0 24 16" aria-hidden="true" fill="currentColor">
-                  <path d="M12 1Q7 1 6 6Q9 2 13 6Q20 12 24 3Q21 6 17 3Q15 1 12 1M6 8Q1 8 0 13Q3 9 7 13Q14 19 18 10Q15 13 11 10Q9 8 6 8"/>
-                </svg>
-                Tailwind CSS
-              </span>
-            </div>
-          </div>
-        </div>
-        <div className="mp-intro">
-          <p>Explore the controls, change their timing in Creator Studio, and copy the React source into your project.</p>
-          <div className="mp-hero-actions">
+          <p className="mp-byline" data-hero-el>React / TypeScript / Tailwind CSS</p>
+          <h1 id="hero-heading" data-hero-el>React components<br />with motion built in.</h1>
+          <div className="mp-hero-actions" data-hero-el>
             <a className="mp-btn-primary mp-press" href="/artifact#components">Browse components <ArrowRight /></a>
-            <a className="mp-btn-secondary mp-press" href="#overlay_demos">Try demos</a>
+            <a className="mp-btn-secondary mp-press" href="/artifact#studio">Creator Studio</a>
           </div>
         </div>
       </section>
+      <ComponentShelf dark={dark} />
       <section className="mp-section mp-study" aria-labelledby="study-heading">
         <div data-reveal="rise">
           <h2 id="study-heading">Contour field</h2>
@@ -630,7 +651,7 @@ export default function MotionPage() {
           </article>
           <article className="mp-life-stage" data-reveal="media">
             <div className={instant ? "rm-instant" : undefined}>
-              <div className="am" data-dark={dark}>
+              <div className="am">
                 <Overlay title="Motion preview" trigger={<Button>Open dialog</Button>}>
                   <p>{instant ? "Reduced motion is on." : "The backdrop and panel appear together."}</p>
                 </Overlay>
@@ -707,7 +728,6 @@ export default function MotionPage() {
           </nav>
         </div>
         <p className="mp-footer-legal">© 2026 Pixelcn</p>
-        <p className="mp-footer-word" aria-hidden="true">PIXELCN</p>
       </footer>
     </div>
   )

@@ -129,7 +129,7 @@ async function inspect(page, id, dark) {
         const index = ["small", "medium", "large"].indexOf(form.dataset.size)
         const h = matchMedia("(pointer:coarse)").matches
           ? 44
-          : [30, 34, 44][index]
+          : [26, 30, 44][index]
         for (const row of form.querySelectorAll("[data-pair]")) {
           const coords = []
           for (const el of row.querySelectorAll(
@@ -140,11 +140,11 @@ async function inspect(page, id, dark) {
             const svg = el.querySelector("svg.lucide")
             if (
               r.height !== h ||
-              parseFloat(s.fontSize) !== [12, 13, 14][index] ||
+              parseFloat(s.fontSize) !== [11, 12, 13][index] ||
               (el.classList.contains("icon") && r.width !== h) ||
               (svg &&
-                svg.getBoundingClientRect().width !== [14, 16, 18][index]) ||
-              parseFloat(s.gap) !== [4, 8, 8][index]
+                svg.getBoundingClientRect().width !== [12, 14, 16][index]) ||
+              parseFloat(s.gap) !== [4, 4, 4][index]
             )
               errors.push(
                 [

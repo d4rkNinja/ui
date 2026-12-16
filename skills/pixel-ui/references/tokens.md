@@ -36,18 +36,18 @@ Write the CSS string to the host theme stylesheet or render it once in a style e
 
 ### Spacing and nesting
 
-Use the shared 4px scale. Choose gaps by what belongs together. Keep the space inside a group smaller than the space separating groups.
+Compact is the default density. Use the shared 4px scale. Choose gaps by what belongs together. Keep the space inside a group smaller than the space separating groups.
 
 | Relationship | CSS token | Default |
 | --- | --- | --- |
 | Label and input, icon and count | `--gap-label` | 4px |
-| Actions in a toolbar, related metadata | `--gap-related` | 8px |
-| Adjacent fields | `--gap-fields` | 12px |
-| Independent groups in a form | `--gap-group` | 16px |
-| Separate sections | `--gap-section` | 24px |
-| Outer card padding | `--card-pad` | 16px |
-| Tree level indentation | `--tree-indent` | 12px |
-| Inner panel padding | `--inset-nested` | 12px |
+| Actions in a toolbar, related metadata | `--gap-related` | 4px |
+| Adjacent fields | `--gap-fields` | 8px |
+| Independent groups in a form | `--gap-group` | 12px |
+| Separate sections | `--gap-section` | 20px |
+| Outer card padding | `--card-pad` | 12px |
+| Tree level indentation | `--tree-indent` | 8px |
+| Inner panel padding | `--inset-nested` | 8px |
 
 Use `--space-1` through `--space-8` for fixed increments. Keep a shared left edge for siblings and avoid adding another full card inset to an unframed group. Studio exports these values through `spacingTokens()` in `theme.ts`. Older presets round to the nearest allowed step.
 

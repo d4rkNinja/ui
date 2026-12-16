@@ -43,25 +43,25 @@ try {
   await tab("Dimensions")
   await p.focus("#setting-height")
   await p.keyboard.press("ArrowRight")
-  await check("control-medium", "35px")
+  await check("control-medium", "31px")
   await click("Duplicate theme")
   await p.reload({ waitUntil: "networkidle2" })
-  await check("control-medium", "35px")
+  await check("control-medium", "31px")
   await p.waitForSelector('[aria-label="Load theme"] option[value="0"]')
   await tab("Motion")
   await p.click("#setting-reduced")
   await check("motion", "0ms")
   await tab("Export")
   const preset = await p.$eval("textarea", (n) => n.value)
-  assert.equal(JSON.parse(preset).height, 35)
+  assert.equal(JSON.parse(preset).height, 31)
   for (const f of ["CSS variables", "Tailwind v4", "Design tokens", "shadcn"]) {
     await p.select('[aria-label="Export format"]', f)
     const content = await p.$eval("textarea", (n) => n.value)
-    assert.ok(content.includes("35px"), f)
+    assert.ok(content.includes("31px"), f)
     if (f === "shadcn" || f === "Design tokens") JSON.parse(content)
   }
   await p.select('[aria-label="Load theme"]', "01 / Carbon")
-  await check("control-medium", "34px")
+  await check("control-medium", "30px")
   await p.$eval(
     ".am-import input",
     (input, value) => {
@@ -72,7 +72,7 @@ try {
     },
     preset
   )
-  await check("control-medium", "35px")
+  await check("control-medium", "31px")
   await p.select('[aria-label="Preview scene"]', "Register")
   await p.waitForSelector(".am-records")
   await click("Mobile preview")

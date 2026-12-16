@@ -1,3 +1,10 @@
+/* Full-width workspace and table examples keep their explicit spans. */
+@media (min-width: 1280px) {
+  :where(.am-catalogue:not(.vertical)).am-grid > section {
+    grid-column: span 3;
+  }
+}
+
 @media (min-width: 1031px) {
   .am-compositions:not(.vertical):has(> section:nth-child(41)) {
     & [data-figure="10"],

@@ -47,6 +47,7 @@ await build({
         return source
           .replace(/^"use client"/, "")
           .replace(/href="(\/[^"]*)"/g, (_, path) => `href="${pagesLink(path)}"`)
+          .replace(/href: "(\/artifact#[^"]*)"/g, (_, path) => `href: "${pagesLink(path)}"`)
           .replaceAll('"/avatars/shadcn.jpg"', `"${base}avatars/shadcn.jpg"`)
       },
     },

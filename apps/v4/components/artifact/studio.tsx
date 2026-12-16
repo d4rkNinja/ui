@@ -149,18 +149,18 @@ const groups = {
   ],
 } as const
 const densities = {
-  Compact: {
-    height: 30,
-    padding: 8,
+  Compact: Object.fromEntries(groups.Dimensions.map((k) => [k, defaults[k]])),
+  Balanced: {
+    height: 34,
+    padding: 12,
     vertical: 4,
-    gap: 4,
-    layout: 12,
-    icon: 14,
-    input: 212,
-    card: 12,
-    nav: 32,
+    gap: 8,
+    layout: 16,
+    icon: 16,
+    input: 256,
+    card: 16,
+    nav: 38,
   },
-  Balanced: Object.fromEntries(groups.Dimensions.map((k) => [k, defaults[k]])),
   Comfortable: {
     height: 42,
     padding: 16,

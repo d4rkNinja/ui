@@ -11,6 +11,15 @@ try {
   await page.setViewport({ width: 1344, height: 800 })
   await page.goto("http://localhost:4000/", { waitUntil: "networkidle2" })
   await page.waitForSelector(".mp-proof")
+  const meter = ".mp-samples [role=meter]"
+  await page.click(".mp-samples .am-segments button:nth-child(2)")
+  await page.waitForSelector(meter + '[aria-label="Gloss / Ink"]')
+  await page.click(".mp-samples [role=switch]")
+  await page.waitForSelector(meter + '[aria-valuenow="0"]')
+  await page.click(".mp-samples [role=switch]")
+  await page.focus(".mp-samples [role=slider]")
+  await page.keyboard.press("ArrowRight")
+  await page.waitForSelector(meter + '[aria-valuenow="65"]')
   const playback = ".mp-playback"
   if (await page.$(playback)) {
     await page.click(playback)

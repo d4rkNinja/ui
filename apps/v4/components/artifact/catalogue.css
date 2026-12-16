@@ -195,7 +195,7 @@
   flex-wrap: wrap;
 }
 .am-gallery .am-hero {
-  padding-block: var(--space-8) var(--space-5);
+  padding-block: var(--space-5) var(--space-3);
   gap: var(--gap-group);
   align-items: center;
 }
@@ -208,7 +208,7 @@
   width: min(30%, calc(48 * var(--unit)));
 }
 .am-gallery .am-filter {
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-3);
 }
 .am-gallery .am-filter nav {
   gap: var(--space-5);
@@ -220,14 +220,14 @@
   box-shadow: inset 0 calc(-1 * var(--rule)) var(--ink);
 }
 .am-gallery .am-grid {
-  gap: var(--gap-section) var(--layout-gap);
+  gap: var(--gap-group) var(--layout-gap);
 }
 .am-gallery .am-grid > section {
   gap: 0;
 }
 .am-gallery .am-caption {
   gap: var(--gap-related);
-  padding-block-start: var(--space-3);
+  padding-block-start: var(--space-2);
   font-size: var(--text-body);
 }
 .am-gallery .am-proof .am-grid {
@@ -290,7 +290,7 @@
     transparent var(--hairline)
   );
   background-size: var(--space-4) var(--space-4);
-  padding: var(--space-4);
+  padding: var(--card-pad);
   border-radius: var(--sheet-radius);
 }
 .am-gallery .am-grid > section[data-component] .am-slip {

@@ -4,9 +4,11 @@
 
 Pixelcn is a React component library built on [shadcn/ui](https://github.com/shadcn-ui/ui). Browse live examples, adjust light and dark themes in Creator Studio, and download the source for your app.
 
-![Pixelcn homepage with three animated green rings and a link to download the React source](docs/images/pixelcn.png)
+![Pixelcn homepage with animated green rings and interactive print controls](docs/images/pixelcn.png)
 
 ## Explore the library
+
+Compact is the default density. To give controls more room, choose Balanced or Comfortable under Dimensions in Creator Studio.
 
 Open the [component library](https://d4rkninja.github.io/ui/artifact/#components). Filter by category or press Ctrl K or ⌘ K to search. Select a caption to see variants and example code.
 

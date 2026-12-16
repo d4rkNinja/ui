@@ -169,8 +169,8 @@
 .am-identity-slip,
 .am-pass,
 .am-technical {
-  max-width: calc(80 * var(--unit));
-  min-height: calc(68 * var(--unit));
+  max-width: calc(64 * var(--unit));
+  min-height: calc(52 * var(--unit));
   padding: var(--card-pad);
 }
 :is(.am-identity-slip, .am-pass, .am-technical) :is(.am-facts, .am-readings) {
@@ -268,7 +268,7 @@
   opacity: var(--pattern);
 }
 .am-cell > .am-dot-field {
-  max-width: calc(44 * var(--unit));
+  max-width: calc(34 * var(--unit));
   margin: auto;
 }
 .am-technical {
@@ -280,7 +280,7 @@
   letter-spacing: 0.08em;
 }
 .am-technical svg {
-  width: 60%;
+  width: min(52%, calc(28 * var(--unit)));
   margin: auto;
 }
 .am-readings {
@@ -454,7 +454,7 @@
 /* Compact-balanced density for base.css card plates (loaded after base.css):
    65-85 units of forced height left short records floating in empty fog. */
 .am :is(.am-signal, .am-collection, .am-id, .am-editorial, .am-feature) {
-  min-height: calc(10 * var(--control-height));
+  min-height: calc(7 * var(--control-height));
   padding: var(--card-pad);
   gap: var(--gap-fields);
 }

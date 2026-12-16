@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pixelcn Overlays"
+  short_description: "Install and tune expandable Pixelcn overlays"
+  default_prompt: "Use $pixelcn-overlays to add a responsive sidebar and expandable sheet to this project."

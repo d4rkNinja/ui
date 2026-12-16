@@ -98,9 +98,6 @@
 .am-imprint {
   width: min(38%, calc(52 * var(--unit)));
 }
-.am-imprint:before {
-  display: none;
-}
 .am-filter nav button {
   padding-block: var(--space-3);
   font-size: var(--text-small);
@@ -434,7 +431,7 @@
   box-shadow: none;
 }
 
-.am :is(.am-option, .am-menu-item, .am-entry textarea, .am-facts > div) {
+.am :is(.am-option, .am-entry textarea, .am-facts > div) {
   padding-block: var(--pad-y);
 }
 .am-facts > div {

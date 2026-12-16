@@ -263,7 +263,6 @@
 .am .am-data-line :is(.am-af-tags, .am-af-edit) > input:not([type="hidden"]) {
   min-inline-size: 0;
 }
-.am .am-af-range > .am-render,
 .am .am-af-range > * {
   min-inline-size: 0;
 }

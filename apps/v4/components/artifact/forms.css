@@ -29,7 +29,6 @@
 .am-bank .am-btn:focus-visible {
   z-index: var(--layer-local);
 }
-.am-print-options,
 .am-label,
 .am-field legend,
 .am-form header {
@@ -240,9 +239,6 @@
   height: auto;
   width: 100%;
 }
-.am .am-print-options label {
-  min-height: var(--space-6);
-}
 .am-form-status {
   min-height: var(--space-5);
   font: var(--text-micro) / var(--leading-body) var(--mono);
@@ -393,8 +389,7 @@
   letter-spacing: inherit;
 }
 @media (pointer: coarse) {
-  .am label:has(:is(.am-lever, .am-radio, .am-tick)),
-  .am .am-print-options label {
+  .am label:has(:is(.am-lever, .am-radio, .am-tick)) {
     min-height: var(--control-height);
   }
 }

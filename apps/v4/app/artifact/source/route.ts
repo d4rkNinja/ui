@@ -50,6 +50,8 @@ const modules = [
 ]
 const readme = `# Artifact components
 
+See the [Pixel UI skill](https://github.com/d4rkNinja/ui/tree/main/skills/pixel-ui) for component choices and theme tokens.
+
 Use a React 19 project with TypeScript and Tailwind CSS v4. Install the dependencies in your app.
 
     ${install}

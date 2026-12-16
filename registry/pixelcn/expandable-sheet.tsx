@@ -6,10 +6,6 @@
 //
 //   npx shadcn@latest add d4rkNinja/ui/expandable-sheet
 //
-// While this lives on a branch, pin the ref (refs may contain slashes):
-//
-//   npx shadcn@latest add "d4rkNinja/ui/expandable-sheet#droid/pixelcn-current-work"
-//
 // Usage:
 //
 //   import {

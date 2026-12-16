@@ -1,24 +1,6 @@
-# pixelcn artifact — component handoff
+# Pixelcn Artifact
 
-Hand this file to the next agent. It lists every component, what it does,
-where it lives, and how this branch changed the overlay behavior.
-
-## Repo state
-
-- Local path: `D:\Codeverse\pixelcn` · working branch: `droid/pixelcn-current-work`
-- `origin` = `git@github.com:shadcn-ui/ui.git` (upstream, untouched `main`)
-- `fork` = `git@github.com:d4rkNinja/ui.git` (all work pushed here)
-- Latest commits: `b3d93c716` registry publish, `0d2f0fdfd` morph comments,
-  `e15b68d47` sheet/tray morph, `3be2bf244` expandable overlay CSS.
-- GitHub registry: root `registry.json` + `registry/pixelcn/*.tsx` are live at
-  `raw.githubusercontent.com/d4rkNinja/ui/droid/pixelcn-current-work/`
-- Install commands (ref needed until merge to `main`):
-  `npx shadcn@latest add "d4rkNinja/ui/expandable-sheet#droid/pixelcn-current-work"`
-  (same pattern for `expandable-drawer`, `expandable-sidebar`)
-- What this branch owns: shared expandable open (`motion.css`, `MOTION.md`),
-  trigger-to-sheet morph (`motion.ts` `useExpandableSheet`, `surfaces.tsx`
-  `Overlay`/`Tray`), step-by-step comments, and the three registry ports.
-  Everything else listed below predates this branch.
+See the [Pixel UI skill](../../../../skills/pixel-ui/SKILL.md) for selection and theme guidance and the [overlay skill](../../../../skills/pixelcn-overlays/SKILL.md) for standalone registry installs.
 
 ## How the library is organized
 
@@ -38,7 +20,7 @@ where it lives, and how this branch changed the overlay behavior.
   (`check.mjs`, `audit.mjs`, `motion-test.mjs`, `overlay-test.mjs`, profile at
   port 4198). Visual baselines were recorded on Windows Chrome.
 
-## Overlay behavior this branch added (read first)
+## Overlay behavior
 
 - Shared expandable open: `@keyframes am-expand` scales the independent
   `scale` property only (0.9 → 1; 1 for edge sheets/trays/veils). Covers

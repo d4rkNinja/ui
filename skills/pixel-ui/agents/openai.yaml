@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pixel UI"
+  short_description: "Choose Pixelcn components and apply theme tokens"
+  default_prompt: "Use $pixel-ui to choose components for this screen and apply my light and dark theme tokens."

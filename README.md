@@ -1,12 +1,28 @@
-# shadcn/ui
+# Pixel UI by Pixelcn
 
-A set of beautifully designed components that you can customize, extend, and build on. Start here then make it your own. Open Source. Open Code. **Use this to build your own component library**.
+This fork of [shadcn/ui](https://github.com/shadcn-ui/ui) includes the [Artifact component library](apps/v4/components/artifact/README.md), Creator Studio and three standalone registry components.
 
-![hero](apps/v4/public/opengraph-image.png)
+## Agent skills
 
-## Documentation
+- [Pixel UI](skills/pixel-ui/SKILL.md) covers [component selection](skills/pixel-ui/references/components.md), installation and [theme tokens](skills/pixel-ui/references/tokens.md).
+- [Pixelcn Overlays](skills/pixelcn-overlays/SKILL.md) covers the expandable sheet, drawer and sidebar for shadcn projects.
 
-Visit https://ui.shadcn.com/docs to view the documentation.
+Install either skill from this repository with a compatible skills CLI.
+
+```sh
+npx skills add d4rkNinja/ui --skill pixel-ui
+npx skills add d4rkNinja/ui --skill pixelcn-overlays
+```
+
+Try “Use $pixel-ui to build a searchable records table with a details sheet and a matching dark theme.”
+
+## Components
+
+The full library is available from `/artifact/source` on a running Pixelcn site. For a standalone component, use its [registry](registry.json) name.
+
+```sh
+npx shadcn@latest add d4rkNinja/ui/expandable-sheet
+```
 
 ## Contributing
 

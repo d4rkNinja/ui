@@ -28,3 +28,34 @@ export function useStoredTheme() {
     return defaults
   }, [source])
 }
+
+const modeKey = "artifact-theme"
+let fallback = false
+function readMode() {
+  try {
+    return localStorage.getItem(modeKey) === "dark"
+  } catch {
+    return fallback
+  }
+}
+function subscribeMode(refresh: () => void) {
+  const unsubscribe = subscribe(refresh)
+  window.addEventListener(modeKey, refresh)
+  return () => {
+    unsubscribe()
+    window.removeEventListener(modeKey, refresh)
+  }
+}
+export function useColorMode() {
+  const dark = useSyncExternalStore(subscribeMode, readMode, () => false)
+  function switchTheme() {
+    fallback = !dark
+    try {
+      localStorage.setItem(modeKey, dark ? "light" : "dark")
+    } catch {
+      // Storage may be blocked in embedded previews.
+    }
+    window.dispatchEvent(new Event(modeKey))
+  }
+  return { dark, switchTheme }
+}

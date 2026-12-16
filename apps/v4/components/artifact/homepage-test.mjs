@@ -74,6 +74,38 @@ try {
   await page.waitForSelector(".am-sonner [data-sonner-toast]")
   await page.click("#overlay_demos .am-flex .quiet")
   await page.waitForSelector(".am-sonner [data-sonner-toast]", { hidden: true })
+  // Compare actual rendered values across both routes, including Studio overrides.
+  const palette = (selector) =>
+    page.$eval(selector, (el) => {
+      const css = getComputedStyle(el)
+      return [
+        el.dataset.dark,
+        css.backgroundColor,
+        css.color,
+        css.fontFamily,
+        css.getPropertyValue("--coral").trim(),
+      ]
+    })
+  await page.click(".mp-mode")
+  await page.waitForSelector('.motion-page[data-dark="true"]')
+  const night = await palette(".motion-page")
+  await page.goto("http://localhost:4000/artifact#studio", {
+    waitUntil: "networkidle2",
+  })
+  await page.waitForSelector('.am-gallery[data-dark="true"]')
+  assert.deepEqual(await palette(".am-gallery"), night)
+  await page.click('[aria-label="Toggle theme"]')
+  await page.select('[aria-label="Load theme"]', "02 / Blueprint")
+  await page.waitForFunction(
+    () =>
+      getComputedStyle(document.querySelector(".am-gallery"))
+        .getPropertyValue("--coral")
+        .trim() === "#466dff"
+  )
+  const custom = await palette(".am-gallery")
+  await page.goto("http://localhost:4000/", { waitUntil: "networkidle2" })
+  assert.deepEqual(await palette(".motion-page"), custom)
+  assert.equal((await palette(".am"))[4], custom[4])
   assert.deepEqual(errors, [])
   console.log(
     "Homepage print, navigation, overlay demos and responsive layouts passed"

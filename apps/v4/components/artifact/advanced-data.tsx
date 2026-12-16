@@ -272,10 +272,7 @@ export function DataTable<T>({
   const compactBelow = Math.max(39, rawCompactBelow || 64)
   // Tablet tier: below compactBelow, hideTablet columns are always secondary.
   const tablet =
-    !cards &&
-    mode === "auto" &&
-    width > 0 &&
-    available < compactBelow
+    !cards && mode === "auto" && width > 0 && available < compactBelow
   // Reserve space for selection, disclosure and the contextual action.
   const overhead = 8 + (actions ? 9 : 0)
   let budget = available - overhead - (key ? columnSize(key) : 0)
@@ -482,7 +479,10 @@ export function DataTable<T>({
     const title = (
       <div
         className="am-data-name"
-        style={{ paddingInlineStart: Math.min(depth, 3) + "em" }}
+        style={{
+          paddingInlineStart:
+            "calc(" + Math.min(depth, 3) + " * var(--tree-indent))",
+        }}
       >
         {disclosure}
         <strong>{cell(key)}</strong>
@@ -781,7 +781,10 @@ export function TreeView({
               if (el) refs.current.set(id, el)
               else refs.current.delete(id)
             }}
-            style={{ paddingInlineStart: Math.min(level, 6) + "em" }}
+            style={{
+              paddingInlineStart:
+                "calc(" + Math.min(level, 6) + " * var(--tree-indent))",
+            }}
             onFocus={() => activate(id)}
             onClick={() => {
               focus(id)

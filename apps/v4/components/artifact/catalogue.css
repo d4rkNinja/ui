@@ -18,7 +18,7 @@
  */
 .am-gallery .am-proof .am-proof-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-3) var(--space-3);
+  gap: var(--gap-fields) var(--gap-fields);
 }
 .am-gallery .am-proof .am-proof-grid > section {
   grid-column: span 1;
@@ -52,7 +52,7 @@
 .am-proof h2 a {
   display: inline-flex;
   align-items: baseline;
-  gap: var(--space-2);
+  gap: var(--gap-related);
 }
 .am-proof p:first-child,
 .am-proof > p {
@@ -109,13 +109,13 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: var(--gap-related);
   counter-reset: step;
 }
 .am-path li {
   counter-increment: step;
   display: flex;
-  gap: var(--space-2);
+  gap: var(--gap-related);
   align-items: center;
   font-size: var(--text-small);
 }
@@ -183,20 +183,20 @@
 }
 .am-gallery .am-brand {
   font-size: var(--text-heading);
-  gap: var(--space-2);
+  gap: var(--gap-related);
 }
 .am-gallery .am-brand svg {
   width: var(--space-6);
   height: var(--space-6);
 }
 .am-gallery > header nav {
-  gap: var(--space-4);
+  gap: var(--gap-group);
   margin-inline-start: var(--space-5);
   flex-wrap: wrap;
 }
 .am-gallery .am-hero {
   padding-block: var(--space-8) var(--space-5);
-  gap: var(--space-4);
+  gap: var(--gap-group);
   align-items: center;
 }
 .am-gallery .am-hero h1 {
@@ -205,7 +205,7 @@
   margin-block-start: var(--space-2);
 }
 .am-gallery .am-imprint {
-  width: min(30%, calc(41 * var(--unit)));
+  width: min(30%, calc(48 * var(--unit)));
 }
 .am-gallery .am-filter {
   margin-bottom: var(--space-5);
@@ -220,18 +220,18 @@
   box-shadow: inset 0 calc(-1 * var(--rule)) var(--ink);
 }
 .am-gallery .am-grid {
-  gap: var(--space-6) var(--space-4);
+  gap: var(--gap-section) var(--layout-gap);
 }
 .am-gallery .am-grid > section {
   gap: 0;
 }
 .am-gallery .am-caption {
-  gap: var(--space-2);
+  gap: var(--gap-related);
   padding-block-start: var(--space-3);
   font-size: var(--text-body);
 }
 .am-gallery .am-proof .am-grid {
-  gap: var(--space-3) var(--space-3);
+  gap: var(--gap-fields) var(--gap-fields);
 }
 .am-gallery .am-proof h2 {
   font-size: var(--text-heading);
@@ -243,7 +243,7 @@
 }
 .am-gallery .am-cell:not(.full):not([data-plate]) {
   padding: var(--card-pad);
-  gap: var(--space-3);
+  gap: var(--gap-fields);
 }
 .am-gallery .am-px-board .am-preview {
   padding: var(--space-3);

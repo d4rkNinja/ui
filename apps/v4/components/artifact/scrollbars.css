@@ -44,7 +44,7 @@
 .am-scroll [data-orientation="vertical"] {
   width: var(--scroll-size);
   background: var(--scroll-track);
-  padding: var(--rule);
+  padding: var(--space-1);
   touch-action: none;
   user-select: none;
 }

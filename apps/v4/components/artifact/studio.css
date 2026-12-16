@@ -7,8 +7,8 @@
 .am-studio > aside {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-4);
+  gap: var(--gap-fields);
+  padding: var(--card-pad);
   font-size: var(--text-small);
   min-width: 0;
   max-height: calc(100dvh - var(--nav-height) - var(--space-4));
@@ -24,7 +24,7 @@
   letter-spacing: var(--tracking-tight);
 }
 .am-studio > aside .am-row {
-  gap: var(--space-1);
+  gap: var(--gap-label);
 }
 .am-studio > aside :is(code, output) {
   font: var(--text-micro) / var(--leading-body) var(--mono);
@@ -66,7 +66,7 @@
 .am-tabs-studio {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: var(--space-1);
+  gap: var(--gap-label);
   padding-block: var(--space-2);
   border-block: var(--hairline) solid var(--line);
 }
@@ -87,7 +87,7 @@
 .am-setting {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--gap-related);
   min-height: var(--space-6);
 }
 .am-setting label {
@@ -143,7 +143,7 @@
 .am-guide-tools {
   flex-wrap: wrap;
   margin-bottom: var(--space-3);
-  gap: var(--space-2);
+  gap: var(--gap-related);
 }
 .am-workbench > .am-row select {
   background: var(--paper);
@@ -178,7 +178,7 @@
     minmax(min(100%, calc(60 * var(--unit))), 1fr)
   );
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--gap-fields);
 }
 .am-studio-grid > .am-cell {
   container-type: inline-size;
@@ -233,7 +233,7 @@
 .am-reference {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: var(--space-3);
+  gap: var(--gap-fields);
   padding-block: var(--space-3);
   border-block-start: var(--hairline) solid var(--line);
   margin-top: var(--space-3);
@@ -263,7 +263,7 @@
 }
 .am-pressmark {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--gap-related);
   max-width: calc(64 * var(--unit));
   margin-inline-start: auto;
 }
@@ -271,6 +271,7 @@
   align-items: baseline;
 }
 .am-pressmark b {
+  white-space: nowrap;
   font: var(--weight-bold) var(--text-heading) / 1 var(--mono);
   border-bottom: var(--space-1) solid var(--coral);
 }
@@ -352,12 +353,12 @@
 .am-density-presets {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: var(--gap-label);
   padding-block: var(--space-2);
   border-block: var(--hairline) solid var(--line);
 }
 .am-density-presets .am-line {
-  gap: var(--space-1);
+  gap: var(--gap-label);
 }
 .am-density-presets button {
   min-height: var(--control-small);
@@ -371,7 +372,7 @@
 .am-install {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: var(--gap-label);
   padding-block: var(--space-2);
   border-block: var(--hairline) solid var(--line);
 }

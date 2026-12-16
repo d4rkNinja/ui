@@ -6,7 +6,7 @@
 .am-dp-grid,
 .am-dp-ticket {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--gap-fields);
   min-width: 0;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
@@ -24,7 +24,7 @@
 .am-dp-thread small {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--gap-related);
   flex-wrap: wrap;
 }
 .am-dp-row {
@@ -57,7 +57,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--gap-label);
   min-height: var(--control-height);
   font-size: var(--text-caption);
   transition: var(--ink-motion);
@@ -78,7 +78,7 @@
 }
 .am-dp-level i {
   display: flex;
-  gap: var(--hairline);
+  gap: var(--gap-label);
   align-items: end;
   height: var(--text-caption);
 }
@@ -93,7 +93,7 @@
   border-radius: var(--sheet-radius);
   background: var(--fog);
   text-align: start;
-  gap: var(--space-1);
+  gap: var(--gap-label);
 }
 .am .am-dp-ticket {
   transition: var(--arrival), var(--ink-motion);
@@ -122,11 +122,11 @@
   overflow: auto;
 }
 .am-dp-thread > div {
-  margin-right: 8%;
+  margin-right: var(--gap-section);
   white-space: pre-wrap;
 }
 .am-dp-thread [data-kind="Reply"] {
-  margin: 0 0 0 8%;
+  margin: 0 0 0 var(--gap-section);
   background: var(--primary);
   color: var(--on-primary);
 }

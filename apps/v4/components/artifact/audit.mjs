@@ -144,7 +144,7 @@ async function inspect(page, id, dark) {
               (el.classList.contains("icon") && r.width !== h) ||
               (svg &&
                 svg.getBoundingClientRect().width !== [14, 16, 18][index]) ||
-              parseFloat(s.gap) !== [6, 8, 8][index]
+              parseFloat(s.gap) !== [4, 8, 8][index]
             )
               errors.push(
                 [

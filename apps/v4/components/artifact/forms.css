@@ -51,7 +51,7 @@
   min-inline-size: 0;
   padding: 0;
   display: grid;
-  gap: var(--space-3);
+  gap: var(--gap-fields);
 }
 .am-field legend {
   font: var(--text-micro) / var(--leading-body) var(--mono);
@@ -59,7 +59,7 @@
   letter-spacing: var(--tracking-mono);
   border-block-end: var(--rule) solid;
   padding-bottom: var(--space-2);
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--gap-group);
 }
 .am-field p {
   font-size: var(--text-small);
@@ -167,7 +167,7 @@
 .am-toggle {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--gap-fields);
   text-align: start;
   min-height: var(--control-height);
   font-weight: var(--weight-medium);
@@ -253,7 +253,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--gap-group);
 }
 .am-optical > .am-btn {
   max-width: 100%;
@@ -293,7 +293,7 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: var(--space-1);
+  gap: var(--gap-label);
   min-width: 0;
 }
 .am-analytics .am-select > small {

@@ -5,7 +5,7 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: var(--gap-related);
 }
 .am-px-heading {
   padding-block: var(--space-4);
@@ -23,12 +23,12 @@
 .am-px-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 4.8fr);
-  gap: var(--space-4);
+  gap: var(--gap-group);
   border-top: var(--hairline) solid var(--line);
   padding-top: var(--space-3);
 }
 .am-px-layout > .am-stack {
-  gap: var(--space-2);
+  gap: var(--gap-related);
 }
 .am-px-layout > .am-stack > p {
   font-size: var(--text-small);
@@ -37,7 +37,7 @@
 }
 .am .am-px-toolbar {
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: var(--gap-related);
 }
 .am .am-px-toolbar {
   font-size: var(--text-heading);
@@ -49,7 +49,7 @@
 .am-px-index {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: var(--gap-label);
   min-width: 0;
 }
 .am-px-index button,
@@ -103,7 +103,7 @@
   max-height: calc(140 * var(--unit));
 }
 .am-px-tools {
-  gap: var(--space-1);
+  gap: var(--gap-label);
   font-size: var(--text-small);
 }
 .am-px-tools select {
@@ -155,7 +155,7 @@
   display: none;
 }
 .am-px-switch {
-  gap: var(--space-1);
+  gap: var(--gap-label);
   margin-bottom: var(--space-3);
 }
 .am-px-switch button {
@@ -174,7 +174,7 @@
 }
 .am-workbench .am-px-index {
   flex-direction: row;
-  gap: var(--space-1);
+  gap: var(--gap-label);
   overflow: auto;
   margin-bottom: var(--space-3);
   padding: var(--space-1);
@@ -187,7 +187,7 @@
   outline-offset: calc(-1 * var(--rule));
 }
 .am-workbench > .am-row {
-  gap: var(--space-2);
+  gap: var(--gap-related);
 }
 .am-workbench > .am-row select {
   max-width: 100%;
@@ -214,7 +214,7 @@
 @media (max-width: 1120px) {
   .am-gallery > header nav {
     margin-left: var(--space-2);
-    gap: var(--space-3);
+    gap: var(--gap-fields);
   }
   .am-gallery > header .am-search span,
   .am-gallery > header .am-search kbd {
@@ -222,7 +222,7 @@
   }
   .am-px-layout {
     grid-template-columns: 100%;
-    gap: var(--space-3);
+    gap: var(--gap-fields);
   }
   .am-px-layout > .am-px-index {
     flex-direction: row;
@@ -257,7 +257,7 @@
 @media (max-width: 700px) {
   .am-gallery > header .am-wrap nav {
     margin-inline: 0;
-    gap: var(--space-2);
+    gap: var(--gap-related);
     justify-content: space-between;
   }
   .am-gallery > header .am-wrap nav button {

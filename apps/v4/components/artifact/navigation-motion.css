@@ -95,7 +95,11 @@
 }
 .am .am-sidebar > button {
   overflow: clip;
-  padding-inline-start: calc((var(--control-height) - var(--icon)) / 2);
+  padding-inline-start: round(
+    nearest,
+    (var(--control-height) - var(--icon)) / 2,
+    var(--space-1)
+  );
 }
 .am .am-cell:has(> .am-sidebar) {
   justify-content: flex-start;

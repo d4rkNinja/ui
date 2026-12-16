@@ -3,7 +3,7 @@
   align-items: center;
   flex-direction: column;
   text-align: center;
-  gap: var(--space-3);
+  gap: var(--gap-fields);
   padding-block: var(--space-4);
   overflow-wrap: anywhere;
 }
@@ -184,7 +184,7 @@
   grid-area: 1/1;
   min-width: 0;
   display: grid;
-  gap: var(--space-2);
+  gap: var(--gap-related);
   padding: var(--space-3);
   border: var(--hairline) solid var(--line);
   background: var(--paper);
@@ -222,7 +222,7 @@
 .am-ix-reaction {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--gap-related);
 }
 .am-ix-hold {
   --hold-time: 1s;
@@ -262,7 +262,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-1);
+  gap: var(--gap-label);
 }
 .am-ix-swipe > .am-row {
   position: relative;
@@ -275,7 +275,7 @@
   overflow-wrap: anywhere;
 }
 .am-ix-swipe > .am-row .am-stack {
-  gap: var(--space-1);
+  gap: var(--gap-label);
 }
 .am-ix-search {
   display: flex;
@@ -313,7 +313,7 @@
 }
 .am-ix-list > div:nth-child(2) {
   display: flex;
-  gap: var(--space-1);
+  gap: var(--gap-label);
 }
 .am-ix-list i {
   flex: 1;
@@ -337,7 +337,7 @@
   display: flex;
   align-items: center;
   text-align: start;
-  gap: var(--space-2);
+  gap: var(--gap-related);
   min-height: var(--control-height);
   font-size: var(--text-small);
 }
@@ -365,7 +365,7 @@
 }
 .am-ix-review {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--gap-group);
   max-width: var(--form-width);
   margin: auto;
 }
@@ -389,7 +389,7 @@
 .am-ix-pair {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: var(--gap-related);
   align-items: center;
   justify-content: center;
 }

@@ -9,9 +9,37 @@ import {
   parseTheme,
   presets,
   ranges,
+  spacingTokens,
   themeCSS,
   variables,
 } from "./theme.ts"
+
+for (const gap of [4, 8, 12]) {
+  for (const layout of [12, 16, 20, 24, 28]) {
+    const spacing = spacingTokens({ ...defaults, gap, layout })
+    for (const [name, value] of Object.entries(spacing)) {
+      assert.equal(parseFloat(value) % 4, 0, name)
+    }
+    const size = (name) => parseFloat(spacing[name])
+    assert.ok(size("gap-label") <= size("gap-related"))
+    assert.ok(size("gap-related") < size("gap-fields"))
+    assert.ok(size("gap-fields") < size("gap-group"))
+    assert.ok(size("gap-group") < size("gap-section"))
+    assert.ok(size("inset-nested") < size("card-pad"))
+    assert.equal(size("tree-indent"), size("gap-fields"))
+  }
+}
+const legacy = parseTheme({
+  ...defaults,
+  gap: 6,
+  padding: 11,
+  vertical: 2,
+  card: 18,
+})
+assert.deepEqual(
+  [legacy.gap, legacy.padding, legacy.vertical, legacy.card],
+  [8, 12, 4, 20]
+)
 
 for (const t of Object.values(presets)) {
   const files = formats(t)

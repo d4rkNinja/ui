@@ -29,7 +29,7 @@
 .am-in-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
+  gap: var(--gap-group);
 }
 .am-in-body h2 {
   font-size: var(--text-display);
@@ -43,7 +43,7 @@
   flex-wrap: wrap;
   min-width: 0;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--gap-related);
 }
 .am-in-row > * {
   min-width: 0;
@@ -76,7 +76,7 @@
   letter-spacing: var(--tracking-tight);
 }
 .am-in-presets {
-  gap: var(--rule);
+  gap: var(--gap-label);
 }
 .am .am-in-presets .am-btn.quiet[aria-pressed="true"] {
   background: var(--primary);
@@ -89,7 +89,7 @@
 }
 .am-in-change {
   font: var(--text-caption) / var(--leading-body) var(--mono);
-  gap: var(--space-1);
+  gap: var(--gap-label);
 }
 .am-in-change[data-sign="1"] {
   color: var(--success);
@@ -116,13 +116,13 @@
 .am-in-stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 8em), 1fr));
-  gap: var(--space-2);
+  gap: var(--gap-related);
   border-top: var(--hairline) solid var(--line);
   padding-top: var(--space-2);
 }
 .am-in-stats > div {
   display: grid;
-  gap: var(--space-1);
+  gap: var(--gap-label);
 }
 .am-in-stats small,
 .am-in-body > .am-in-row small,
@@ -137,7 +137,7 @@
 }
 .am-in-brush {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--gap-related);
 }
 .am-in-plot {
   position: relative;
@@ -213,13 +213,13 @@
 .am-in-share {
   container: in-share / inline-size;
   display: grid;
-  gap: var(--space-3);
+  gap: var(--gap-fields);
   margin-block: auto;
 }
 .am-in-share-body {
   display: grid;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--gap-fields);
 }
 .am-in-share > .am-in-row,
 .am-in-slope > .am-in-row:last-child {
@@ -240,10 +240,10 @@
 .am-in-waffle {
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
-  gap: var(--rule);
+  gap: var(--gap-label);
 }
 .am-in-waffle i {
-  border-radius: var(--space-half);
+  border-radius: var(--mark-small);
 }
 .am-in-ring {
   position: relative;
@@ -278,12 +278,12 @@
 }
 .am-in-keys {
   display: grid;
-  gap: var(--space-1);
+  gap: var(--gap-label);
 }
 .am-in-keys button {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto auto;
-  gap: var(--space-1);
+  gap: var(--gap-label);
   align-items: center;
   text-align: start;
   min-height: var(--control-height);
@@ -307,7 +307,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
   align-items: stretch;
-  gap: var(--space-1);
+  gap: var(--gap-label);
 }
 .am-in-links svg {
   contain: size;
@@ -368,7 +368,7 @@
   }
   .am-in-grid,
   .am-in-body {
-    gap: var(--space-2);
+    gap: var(--gap-related);
   }
   .am-in-head .am-in-row > .am-segments {
     order: 3;

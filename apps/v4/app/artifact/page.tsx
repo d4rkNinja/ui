@@ -1,5 +1,6 @@
 import { Gallery } from "@/components/artifact/gallery"
 
+import "@/components/pixelcn-fonts.css"
 import "@/components/artifact/artifact.css"
 
 export const metadata = {

@@ -64,7 +64,7 @@ Use a React 19 project with TypeScript and Tailwind CSS v4. Install the dependen
     @import "./artifact/artifact.css";
     @import "./theme.css";
 
-Omit the last line to use the included defaults. For a custom theme, save the CSS variables or Tailwind v4 output from Creator Studio as theme.css. Install any custom fonts separately.
+Omit the last line to use the included defaults. For a custom theme, save the CSS variables or Tailwind v4 output from Creator Studio as theme.css. The default theme uses Geist and Geist Mono. To match the live site, install @fontsource/geist and @fontsource/geist-mono, then import @fontsource/geist/400.css, @fontsource/geist/500.css, @fontsource/geist/600.css and @fontsource/geist-mono/400.css in your entry file.
 
 Paste a documentation example in a TSX file beside artifact/. If you already imported artifact.css globally, remove its duplicate import from the example. Or start with
 

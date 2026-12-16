@@ -80,7 +80,7 @@
   align-items: center;
   min-block-size: calc(var(--control-height) - var(--space-2));
   max-inline-size: 100%;
-  gap: var(--space-1);
+  gap: var(--gap-label);
   padding-inline-start: var(--space-2);
   background: var(--fog);
   color: var(--ink);
@@ -176,7 +176,7 @@
 }
 .am-af-steps li > * {
   display: flex;
-  gap: var(--space-1);
+  gap: var(--gap-label);
   align-items: center;
   inline-size: 100%;
   min-block-size: var(--control-height);

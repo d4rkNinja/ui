@@ -106,7 +106,7 @@
 }
 .am-toasts {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--gap-related);
   max-height: calc(100dvh - var(--space-12));
   overflow: auto;
   overflow-wrap: anywhere;

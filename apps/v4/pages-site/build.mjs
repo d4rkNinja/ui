@@ -39,7 +39,11 @@ await build({
       name: "pixelcn-pages",
       enforce: "pre",
       transform(source, id) {
-        if (!id.endsWith(".tsx") || id.includes("node_modules")) return
+        if (id.includes("node_modules")) return
+        if (id.endsWith(".ts") && source.startsWith('"use client"')) {
+          return source.replace(/^"use client"/, "")
+        }
+        if (!id.endsWith(".tsx")) return
         return source
           .replace(/^"use client"/, "")
           .replace(/href="(\/[^"]*)"/g, (_, path) => `href="${pagesLink(path)}"`)

@@ -3,7 +3,7 @@
 .am .am-menubar,
 .am .am-tabs {
   flex-wrap: wrap;
-  row-gap: var(--space-1);
+  row-gap: var(--gap-label);
 }
 .am .am-menubar {
   gap: var(--control-gap);
@@ -47,7 +47,7 @@
   color: var(--ink);
 }
 .am .am-tabs {
-  gap: var(--space-4);
+  gap: var(--gap-group);
   margin-block-end: var(--space-4);
 }
 .am .am-tabs button,
@@ -112,14 +112,18 @@
 }
 .am .am-slides figcaption {
   padding-block-start: var(--space-2);
-  padding-inline-end: calc(2 * var(--control-height) + var(--space-3));
+  padding-inline-end: round(
+    up,
+    2 * var(--control-height) + var(--space-3),
+    var(--space-1)
+  );
   font-size: var(--text-lead);
   min-block-size: calc(var(--control-height) + var(--space-2));
   overflow-wrap: anywhere;
 }
 .am .am-slides > .am-flex {
   inset-block-end: 0;
-  gap: var(--space-1);
+  gap: var(--gap-label);
 }
 .am .am-slides button {
   width: var(--control-height);
@@ -148,7 +152,7 @@
 .am-print-counter {
   display: flex;
   align-items: baseline;
-  gap: var(--space-2);
+  gap: var(--gap-related);
   font-size: var(--text-title);
   letter-spacing: var(--tracking-tight);
 }
@@ -160,7 +164,7 @@
   min-height: calc(3 * var(--control-height));
   padding-block: var(--space-2);
   padding-inline: 0;
-  gap: var(--space-1);
+  gap: var(--gap-label);
   border-radius: var(--control-radius);
 }
 .am .am-context > * {
@@ -180,7 +184,7 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: var(--gap-related);
   font-size: var(--control-font);
   min-height: var(--control-height);
   padding: var(--space-1) var(--space-3) var(--space-1) 0;
@@ -272,8 +276,8 @@
 }
 .am.am-panel,
 .am.am-tray {
-  gap: var(--space-4);
-  padding: clamp(var(--space-4), 4vw, var(--space-6));
+  gap: var(--gap-group);
+  padding: var(--card-pad);
   max-height: calc(100dvh - var(--space-6));
   overflow-wrap: anywhere;
 }
@@ -331,9 +335,9 @@
 .am.am-tray {
   width: min(100%, var(--drawer-width));
   max-height: min(92dvh, calc(100dvh - var(--space-4)));
-  padding: var(--space-3) clamp(var(--space-4), 4vw, var(--space-8))
+  padding: var(--space-3) var(--card-pad)
     max(var(--space-5), env(safe-area-inset-bottom));
-  gap: var(--space-3);
+  gap: var(--gap-fields);
   overflow: hidden;
   box-shadow: var(--shadow);
   border-top: var(--hairline) solid var(--line);
@@ -383,12 +387,12 @@
 .am .am-tray-body [role="radiogroup"] {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.25em), 1fr));
-  gap: var(--space-2);
+  gap: var(--gap-related);
 }
 .am-tray-body [role="radiogroup"] label {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--gap-related);
   padding-inline: var(--space-2);
   min-height: var(--control-large);
   background: var(--paper);
@@ -410,7 +414,7 @@
 }
 @media (max-height: 480px) {
   .am.am-tray {
-    gap: var(--space-1);
+    gap: var(--gap-label);
     padding-block: var(--space-2);
     max-height: 96dvh;
   }

@@ -36,7 +36,7 @@
 .am-ws-content {
   flex: 1;
   background: var(--paper);
-  padding: calc(2 * var(--card-pad) / 3);
+  padding: var(--inset-nested);
 }
 .am-ws-shell > header,
 .am-ws-board header,
@@ -88,7 +88,7 @@
 }
 .am-ws-rail .am-ws-links {
   display: grid;
-  gap: var(--space-half);
+  gap: var(--gap-label);
   grid-template-columns: minmax(0, 1fr);
 }
 .am-ws-rail [data-collapsed="true"] :is(span, small),
@@ -129,7 +129,7 @@
 .am-ws-dock,
 .am-ws-mobile {
   display: flex;
-  gap: var(--space-1);
+  gap: var(--gap-label);
   flex-wrap: wrap;
   padding: var(--space-1);
   background: var(--paper);
@@ -150,7 +150,7 @@
 .am-ws-mobile button {
   flex: 1 1 var(--space-12);
   flex-direction: column;
-  gap: var(--space-half);
+  gap: var(--gap-label);
   font-size: var(--text-caption);
   padding: var(--space-1);
 }
@@ -197,7 +197,7 @@
 .am-ws-status [role="status"] {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--gap-related);
   color: var(--success);
 }
 .am-ws-status [data-tone="warning"] {
@@ -222,7 +222,7 @@
 .am-ws-board {
   display: grid;
   align-items: stretch;
-  gap: var(--space-2);
+  gap: var(--gap-related);
 }
 .am-ws-dashboard > * {
   min-width: 0;
@@ -234,7 +234,7 @@
   height: calc(9 * var(--control-height) + 2 * var(--card-pad));
 }
 .am-ws-split [data-panel] > div > div {
-  padding: calc(2 * var(--card-pad) / 3);
+  padding: var(--inset-nested);
 }
 .am-ws-split [role="separator"] {
   display: grid;
@@ -258,27 +258,27 @@
   display: flex;
   flex-wrap: wrap;
   padding: var(--space-2);
-  gap: var(--space-2);
+  gap: var(--gap-related);
 }
 .am-ws-detail nav {
   display: flex;
   flex: 1 1 calc(var(--control-height) * 4);
   align-content: start;
   flex-wrap: wrap;
-  gap: var(--space-1);
+  gap: var(--gap-label);
 }
 .am-ws-detail nav button {
   flex: 1 1 calc(var(--control-height) * 3);
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1);
+  gap: var(--gap-label);
   justify-content: space-between;
   align-items: center;
 }
 .am-ws-detail > div {
   min-width: 0;
   flex: 3 1 calc(7 * var(--control-height));
-  padding: calc(2 * var(--card-pad) / 3);
+  padding: var(--inset-nested);
   background: var(--paper);
   border-radius: var(--control-radius);
 }
@@ -288,7 +288,7 @@
 .am-ws-inbox > div,
 .am-ws-inbox > p,
 .am-ws-files {
-  padding: calc(2 * var(--card-pad) / 3);
+  padding: var(--inset-nested);
 }
 .am-ws-inbox > div + div {
   border-block-start: var(--hairline) solid var(--line);
@@ -317,7 +317,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--gap-related);
   background: var(--fog);
   padding: var(--space-2);
   border-radius: var(--sheet-radius);
@@ -330,9 +330,9 @@
 }
 .am-ws-board article {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--gap-related);
   grid-template-columns: minmax(0, 1fr);
-  padding: calc(2 * var(--card-pad) / 3);
+  padding: var(--inset-nested);
   background: var(--paper);
   border-radius: var(--control-radius);
   cursor: grab;
@@ -346,7 +346,7 @@
 }
 .am-ws-files nav {
   justify-content: start;
-  gap: var(--space-1);
+  gap: var(--gap-label);
 }
 .am-ws-files nav button:not(.am-btn) {
   padding-inline: var(--space-1);
@@ -364,8 +364,8 @@
 .am-ws-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--space-1);
-  padding: calc(2 * var(--card-pad) / 3);
+  gap: var(--gap-label);
+  padding: var(--inset-nested);
   background: var(--fog);
   border-radius: var(--sheet-radius);
 }
@@ -393,7 +393,7 @@
 .am-ws-mast {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--gap-related);
   font-size: var(--text-lead);
   letter-spacing: var(--tracking-tight);
 }
@@ -467,7 +467,7 @@
 @container am-lane (min-width:12rem) and (max-width:16rem) {
   .am-ws-board article {
     grid-template-columns: minmax(0, 1fr) minmax(0, 42%);
-    gap: var(--space-1);
+    gap: var(--gap-label);
     align-items: center;
     padding: var(--space-2);
   }

@@ -47,7 +47,7 @@
 }
 .am-column-settings {
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--gap-group);
 }
 .am-column-settings label {
   font-size: var(--text-small);
@@ -60,7 +60,7 @@
 }
 .am-record-window article {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--gap-related);
   margin-block-start: var(--space-2);
 }
 .am-record-window [data-checked="true"],
@@ -79,7 +79,7 @@
 .am-data-compare :is(th, td) {
   text-align: start;
   vertical-align: middle;
-  padding: var(--space-2) var(--space-one-half);
+  padding: var(--space-2) var(--space-2);
   border-block-end: var(--hairline) solid var(--line);
 }
 .am-record-window thead th,
@@ -118,7 +118,7 @@
   flex: 1 1 7em;
   align-items: center;
   min-width: 0;
-  gap: var(--space-1);
+  gap: var(--gap-label);
 }
 .am-data-name strong {
   font-weight: var(--weight-bold);
@@ -127,7 +127,7 @@
   margin-inline-start: calc(-1 * var(--space-1));
 }
 .am-record-window article > div:first-child {
-  gap: var(--space-1);
+  gap: var(--gap-label);
 }
 .am-record-window article .am-data-pairs {
   padding-top: var(--space-2);
@@ -136,7 +136,7 @@
 .am-data-pairs > div {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: var(--space-2);
+  gap: var(--gap-related);
   align-items: baseline;
 }
 .am-data-pairs dt,
@@ -155,7 +155,7 @@
 }
 .am-data-compare [role="group"] {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--gap-related);
 }
 .am-data-list {
   position: relative;
@@ -188,7 +188,7 @@
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--gap-related);
   min-height: var(--control-height);
   border-radius: var(--control-radius);
 }
@@ -220,7 +220,7 @@
   display: flex;
   align-items: baseline;
   position: relative;
-  gap: var(--space-3);
+  gap: var(--gap-fields);
   padding: var(--space-3) 0;
 }
 .am-activity-log li + li {
@@ -289,7 +289,7 @@
 }
 .am-data-heat {
   display: grid;
-  gap: var(--space-1);
+  gap: var(--gap-label);
 }
 .am-data-heat button {
   aspect-ratio: 1;
@@ -312,12 +312,12 @@
 }
 .am-data-status {
   display: inline-flex;
-  gap: var(--space-one-half);
+  gap: var(--gap-label);
   align-items: center;
 }
 .am-data-status:before {
   content: "";
-  width: var(--space-one-half);
+  width: var(--mark-medium);
   aspect-ratio: 1;
   background: var(--coral);
   border-radius: 50%;
@@ -362,13 +362,13 @@
   border-radius: var(--control-radius);
 }
 .am-record-window th:nth-child(2) > button {
-  padding-inline-start: var(--control-height);
+  padding-inline-start: round(up, var(--control-height), var(--space-1));
 }
 .am-record-window thead th {
   padding-block: var(--space-1);
 }
 .am-record-window :is(td, th[scope="row"]) {
-  padding-block: var(--space-one-half);
+  padding-block: var(--space-2);
 }
 .am-records[data-layout="compact"] {
   font-size: var(--text-small);
@@ -377,7 +377,7 @@
   table-layout: fixed;
 }
 .am-records[data-layout="compact"] .am-record-window :is(th, td) {
-  padding: var(--space-1) var(--space-one-half);
+  padding: var(--space-1) var(--space-2);
 }
 .am-records[data-layout="compact"] .am-record-window thead th {
   padding-block: var(--space-1);

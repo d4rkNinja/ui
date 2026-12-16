@@ -13,7 +13,7 @@
 .am-pr-mixer label {
   display: grid;
   grid-template-columns: 6ch minmax(0, 1fr) 4ch;
-  gap: var(--space-2);
+  gap: var(--gap-related);
   align-items: center;
   min-height: var(--control-height);
 }
@@ -29,7 +29,7 @@
   display: flex;
   flex-wrap: wrap;
   padding: var(--space-1);
-  gap: var(--space-1);
+  gap: var(--gap-label);
   background: var(--fog);
   border-radius: var(--control-radius);
 }
@@ -82,13 +82,13 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  gap: var(--space-1);
+  gap: var(--gap-label);
 }
 .am-pr-order li {
   cursor: grab;
   display: flex;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--gap-label);
   min-width: 0;
   background: var(--paper);
   padding: var(--space-1);
@@ -130,7 +130,7 @@
 }
 .am-pr-proof .am-row {
   flex-wrap: wrap;
-  gap: var(--space-1);
+  gap: var(--gap-label);
 }
 .am-pr-proof b {
   font-size: clamp(var(--text-heading), 6cqi, var(--text-large));
@@ -169,12 +169,12 @@
   letter-spacing: var(--tracking-tight);
 }
 .am-pr-top .am-flex {
-  gap: var(--space-2);
+  gap: var(--gap-related);
   flex-wrap: wrap;
 }
 .am-pr-split {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--gap-group);
   grid-template-columns: minmax(0, 1fr);
 }
 .am-pr-stage {
@@ -184,7 +184,7 @@
   display: grid;
   align-content: center;
   justify-items: center;
-  gap: var(--space-3);
+  gap: var(--gap-fields);
   min-width: 0;
 }
 .am-pr-stage > small {

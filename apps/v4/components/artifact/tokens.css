@@ -14,15 +14,9 @@
   --popup-gutter: var(--space-2);
   --unit: 0.25rem;
   --touch-input-size: 1rem;
-  --space-1: var(--unit);
-  --space-5: calc(5 * var(--unit));
-  --space-6: calc(6 * var(--unit));
-  --space-8: calc(8 * var(--unit));
-  --space-10: calc(10 * var(--unit));
-  --space-12: calc(12 * var(--unit));
   --rule: 2px;
-  --space-half: calc(var(--unit) / 2);
-  --space-one-half: calc(1.5 * var(--unit));
+  --mark-small: calc(var(--unit) / 2);
+  --mark-medium: calc(1.5 * var(--unit));
   --leading-tight: 1.05;
   --tracking-tight: -0.055em;
   --tracking-mono: 0.02em;
@@ -63,7 +57,7 @@
   --hover: color-mix(in srgb, var(--ink) 10%, transparent);
   --selected: var(--lilac);
   --dot: 2px;
-  --space-two-half: calc(2.5 * var(--unit));
+  --mark-large: calc(2.5 * var(--unit));
   --indicator: var(--icon);
   --form-width: 52rem;
 }
@@ -74,15 +68,15 @@
   --control-pad: var(--pad-x);
   --control-font: var(--text-small);
   --control-icon: var(--icon-small);
-  --control-gap: var(--space-2);
+  --control-gap: var(--gap-related);
 }
 .am[data-size="small"],
 .am [data-size="small"] {
   --control-height: var(--control-small);
-  --control-pad: calc(var(--pad-x) - var(--hairline));
+  --control-pad: max(var(--space-1), calc(var(--pad-x) - var(--space-1)));
   --control-font: var(--text-caption);
   --control-icon: calc(var(--icon-small) - var(--rule));
-  --control-gap: var(--space-one-half);
+  --control-gap: var(--gap-label);
 }
 .am[data-size="large"],
 .am [data-size="large"] {
@@ -90,7 +84,7 @@
   --control-pad: calc(var(--pad-x) + var(--space-1));
   --control-font: var(--text-regular);
   --control-icon: var(--icon);
-  --control-gap: var(--space-2);
+  --control-gap: var(--gap-related);
 }
 @media (pointer: coarse) {
   .am,
@@ -114,10 +108,10 @@
 :where(:root:has(.am-gallery)) {
   --primary: #13161a;
   --secondary: #e5e8ea;
-  --accent: #ff6079;
+  --accent: #bdff62;
   --paper: #ffffff;
   --ink: #12151a;
-  --fog: #f2f3f4;
+  --fog: #f4f4f5;
   --stock: #e9ebed;
   --border: #d4d7da;
   --green: #136148;
@@ -125,8 +119,9 @@
   --warning: #824400;
   --focus: #364bbb;
   --on-primary: #ffffff;
-  --coral: #ff6079;
-  --orange: #ff6079;
+  --on-accent: #000000;
+  --coral: #bdff62;
+  --orange: #bdff62;
   --line: #d4d7da;
   --quiet: #d4d7da;
   --lilac: #e5e8ea;
@@ -142,9 +137,9 @@
   --pattern: 0.95;
   --density: 24;
   --pitch: 8px;
-  --font-sans: Arial, sans-serif;
-  --font-heading: Arial, sans-serif;
-  --mono: Consolas, monospace;
+  --font-sans: Geist, sans-serif;
+  --font-heading: Geist, sans-serif;
+  --mono: Geist Mono, monospace;
   --text-body: 14px;
   --text-regular: 14px;
   --text-small: 13px;
@@ -160,15 +155,36 @@
   --control-medium: 34px;
   --control-small: 30px;
   --control-large: 44px;
-  --pad-x: 12px;
-  --pad-y: 4px;
+  --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-9: 36px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-35: 140px;
+  --gap-label: 4px;
+  --gap-related: 8px;
+  --gap-fields: 12px;
+  --layout-gap: 16px;
+  --gap-group: 16px;
+  --gap-section: 24px;
+  --pad-x: 12px;
+  --pad-y: 4px;
+  --card-pad: 16px;
+  --inset-nested: 12px;
+  --tree-indent: 12px;
   --icon-small: 16px;
   --icon: 18px;
   --field-width: 256px;
-  --card-pad: 16px;
   --nav-height: 38px;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-enter: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -205,9 +221,8 @@
 :root:has(.am[data-dark="true"]) .am,
 :root:has(.am[data-dark="true"]) .am-veil,
 :root:has(.am-gallery[data-dark="true"]) {
-  --primary: #f2f4f5;
+  --primary: #bdff62;
   --secondary: #33383d;
-  --accent: #ff7388;
   --paper: #121416;
   --ink: #f3f5f6;
   --fog: #1e2124;
@@ -218,8 +233,6 @@
   --warning: #ffca74;
   --focus: #a7baff;
   --on-primary: #000000;
-  --coral: #ff7388;
-  --orange: #ff7388;
   --line: #42474e;
   --quiet: #42474e;
   --lilac: #33383d;

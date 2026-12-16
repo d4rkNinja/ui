@@ -9,6 +9,10 @@ import { ActionMenu, Overlay } from "@/components/artifact/surfaces"
 import { Sheet, Sonner, notify } from "@/components/artifact/layers"
 import { Button, Lever } from "@/components/artifact/controls"
 
+import { useColorMode, useStoredTheme } from "@/components/artifact/stored-theme"
+import { spacingTokens, themeCSS, variables, type Theme } from "@/components/artifact/theme"
+
+import "@/components/pixelcn-fonts.css"
 import "@/components/artifact/artifact.css"
 import { InkRings } from "./ink-rings"
 import "./motion.css"
@@ -349,7 +353,37 @@ function PrintPreview() {
   )
 }
 
+// The hero and closing panel always sit on dark artwork.
+function pagePalette(theme: Theme, dark: boolean) {
+  const v = variables(theme, dark)
+  return {
+    ...Object.fromEntries(Object.entries(spacingTokens(theme)).map(([key, value]) => ["--" + key, value])),
+    "--color-canvas": v.paper,
+    "--color-surface": v.fog,
+    "--color-surface-alt": v.stock,
+    "--color-text": v.ink,
+    "--color-text-muted": v.gray,
+    "--color-divider": v.line,
+    "--color-accent": v.accent,
+    "--color-on-accent": v["on-accent"],
+    "--color-accent-text": v.primary,
+    "--color-focus-ring": v.focus,
+    "--font-primary": v["font-sans"],
+    "--font-display": v["font-heading"],
+    "--font-secondary": v.mono,
+    "--radius-1": v["control-radius"],
+    "--radius-3": v["sheet-radius"],
+    "--ease-brand": v.ease,
+    "--ink": v.ink,
+    "--paper": v.paper,
+    "--coral": v.accent,
+  } as React.CSSProperties
+}
+
 export default function MotionPage() {
+  const theme = useStoredTheme()
+  const { dark, switchTheme } = useColorMode()
+  const stage = pagePalette(theme, true)
   const rootRef = React.useRef<HTMLDivElement>(null)
   const [navOpen, setNavOpen] = React.useState(false)
   const [instant, setInstant] = React.useState(false)
@@ -362,8 +396,9 @@ export default function MotionPage() {
   }, [])
 
   return (
-    <div className="motion-page" ref={rootRef}>
-      <section className="mp-hero" id="hero_motion_stage" aria-labelledby="hero-heading">
+    <div className="motion-page" ref={rootRef} data-dark={dark} style={pagePalette(theme, dark)}>
+      <style>{themeCSS(theme)}</style>
+      <section style={stage} className="mp-hero" id="hero_motion_stage" aria-labelledby="hero-heading">
         <InkRings />
         <header className="mp-header">
           <a href="/" className="mp-word">
@@ -372,6 +407,9 @@ export default function MotionPage() {
             </svg>
             Pixelcn
           </a>
+          <button type="button" className="mp-mode" aria-label="Toggle theme" aria-pressed={dark} onClick={switchTheme}>
+            {dark ? <Sun /> : <Moon />}
+          </button>
           <a className="mp-download" href="/artifact/source" download>Get source <ArrowDown /></a>
           <button type="button" className="mp-nav-toggle" aria-controls="mp-links"
             aria-expanded={navOpen} aria-label="Toggle navigation" onClick={() => setNavOpen(!navOpen)}>
@@ -592,7 +630,7 @@ export default function MotionPage() {
           </article>
           <article className="mp-life-stage" data-reveal="media">
             <div className={instant ? "rm-instant" : undefined}>
-              <div className="am">
+              <div className="am" data-dark={dark}>
                 <Overlay title="Motion preview" trigger={<Button>Open dialog</Button>}>
                   <p>{instant ? "Reduced motion is on." : "The backdrop and panel appear together."}</p>
                 </Overlay>
@@ -643,7 +681,7 @@ export default function MotionPage() {
         </div>
       </section>
 
-      <section className="mp-cta mp-stage-dark" id="adoption_cta" aria-labelledby="cta-heading">
+      <section style={stage} className="mp-cta mp-stage-dark" id="adoption_cta" aria-labelledby="cta-heading">
         <div className="mp-cta-copy" data-reveal="media">
           <p className="mp-label mp-label-light mp-center">Pixelcn motion</p>
           <h2 id="cta-heading">Make the library yours</h2>

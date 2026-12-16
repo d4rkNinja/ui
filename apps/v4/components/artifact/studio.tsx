@@ -152,8 +152,8 @@ const densities = {
   Compact: {
     height: 30,
     padding: 8,
-    vertical: 2,
-    gap: 6,
+    vertical: 4,
+    gap: 4,
     layout: 12,
     icon: 14,
     input: 212,
@@ -163,8 +163,8 @@ const densities = {
   Balanced: Object.fromEntries(groups.Dimensions.map((k) => [k, defaults[k]])),
   Comfortable: {
     height: 42,
-    padding: 15,
-    vertical: 7,
+    padding: 16,
+    vertical: 8,
     gap: 12,
     layout: 24,
     icon: 18,

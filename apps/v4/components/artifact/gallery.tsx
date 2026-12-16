@@ -1,12 +1,6 @@
 "use client"
 
-import {
-  useCallback,
-  useEffect,
-  useState,
-  useSyncExternalStore,
-  type ReactNode,
-} from "react"
+import { useCallback, useEffect, useState, type ReactNode } from "react"
 import {
   ArrowUpRight,
   Check,
@@ -74,6 +68,7 @@ import {
 } from "./records"
 import { library, Showcase } from "./showcase"
 import { groups, slug } from "./spec"
+import { useColorMode } from "./stored-theme"
 import { Studio, useThemeEditor } from "./studio"
 import {
   Annotation,
@@ -400,14 +395,6 @@ function Foundations() {
     </section>
   )
 }
-function subscribeTheme(refresh: () => void) {
-  window.addEventListener("storage", refresh)
-  window.addEventListener("artifact-theme", refresh)
-  return () => {
-    window.removeEventListener("storage", refresh)
-    window.removeEventListener("artifact-theme", refresh)
-  }
-}
 function example(
   name: string,
   category: (typeof groups)[number],
@@ -453,11 +440,7 @@ function deferOffscreen(grid: HTMLDivElement | null) {
 
 export function Gallery() {
   const editor = useThemeEditor()
-  const dark = useSyncExternalStore(
-    subscribeTheme,
-    () => localStorage.getItem("artifact-theme") === "dark",
-    () => false
-  )
+  const { dark, switchTheme } = useColorMode()
   const [list, layout] = useState(false),
     [group, filter] = useState(0),
     [open, palette] = useState(false)
@@ -515,10 +498,7 @@ export function Gallery() {
     document.addEventListener("keydown", keys)
     return () => document.removeEventListener("keydown", keys)
   }, [])
-  function switchTheme() {
-    localStorage.setItem("artifact-theme", dark ? "light" : "dark")
-    window.dispatchEvent(new Event("artifact-theme"))
-  }
+
   const compositions = [
     example("Slider & switch", "Forms", <Signal />),
     example(
@@ -1103,7 +1083,12 @@ export function Gallery() {
               <ActionText>Search components…</ActionText>
               <kbd>⌘ K</kbd>
             </button>
-            <Button kind="icon" aria-label="Toggle theme" onClick={switchTheme}>
+            <Button
+              kind="icon"
+              aria-label="Toggle theme"
+              aria-pressed={dark}
+              onClick={switchTheme}
+            >
               {dark ? <Sun /> : <Moon />}
             </Button>
           </div>

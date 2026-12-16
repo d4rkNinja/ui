@@ -29,10 +29,27 @@ Write the CSS string to the host theme stylesheet or render it once in a style e
 | Main action | primary | --primary and computed black or white --on-primary |
 | Selection and brand details | secondary, accent | --lilac feeds --selected, accent feeds --coral and --orange |
 | Status and focus | green, red, warning, focus | --success, --error, --warning, --focus |
-| Shape and spacing | radius, gap, layout, card | --sheet-radius, --control-radius at 36%, --space-2, --space-4, --card-pad |
+| Shape and spacing | radius, gap, layout, card | --sheet-radius, --control-radius at 36%, --gap-related, --layout-gap, --card-pad |
 | Control sizing | height, padding, vertical, icon | --control-medium, --pad-x, --pad-y, --icon-small |
 | Typography | body, heading, mono, base, scale, numbers | --font-sans, --font-heading, --mono, --text-body, heading sizes and numeric alignment |
 | Motion | enter, exit, hover, speed, feedback, reduced | --float-time, --exit-time, --ink-time, scaled durations and press depth |
+
+### Spacing and nesting
+
+Use the shared 4px scale. Choose gaps by what belongs together. Keep the space inside a group smaller than the space separating groups.
+
+| Relationship | CSS token | Default |
+| --- | --- | --- |
+| Label and input, icon and count | `--gap-label` | 4px |
+| Actions in a toolbar, related metadata | `--gap-related` | 8px |
+| Adjacent fields | `--gap-fields` | 12px |
+| Independent groups in a form | `--gap-group` | 16px |
+| Separate sections | `--gap-section` | 24px |
+| Outer card padding | `--card-pad` | 16px |
+| Tree level indentation | `--tree-indent` | 12px |
+| Inner panel padding | `--inset-nested` | 12px |
+
+Use `--space-1` through `--space-8` for fixed increments. Keep a shared left edge for siblings and avoid adding another full card inset to an unframed group. Studio exports these values through `spacingTokens()` in `theme.ts`. Older presets round to the nearest allowed step.
 
 Use `size="small"` on a supported control or `data-size="small"` on a group for compact layouts. Large controls have a 44px minimum height. Pattern density changes graphic spacing. Use height and gap to change form density.
 

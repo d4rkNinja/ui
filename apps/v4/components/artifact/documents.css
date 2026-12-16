@@ -55,7 +55,7 @@
   background: var(--paper);
   padding-inline: var(--space-2);
   min-block-size: var(--control-large);
-  gap: var(--space-2);
+  gap: var(--gap-related);
 }
 .am-attachment .am-file-tag {
   display: inline-block;
@@ -71,7 +71,7 @@
 .am-file-description {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1) var(--space-2);
+  gap: var(--gap-label) var(--gap-related);
   align-items: baseline;
   flex: 1;
   min-width: 0;
@@ -132,7 +132,7 @@
   order: 1;
   margin-inline-start: auto;
   background: var(--paper);
-  padding: var(--space-half) var(--space-2);
+  padding: var(--space-1) var(--space-2);
   border-inline-end: var(--rule) solid var(--ink);
 }
 .am-navigation li > button svg {
@@ -247,12 +247,12 @@
 }
 .am-key-demo > span {
   display: flex;
-  gap: var(--space-1);
+  gap: var(--gap-label);
 }
 .am-annotation {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--gap-related);
   font: var(--weight-medium) var(--text-micro) / var(--leading-body) var(--mono);
   letter-spacing: var(--tracking-mono);
   text-transform: uppercase;
@@ -356,7 +356,7 @@
 .am-trace summary {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: var(--space-2);
+  gap: var(--gap-related);
   align-items: center;
 }
 .am-trace summary > span:first-child {
@@ -399,7 +399,7 @@
 }
 .am-separation {
   min-height: var(--control-large);
-  gap: var(--space-4);
+  gap: var(--gap-group);
   justify-content: space-between;
 }
 .am-separation > div {
@@ -418,7 +418,7 @@
 /* File and stamp removal use the same reversible exit. */
 .am-stamp[data-removable="true"] {
   min-block-size: var(--control-height);
-  gap: var(--space-1);
+  gap: var(--gap-label);
   padding: 0 var(--space-1) 0 var(--control-pad);
 }
 .am .am-stamp .am-btn.icon:focus-visible {
@@ -491,7 +491,7 @@
       padding-block: 0;
     }
     .am-ledger .am-row-detail {
-      padding-block: var(--space-one-half);
+      padding-block: var(--space-2);
     }
     :is(.am-trace, .am-ledger) details::details-content {
       interpolate-size: allow-keywords;

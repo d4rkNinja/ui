@@ -1,10 +1,10 @@
 const paper = {
   primary: "#13161a",
   secondary: "#e5e8ea",
-  accent: "#ff6079",
+  accent: "#bdff62",
   paper: "#ffffff",
   ink: "#12151a",
-  fog: "#f2f3f4",
+  fog: "#f4f4f5",
   stock: "#e9ebed",
   border: "#d4d7da",
   green: "#136148",
@@ -13,9 +13,9 @@ const paper = {
   focus: "#364bbb",
 }
 const night: typeof paper = {
-  primary: "#f2f4f5",
+  primary: "#bdff62",
   secondary: "#33383d",
-  accent: "#ff7388",
+  accent: "#bdff62",
   paper: "#121416",
   ink: "#f3f5f6",
   fog: "#1e2124",
@@ -35,9 +35,9 @@ export const defaults = {
   intensity: 95,
   density: 24,
   contrast: 70,
-  body: "Arial",
-  heading: "Arial",
-  mono: "Consolas",
+  body: "Geist",
+  heading: "Geist",
+  mono: "Geist Mono",
   base: 14,
   scale: 100,
   weight: 400,
@@ -47,13 +47,13 @@ export const defaults = {
   metadata: 10,
   numbers: "Tabular",
   height: 34,
-  padding: 11,
+  padding: 12,
   vertical: 4,
   gap: 8,
   layout: 16,
   icon: 16,
   input: 256,
-  card: 18,
+  card: 16,
   nav: 38,
   speed: 100,
   enter: 200,
@@ -198,13 +198,13 @@ export const ranges = {
   leading: [115, 170],
   metadata: [10, 14],
   height: [30, 48],
-  padding: [6, 18],
-  vertical: [1, 8],
-  gap: [4, 14],
-  layout: [10, 28],
+  padding: [8, 20, 4],
+  vertical: [4, 8, 4],
+  gap: [4, 12, 4],
+  layout: [12, 28, 4],
   icon: [13, 21],
   input: [160, 380],
-  card: [10, 30],
+  card: [12, 32, 4],
   nav: [32, 54],
   speed: [50, 200, 10],
   enter: [80, 500, 10],
@@ -213,6 +213,7 @@ export const ranges = {
   feedback: [0, 150, 5],
 }
 const fonts = [
+  "Geist",
   "Arial",
   "Georgia",
   "Verdana",
@@ -224,9 +225,49 @@ const fonts = [
 export const options = {
   body: fonts,
   heading: fonts,
-  mono: ["Consolas", "Courier New", "monospace"],
+  mono: ["Geist Mono", "Consolas", "Courier New", "monospace"],
   numbers: ["Tabular", "Proportional", "Mono"],
   easing: ["Smooth", "Linear", "Snappy"],
+}
+const legacySpacing = {
+  padding: [6, 18],
+  vertical: [1, 8],
+  gap: [4, 14],
+  layout: [10, 28],
+  card: [10, 30],
+}
+const unit = 4
+const snap = (value: number) => Math.round(value / unit) * unit
+
+// Fixed steps keep artwork and control geometry stable when density changes.
+// Each outer group gets more separation than its children.
+export function spacingTokens(t: Theme): Record<string, string> {
+  const related = snap(t.gap)
+  const fields = related + unit
+  const group = Math.max(snap(t.layout), fields + unit)
+  const panel = snap(t.card)
+  const values = {
+    ...Object.fromEntries(
+      [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 20, 24, 35].map((step) => [
+        "space-" + step,
+        step * unit,
+      ])
+    ),
+    "gap-label": unit,
+    "gap-related": related,
+    "gap-fields": fields,
+    "layout-gap": snap(t.layout),
+    "gap-group": group,
+    "gap-section": group + 2 * unit,
+    "pad-x": snap(t.padding),
+    "pad-y": snap(t.vertical),
+    "card-pad": panel,
+    "inset-nested": panel - unit,
+    "tree-indent": fields,
+  }
+  return Object.fromEntries(
+    Object.entries(values).map(([name, n]) => [name, n + "px"])
+  )
 }
 export function parseTheme(value: unknown) {
   const t = JSON.parse(JSON.stringify(defaults)) as Theme
@@ -242,9 +283,18 @@ export function parseTheme(value: unknown) {
       }
     } else if (typeof v === "number" && Object.hasOwn(ranges, key)) {
       const [min, max] = ranges[key as keyof typeof ranges]
-      if (!Number.isInteger(v) || v < min || v > max)
+      // Preserve older Studio files whose spacing sliders used single pixels.
+      const spacing = legacySpacing[key as keyof typeof legacySpacing]
+      const [low, high] = spacing ?? [min, max]
+      if (
+        !Number.isInteger(v) ||
+        v < Math.min(low, min) ||
+        v > Math.max(high, max)
+      )
         throw Error("Invalid dimension")
-      Object.assign(t, { [key]: v })
+      Object.assign(t, {
+        [key]: spacing ? Math.max(min, Math.min(max, snap(v))) : v,
+      })
     } else if (
       (typeof v === "string" &&
         options[key as keyof typeof options]?.includes(v)) ||
@@ -275,6 +325,7 @@ export function variables(t: Theme, dark = false) {
   const v: Record<string, string> = {
     ...c,
     "on-primary": luminance(c.primary) > 0.179 ? "#000000" : "#ffffff",
+    "on-accent": luminance(c.accent) > 0.179 ? "#000000" : "#ffffff",
     coral: c.accent,
     orange: c.accent,
     line: c.border,
@@ -327,15 +378,10 @@ export function variables(t: Theme, dark = false) {
       )
     ),
     "control-large": px(Math.max(44, t.height + 6)),
-    "pad-x": px(t.padding),
-    "pad-y": px(t.vertical),
-    "space-2": px(t.gap),
-    "space-3": px(t.gap * 1.5),
-    "space-4": px(t.layout),
+    ...spacingTokens(t),
     "icon-small": px(t.icon),
     icon: px(t.icon + 2),
     "field-width": px(t.input),
-    "card-pad": px(t.card),
     "nav-height": px(t.nav),
     ease,
     "ease-enter": ease,
@@ -416,7 +462,7 @@ export function siteTokens(t: Theme, dark: boolean) {
     "muted-foreground":
       "color-mix(in srgb, " + c.ink + " " + t.contrast + "%, " + c.paper + ")",
     accent: c.accent,
-    "accent-foreground": luminance(c.accent) > 0.179 ? "black" : "white",
+    "accent-foreground": c["on-accent"],
     destructive: c.red,
     border: c.line,
     input: c.line,

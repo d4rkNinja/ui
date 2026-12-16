@@ -24,11 +24,11 @@
 .am-ed-config .am-row,
 .am-ed-track .am-row {
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: var(--gap-related);
 }
 .am-ed-shop > header,
 .am-ed-shop > header .am-row {
-  gap: var(--space-1);
+  gap: var(--gap-label);
 }
 .am-ed-shop > header {
   padding-bottom: var(--space-2);
@@ -52,7 +52,7 @@
 }
 .am-ed-shop > .am-stack {
   padding-top: var(--space-4);
-  gap: var(--space-4);
+  gap: var(--gap-group);
 }
 .am-ed-shop > .am-stack:focus-visible {
   outline-offset: var(--rule);
@@ -65,7 +65,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
+  gap: var(--gap-fields);
 }
 .am-ed-intro small,
 .am-ed-loupe > small,
@@ -83,15 +83,15 @@
     90deg,
     var(--ink) 0 var(--space-1),
     transparent var(--space-1) var(--space-2),
-    var(--ink) var(--space-2) var(--space-two-half),
-    transparent var(--space-two-half) var(--space-4)
+    var(--ink) var(--space-2) var(--mark-large),
+    transparent var(--mark-large) var(--space-4)
   );
   opacity: var(--pattern);
 }
 .am-ed-tools,
 .am-ed-pair {
   display: flex;
-  gap: var(--space-2);
+  gap: var(--gap-related);
   align-items: flex-end;
   flex-wrap: wrap;
 }
@@ -106,14 +106,14 @@
 }
 .am-ed-pair > div {
   display: grid;
-  gap: var(--space-1);
+  gap: var(--gap-label);
 }
 .am-ed-grid,
 .am-ed-order,
 .am-ed-config {
   display: grid;
   align-items: start;
-  gap: var(--space-4);
+  gap: var(--gap-group);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18em), 1fr));
 }
 .am-ed-order,
@@ -124,7 +124,7 @@
   min-width: 0;
   text-align: left;
   display: grid;
-  gap: var(--space-2);
+  gap: var(--gap-related);
   border-radius: var(--sheet-radius);
 }
 .am-ed-grid > button > span:last-child {
@@ -157,12 +157,12 @@
   aspect-ratio: 1.15;
   width: 100%;
   padding: var(--space-3);
-  gap: var(--space-1);
+  gap: var(--gap-label);
 }
 .am-ed-plate > span {
   display: flex;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--gap-label);
   justify-content: space-between;
 }
 .am-ed-plate i {
@@ -202,7 +202,7 @@
 }
 .am-ed-loupe {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--gap-related);
   text-align: center;
 }
 .am-ed-loupe button {
@@ -236,7 +236,7 @@
 .am-ed-paper {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1);
+  gap: var(--gap-label);
   border: 0;
   margin: 0;
   padding: 0;
@@ -248,7 +248,7 @@
   background: var(--edition-paper);
   position: relative;
   min-height: var(--control-height);
-  gap: var(--space-2);
+  gap: var(--gap-related);
   padding: var(--space-2);
   flex: 1 1 auto;
   font-size: var(--text-small);
@@ -275,7 +275,7 @@
   border-radius: var(--control-radius);
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-1);
+  gap: var(--gap-label);
 }
 .am-ed-step output {
   flex: auto;
@@ -288,7 +288,7 @@
   padding: 0;
   margin: 0;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 6em), 1fr));
-  gap: var(--space-1);
+  gap: var(--gap-label);
 }
 .am-ed-track li {
   min-width: 0;
@@ -297,7 +297,7 @@
   width: 100%;
   display: grid;
   justify-items: start;
-  gap: var(--space-2);
+  gap: var(--gap-related);
   border-top: var(--rule) solid var(--line);
   padding: var(--space-2);
   border-radius: 0 0 var(--control-radius) var(--control-radius);
@@ -333,7 +333,7 @@
 .am-ed-item {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-3);
+  gap: var(--gap-fields);
   border-bottom: var(--hairline) solid var(--line);
   padding-bottom: var(--space-3);
 }
@@ -341,7 +341,7 @@
   display: none;
 }
 .am-ed-item > .am-stack {
-  gap: var(--space-1);
+  gap: var(--gap-label);
 }
 .am-ed-bill {
   background: var(--fog);

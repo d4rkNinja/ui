@@ -46,7 +46,7 @@ export function SiteHeader() {
             <DesignerActions />
             <div className="flex items-center gap-2 group-has-data-[slot=designer]/layout:hidden">
               <Separator orientation="vertical" />
-              <Button asChild size="sm" className="h-[31px] rounded-lg">
+              <Button asChild size="sm" className="h-8 rounded-lg">
                 <Link href="/create">
                   <HugeiconsIcon icon={PlusSignIcon} />
                   New

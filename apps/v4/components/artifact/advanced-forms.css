@@ -145,7 +145,7 @@
 .am-af-drop > small {
   background: var(--paper);
 }
-.am-af-drop:is(:hover, [data-over="true"]) {
+.am-af-drop[data-over="true"]:not(:has(:disabled)) {
   border-color: var(--focus);
   background-color: var(--hover);
 }
@@ -182,10 +182,24 @@
   min-block-size: var(--control-height);
   text-align: start;
 }
-.am-af-steps button:hover,
-.am-af-edit:hover,
-.am-af-tag button:hover {
-  background-color: var(--hover);
+@media (prefers-reduced-motion: no-preference) {
+  .am-af-steps button,
+  .am-af-edit,
+  .am-af-tag button {
+    transition: var(--ink-motion);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .am-af-drop:hover:not(:has(:disabled)) {
+    border-color: var(--focus);
+    background-color: var(--hover);
+  }
+  .am-af-steps button:enabled:hover,
+  .am-af-edit:hover:not(:disabled),
+  .am-af-tag button:enabled:hover,
+  .am-af-stars label:hover:not(:has(:disabled)) {
+    background-color: var(--hover);
+  }
 }
 .am .am-af-field input[type="checkbox"] {
   accent-color: var(--primary);
@@ -201,9 +215,6 @@
   border-radius: var(--control-radius);
   color: var(--gray);
   transition: background-color var(--fast) var(--ease);
-}
-.am-af-stars label:hover {
-  background: var(--hover);
 }
 .am-af-stars [data-lit="true"] svg {
   fill: var(--primary);

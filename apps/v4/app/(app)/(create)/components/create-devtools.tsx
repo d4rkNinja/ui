@@ -32,7 +32,7 @@ export function CreateDevtools() {
   }
 
   return (
-    <div className="dark absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-0.5 rounded-xl bg-card/90 p-1 shadow-xl backdrop-blur-xl">
+    <div className="dark absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-0.5 rounded-xl bg-card p-1 shadow-xl">
       {BASES.map((base) => (
         <Button
           key={base.name}

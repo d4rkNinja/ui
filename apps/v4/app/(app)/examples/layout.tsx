@@ -56,7 +56,7 @@ export default function ExamplesLayout({
         <PageHeaderHeading className="max-w-4xl">{title}</PageHeaderHeading>
         <PageHeaderDescription>{description}</PageHeaderDescription>
         <PageActions>
-          <Button asChild className="h-[35px]">
+          <Button asChild className="h-9">
             <Link href="/docs/installation">Get Started</Link>
           </Button>
           <Button asChild variant="secondary">

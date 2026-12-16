@@ -85,7 +85,7 @@ export function TypesetCustomizer() {
 
   return (
     <Card
-      className="dark isolate z-10 max-h-full min-h-0 w-full self-start rounded-2xl bg-card/90 backdrop-blur-xl md:w-(--customizer-width)"
+      className="dark isolate z-10 max-h-full min-h-0 w-full self-start rounded-2xl bg-card md:w-(--customizer-width)"
       ref={anchorRef}
       size="sm"
     >

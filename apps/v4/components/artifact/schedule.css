@@ -286,7 +286,6 @@
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--coral);
-  box-shadow: 0 0 var(--space-2) var(--coral);
 }
 .am .am-sc-main h3 {
   font-size: var(--text-display);

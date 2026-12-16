@@ -14,7 +14,7 @@ import { Button } from "@/styles/radix-luma/ui/button"
 
 import { CardsDemo } from "../(root)/cards"
 
-const title = "The Foundation for your Design System"
+const title = "Components that expand from their trigger"
 const metadataTitle = `${siteConfig.name} - ${title}`
 const description = siteConfig.description
 
@@ -83,7 +83,7 @@ export default function IndexPage() {
         <PageHeaderHeading className="max-w-4xl">{title}</PageHeaderHeading>
         <PageHeaderDescription>{description}</PageHeaderDescription>
         <PageActions>
-          <Button asChild className="h-[35px]">
+          <Button asChild className="h-9">
             <Link href="/docs/installation">Get Started</Link>
           </Button>
           <Button asChild variant="secondary">

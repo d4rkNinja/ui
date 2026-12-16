@@ -17,7 +17,7 @@ export function OpenInV0Button({
     <Button
       size="sm"
       asChild
-      className={cn("h-[1.8rem] gap-1", className)}
+      className={cn("h-7 gap-1", className)}
       {...props}
     >
       <a

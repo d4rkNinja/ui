@@ -42,6 +42,7 @@
   inline-size: var(--control-height);
 }
 .am .am-sidebar button[aria-current="true"] {
+  box-shadow: inset var(--rule) 0 var(--primary);
   background: var(--selected);
   color: var(--ink);
 }

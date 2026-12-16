@@ -24,7 +24,7 @@ type ItemValue = TypesetSearchParams["item"]
 export function TypesetToolbar() {
   return (
     <div className="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center justify-center gap-1.5">
-      <div className="dark flex items-center gap-1 rounded-xl bg-card/90 p-1 shadow-xl backdrop-blur-xl">
+      <div className="dark flex items-center gap-1 rounded-xl bg-card p-1 shadow-xl">
         {CONTENT_OPTIONS.map((option, index) => (
           <ItemPill
             key={option.value}
@@ -48,7 +48,7 @@ export function TypesetToolbar() {
           </div>
         ) : null}
       </div>
-      <div className="dark flex items-center gap-1 rounded-xl bg-card/90 p-1 shadow-xl backdrop-blur-xl">
+      <div className="dark flex items-center gap-1 rounded-xl bg-card p-1 shadow-xl">
         <OpenInNewTab />
       </div>
     </div>

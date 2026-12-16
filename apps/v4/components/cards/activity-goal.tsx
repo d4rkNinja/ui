@@ -93,7 +93,7 @@ export function CardsActivityGoal() {
             <span className="sr-only">Decrease</span>
           </Button>
           <div className="text-center">
-            <div className="text-4xl font-bold tracking-tighter tabular-nums">
+            <div className="text-4xl font-medium tracking-tight tabular-nums">
               {goal}
             </div>
             <div className="text-xs text-muted-foreground uppercase">

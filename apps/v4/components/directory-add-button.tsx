@@ -154,7 +154,7 @@ export function DirectoryAddProvider({
             <span className="sr-only">Copy command</span>
           </TooltipTrigger>
           <TooltipContent>
-            {hasCopied ? "Copied!" : "Copy command"}
+            {hasCopied ? "Copied" : "Copy command"}
           </TooltipContent>
         </Tooltip>
       </div>

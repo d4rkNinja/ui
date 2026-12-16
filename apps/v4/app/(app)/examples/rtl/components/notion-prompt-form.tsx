@@ -142,13 +142,9 @@ function MentionableIcon({
 }: {
   item: { type: string; title: string; image: string }
 }) {
-  return item.type === "page" ? (
-    <span className="flex size-4 items-center justify-center">
-      {item.image}
-    </span>
-  ) : (
+  return (
     <Avatar className="size-4">
-      <AvatarImage src={item.image} />
+      <AvatarImage src={item.image.startsWith("http") ? item.image : undefined} />
       <AvatarFallback>{item.title[0]}</AvatarFallback>
     </Avatar>
   )
@@ -162,32 +158,32 @@ export function NotionPromptForm() {
   const SAMPLE_DATA = useMemo(
     () => ({
       mentionable: [
-        { type: "page", title: t.meetingNotes, image: "📝" },
-        { type: "page", title: t.projectDashboard, image: "📊" },
-        { type: "page", title: t.ideasBrainstorming, image: "💡" },
-        { type: "page", title: t.calendarEvents, image: "📅" },
-        { type: "page", title: t.documentation, image: "📚" },
-        { type: "page", title: t.goalsObjectives, image: "🎯" },
-        { type: "page", title: t.budgetPlanning, image: "💰" },
-        { type: "page", title: t.teamDirectory, image: "👥" },
-        { type: "page", title: t.technicalSpecs, image: "🔧" },
-        { type: "page", title: t.analyticsReport, image: "📈" },
+        { type: "page", title: t.meetingNotes, image: "" },
+        { type: "page", title: t.projectDashboard, image: "" },
+        { type: "page", title: t.ideasBrainstorming, image: "" },
+        { type: "page", title: t.calendarEvents, image: "" },
+        { type: "page", title: t.documentation, image: "" },
+        { type: "page", title: t.goalsObjectives, image: "" },
+        { type: "page", title: t.budgetPlanning, image: "" },
+        { type: "page", title: t.teamDirectory, image: "" },
+        { type: "page", title: t.technicalSpecs, image: "" },
+        { type: "page", title: t.analyticsReport, image: "" },
         {
           type: "user",
           title: "shadcn",
-          image: "https://github.com/shadcn.png",
+          image: "",
           workspace: t.workspace,
         },
         {
           type: "user",
           title: "maxleiter",
-          image: "https://github.com/maxleiter.png",
+          image: "",
           workspace: t.workspace,
         },
         {
           type: "user",
           title: "evilrabbit",
-          image: "https://github.com/evilrabbit.png",
+          image: "",
           workspace: t.workspace,
         },
       ],
@@ -370,7 +366,7 @@ export function NotionPromptForm() {
                         {model.badge && (
                           <Badge
                             variant="secondary"
-                            className="h-5 rounded-sm bg-blue-100 px-1 text-xs text-blue-800 dark:bg-blue-900 dark:text-blue-100"
+                            className="h-5 rounded-sm px-1 text-xs"
                           >
                             {model.badge}
                           </Badge>

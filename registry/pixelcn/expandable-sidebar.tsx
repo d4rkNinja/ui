@@ -22,7 +22,6 @@
 // Expanded it is a labeled list; collapsed it is an icon rail with tooltips
 // via title. Sections disclosure holds the overflow list. No overlay, so no
 // morph hook here — on mobile, pair this rail with expandable-sheet.
-
 import * as React from "react"
 import {
   Box,
@@ -35,6 +34,9 @@ import {
 
 // Cycle icons down the rail so callers pass strings, not components.
 const ICONS = [Layers, Folder, Box, File]
+
+const feedback =
+  "bg-transparent hover:bg-muted motion-safe:transition-[background-color,color,scale] motion-safe:duration-150 motion-safe:active:scale-[.98] "
 
 export function ExpandableSidebar({
   items,
@@ -61,7 +63,7 @@ export function ExpandableSidebar({
       aria-label="Workspace"
       data-collapsed={collapsed || undefined}
       className={
-        "flex h-full flex-col gap-1 border-r border-border bg-background p-2 transition-[width] duration-200 " +
+        "flex h-full flex-col gap-1 border-r border-border bg-background p-2 motion-safe:transition-[width] motion-safe:duration-200 motion-safe:ease-out " +
         (collapsed ? "w-16" : "w-60")
       }
     >
@@ -71,10 +73,16 @@ export function ExpandableSidebar({
         aria-expanded={!collapsed}
         aria-label="Toggle sidebar"
         title="Toggle sidebar"
-        className="flex h-10 items-center gap-2 rounded-md px-2 text-sm font-medium text-foreground hover:bg-muted"
+        className={
+          feedback +
+          "flex h-10 min-w-0 items-center gap-2 rounded-md px-2 text-sm font-medium text-foreground"
+        }
       >
         <ChevronsLeft
-          className={"size-4 shrink-0 transition-transform " + (collapsed ? "rotate-180" : "")}
+          className={
+            "size-4 shrink-0 motion-safe:transition-transform motion-safe:duration-200 " +
+            (collapsed ? "rotate-180" : "")
+          }
         />
         {!collapsed && <span>Workspace</span>}
       </button>
@@ -92,16 +100,19 @@ export function ExpandableSidebar({
             aria-current={selected}
             onClick={() => pick(item)}
             className={
-              "flex h-10 items-center gap-2 rounded-md px-2 text-sm text-foreground hover:bg-muted " +
-              (selected ? "bg-muted font-medium" : "font-normal")
+              feedback +
+              "flex h-10 min-w-0 items-center gap-2 rounded-md px-2 text-sm text-foreground " +
+              (selected
+                ? "font-medium shadow-[inset_2px_0_currentColor]"
+                : "font-normal")
             }
           >
             <Icon className="size-4 shrink-0" />
             {!collapsed && (
-              <span className="flex flex-1 items-center justify-between gap-2">
-                {item}
+              <span className="flex min-w-0 flex-1 items-center justify-between gap-2">
+                <span className="truncate">{item}</span>
                 {count !== undefined && (
-                  <small className="rounded-full bg-muted px-1.5 py-0.5 text-xs text-muted-foreground">
+                  <small className="rounded-full border border-border px-1.5 py-0.5 text-xs text-muted-foreground">
                     {count}
                   </small>
                 )}
@@ -117,12 +128,16 @@ export function ExpandableSidebar({
             type="button"
             aria-expanded={sectionsOpen}
             onClick={() => setSectionsOpen(!sectionsOpen)}
-            className="flex h-10 w-full items-center gap-2 rounded-md px-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
+            className={
+              feedback +
+              "flex h-10 w-full items-center gap-2 rounded-md px-2 text-sm text-muted-foreground hover:text-foreground"
+            }
           >
             Sections
             <ChevronRight
               className={
-                "size-4 transition-transform " + (sectionsOpen ? "rotate-90" : "")
+                "size-4 motion-safe:transition-transform motion-safe:duration-200 " +
+                (sectionsOpen ? "rotate-90" : "")
               }
             />
           </button>
@@ -134,7 +149,10 @@ export function ExpandableSidebar({
                   type="button"
                   onClick={() => pick(item)}
                   aria-current={active === item}
-                  className="flex h-9 items-center rounded-md px-2 pl-8 text-left text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
+                  className={
+                    feedback +
+                    "flex h-9 items-center rounded-md px-2 pl-8 text-left text-sm text-muted-foreground hover:text-foreground aria-[current=true]:font-medium aria-[current=true]:text-foreground"
+                  }
                 >
                   {item}
                 </button>

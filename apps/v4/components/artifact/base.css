@@ -101,9 +101,6 @@
   & .am-wave {
     stroke-dasharray: 2 1;
   }
-  & .am-imprint:before {
-    filter: blur(calc(var(--unit) * 2.75));
-  }
 }
 .am-stack,
 .am-panel,
@@ -207,18 +204,6 @@
   width: 24%;
   position: relative;
   isolation: isolate;
-}
-.am-imprint:before {
-  content: "";
-  position: absolute;
-  right: 9%;
-  top: 6%;
-  width: 32%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--coral);
-  filter: blur(var(--space-one-half));
-  z-index: -1;
 }
 .am-wave {
   width: 100%;
@@ -714,11 +699,18 @@
   background: var(--ink);
   color: var(--paper);
 }
-.am-btn.quiet {
-  background: color-mix(in srgb, var(--ink) 7%, transparent);
+/* Let host utilities supply surfaces without fighting a resting fill. */
+@layer base {
+  :where(.am-btn, .am-sidebar button, .am-tabs button, .am-menubar button) {
+    background-color: transparent;
+    color: inherit;
+    border: 0 solid transparent;
+  }
 }
 @media (hover: hover) and (pointer: fine) {
-  .am-btn:is(.quiet, .icon, .text):enabled:hover {
+  .am-btn:is(.quiet, .icon, .text):enabled:hover:where(
+      :not([aria-pressed="true"], [data-state="on"], [aria-expanded="true"])
+    ) {
     background: var(--hover);
   }
 }
@@ -751,7 +743,7 @@
   justify-content: space-between;
 }
 .am-group[role="group"] {
-  background: var(--fog);
+  box-shadow: inset 0 0 0 var(--hairline) var(--line);
   gap: 0;
   border-radius: var(--control-radius);
 }
@@ -1038,6 +1030,21 @@
   & :is(.rdp-range_start, .rdp-range_end) button {
     color: var(--paper);
   }
+  & td button:before {
+    content: "";
+    position: absolute;
+    width: min(100%, var(--control-small));
+    aspect-ratio: 1;
+    inset: 0;
+    margin: auto;
+    border-radius: 50%;
+    background: var(--hover);
+    z-index: -1;
+    opacity: 0;
+    transition:
+      opacity var(--press) var(--ease),
+      box-shadow var(--press) var(--ease);
+  }
   & :is(.rdp-range_start, .rdp-range_end) button:before {
     content: "";
     position: absolute;
@@ -1048,11 +1055,23 @@
     border-radius: 50%;
     background: var(--ink);
     z-index: -1;
+    opacity: 1;
   }
   @media (hover: hover) and (pointer: fine) {
-    & td button:hover {
-      background: var(--hover);
+    & td button:hover:not(:disabled):before {
+      opacity: 1;
     }
+    & :is(.rdp-range_start, .rdp-range_end) button:hover:before {
+      background: var(--ink);
+      box-shadow: 0 0 0 var(--space-1) var(--hover);
+    }
+  }
+  & td button:focus-visible:not(:disabled):before {
+    opacity: 1;
+  }
+  & :is(.rdp-range_start, .rdp-range_end) button:focus-visible:before {
+    background: var(--ink);
+    box-shadow: 0 0 0 var(--space-1) var(--hover);
   }
 }
 .am-ledger {
@@ -1302,8 +1321,8 @@
   margin-bottom: var(--space-3);
 }
 @media (hover: hover) and (pointer: fine) {
-  .am-sidebar button:hover {
-    background: var(--paper);
+  .am-sidebar button:enabled:hover:where(:not([aria-current="true"])) {
+    background: var(--hover);
   }
 }
 .am-sidebar[data-compact="true"] svg:first-child:only-child {
@@ -1390,7 +1409,6 @@
 }
 .am-panel > .am-row .icon {
   border-radius: var(--control-radius);
-  background: var(--fog);
   flex: none;
 }
 .am-panel.side {
@@ -1909,7 +1927,11 @@
 }
 .am-matrix [data-printed="true"] {
   background: var(--green);
-  animation: am-iris var(--motion) var(--ease);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .am-matrix [data-printed="true"] {
+    animation: am-iris var(--motion) var(--ease);
+  }
 }
 .am-feature {
   background: var(--ink);

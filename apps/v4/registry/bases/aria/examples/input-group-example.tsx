@@ -172,7 +172,7 @@ function InputGroupWithAddons() {
                 hugeicons="RecordIcon"
                 phosphor="RecordIcon"
                 remixicon="RiRecordCircleLine"
-                className="animate-pulse text-red-500"
+                className="text-destructive"
               />
             </InputGroupAddon>
           </InputGroup>
@@ -243,7 +243,7 @@ function InputGroupWithAddons() {
                 hugeicons="RecordIcon"
                 phosphor="RecordIcon"
                 remixicon="RiRecordCircleLine"
-                className="animate-pulse text-red-500"
+                className="text-destructive"
               />
             </InputGroupAddon>
           </InputGroup>

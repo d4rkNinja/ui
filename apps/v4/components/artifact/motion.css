@@ -142,8 +142,8 @@
   transition: none;
 }
 
-/* The floating Base UI layers reuse the body popup path once mounted. */
-.am-combobox-layer,
+/* Base UI owns positioner transforms. Only animate the popup so a closing
+   positioner cannot cancel its child transition before unmount. */
 .am-submenu {
   --enter-scale: var(--compact-scale);
   --layer-time: var(--float-time);
@@ -184,7 +184,6 @@
 @media (prefers-reduced-motion: no-preference) {
   :is(
     .am-popup[data-side],
-    .am-combobox-layer,
     .am-submenu,
     .am-hint,
     .am-nav-layer,
@@ -204,7 +203,6 @@
      The second scale beat restarts from the rendered frame on reversal. */
   :is(
     .am-popup[data-side],
-    .am-combobox-layer,
     .am-submenu,
     .am-hint,
     .am-nav-layer,
@@ -217,7 +215,6 @@
   @starting-style {
     :is(
       .am-popup[data-side],
-      .am-combobox-layer,
       .am-submenu,
       .am-hint,
       .am-nav-layer,
@@ -232,7 +229,6 @@
   }
   :is(
     .am-popup[data-side],
-    .am-combobox-layer,
     .am-submenu,
     .am-hint,
     .am-nav-layer,
@@ -249,7 +245,6 @@
   }
   :is(
     .am-popup[data-side],
-    .am-combobox-layer,
     .am-submenu,
     .am-hint,
     .am-nav-layer,
@@ -268,7 +263,6 @@
   */
   :is(
     .am-popup,
-    .am-combobox-layer,
     .am-submenu,
     .am-panel,
     .am-tray,
@@ -279,7 +273,6 @@
   }
   :is(
     .am-popup,
-    .am-combobox-layer,
     .am-submenu,
     .am-panel,
     .am-tray,
@@ -290,7 +283,6 @@
   }
   :is(
     .am-popup,
-    .am-combobox-layer,
     .am-submenu,
     .am-panel,
     .am-tray,
@@ -323,7 +315,6 @@
   @starting-style {
     :is(
       .am-popup,
-      .am-combobox-layer,
       .am-submenu,
       .am-panel,
       .am-tray,
@@ -354,7 +345,6 @@
   }
   :is(
     .am-popup,
-    .am-combobox-layer,
     .am-submenu,
     .am-panel,
     .am-tray,
@@ -382,7 +372,6 @@
   }
   :is(
     .am-popup,
-    .am-combobox-layer,
     .am-submenu,
     .am-panel,
     .am-tray,

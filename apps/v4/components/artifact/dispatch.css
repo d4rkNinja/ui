@@ -99,8 +99,10 @@
   transition: var(--arrival), var(--ink-motion);
   border: var(--hairline) solid transparent;
 }
-.am .am-dp-ticket:hover {
-  background: var(--stock);
+@media (hover: hover) and (pointer: fine) {
+  .am .am-dp-ticket:hover:where(:not(:disabled)) {
+    background: var(--stock);
+  }
 }
 .am .am-dp-ticket[aria-current="true"] {
   border-color: var(--ink);

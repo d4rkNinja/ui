@@ -19,8 +19,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .am-bank.am-group .am-btn:hover:enabled,
-  .am-toggle:enabled:hover,
+  .am-toggle[data-state="off"]:enabled:hover,
   .am .am-segments button[data-state="off"]:enabled:hover {
     background: var(--hover);
   }
@@ -52,13 +51,15 @@
     transition:
       background-color var(--menu) var(--ease-fade),
       color var(--menu) var(--ease-fade),
-      opacity var(--fast) var(--ease-fade);
+      opacity var(--fast) var(--ease-fade),
+      scale var(--menu) var(--ease-enter);
   }
-  .am .am-btn:enabled:active {
+  .am .am-btn:enabled:active:not(:focus-visible) {
+    scale: var(--pressed);
     transition-duration: var(--press);
   }
   .am .am-btn.solid:enabled:active {
-    background-color: color-mix(in srgb, var(--ink) 84%, var(--paper));
+    background-color: color-mix(in srgb, var(--primary) 84%, var(--on-primary));
   }
   .am .am-btn:is(.quiet, .text):enabled:active {
     background-color: var(--selected);
@@ -74,9 +75,18 @@
       .am-segments button,
       button.am-directory
     ):not(:focus-visible) {
-    transition-property: background-color, color;
+    transition-property: background-color, color, scale;
     transition-duration: var(--menu);
     transition-timing-function: var(--ease-fade);
+  }
+  .am
+    :is(
+      .am-toggle,
+      .am-segments button,
+      button.am-directory
+    ):enabled:active:not(:focus-visible) {
+    scale: var(--pressed);
+    transition-duration: var(--press);
   }
   /* Reveal both pigments together. The hidden face repeats only the
      visual label, so the accessible name and tab order stay unchanged. */
@@ -356,7 +366,9 @@
   .am-cal:focus-within:not(:has(:focus-visible))
     :is(.rdp-range_start, .rdp-range_end)
     button:before {
-    transition: var(--feedback);
+    transition:
+      var(--feedback),
+      box-shadow var(--press) var(--ease);
     @starting-style {
       opacity: var(--hidden);
       transform: scale(var(--enter-scale));

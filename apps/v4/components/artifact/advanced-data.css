@@ -108,9 +108,6 @@
   background: linear-gradient(var(--line), var(--line)) center / var(--hairline)
     100% no-repeat;
 }
-.am-record-window thead [role="separator"]:hover {
-  background-color: var(--hover);
-}
 .am .am-record-window th[scope="row"] {
   font: inherit;
   text-transform: none;
@@ -203,8 +200,16 @@
 .am .am-record-window :focus-visible {
   outline-offset: calc(-1 * var(--rule));
 }
-@media (hover: hover) {
-  .am-data-tree li:hover,
+@media (prefers-reduced-motion: no-preference) {
+  .am-data-tree li,
+  .am-data-list [role="listitem"],
+  .am-record-window thead [role="separator"] {
+    transition: background-color var(--menu) var(--ease-fade);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .am-record-window thead [role="separator"]:hover,
+  .am-data-tree li:not([aria-selected="true"]):hover,
   .am-record-window tr:not([data-checked="true"]):hover,
   .am-data-list [role="listitem"]:hover {
     background: var(--hover);

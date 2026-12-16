@@ -817,7 +817,7 @@ const BaseGrid = React.memo(function BaseGrid({
                   }}
                 />
                 <FieldTitle className="sr-only">{item.title}</FieldTitle>
-                <span className="ml-auto rounded-full border border-blue-400/40 bg-blue-500/15 px-1.5 py-px text-[0.625rem] leading-none font-medium text-blue-300">
+                <span className="ml-auto rounded-full border text-muted-foreground">
                   Beta
                 </span>
               </FieldContent>

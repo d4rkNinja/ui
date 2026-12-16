@@ -1,6 +1,6 @@
 ---
 title: Introduction
-description: shadcn/ui is a set of beautifully-designed, accessible components and a code distribution platform. Works with your favorite frameworks and AI models. Open Source. Open Code.
+description: Pixelcn is a set of accessible components and a code distribution platform for React. Expandable components morph out of their trigger instead of sliding in from nowhere.
 ---
 
 **This is not a component library. It is how you build your component library.**
@@ -14,8 +14,8 @@ This is what shadcn/ui aims to solve. It is built around the following principle
 - **Open Code:** The top layer of your component code is open for modification.
 - **Composition:** Every component uses a common, composable interface, making them predictable.
 - **Distribution:** A flat-file schema and command-line tool make it easy to distribute components.
-- **Beautiful Defaults:** Carefully chosen default styles, so you get great design out-of-the-box.
-- **AI-Ready:** Open code for LLMs to read, understand, and improve.
+- **Chosen Defaults:** Default styles you can read and change in the source. No design tokens hidden in a package.
+- **Readable Source:** The component files stay small and explicit, so AI tools and teammates can read them.
 
 ## Open Code
 
@@ -62,16 +62,16 @@ shadcn/ui is also a code distribution system. It defines a schema for components
 
 _You can use the schema to distribute your components to other projects or have AI generate completely new components based on existing schema._
 
-## Beautiful Defaults
+## Chosen Defaults
 
-shadcn/ui comes with a large collection of components that have carefully chosen default styles. They are designed to look good on their own and to work well together as a consistent system:
+Pixelcn ships with default styles in the component source. They use one neutral ramp and one accent, so components match before you touch anything:
 
-- **Good Out-of-the-Box:** Your UI has a clean and minimal look without extra work.
-- **Unified Design:** Components naturally fit with one another. Each component is built to match the others, keeping your UI consistent.
-- **Easily Customizable:** If you want to change something, it's simple to override and extend the defaults.
+- **One Ramp:** Backgrounds, surfaces, borders and text come from a single neutral ramp in light and dark.
+- **One Accent:** The accent marks selection and the primary action only. Everything else stays neutral.
+- **Easy to Change:** Edit the class strings in the copied file. There is no theme object to override from outside.
 
-## AI-Ready
+## Readable Source
 
-The design of shadcn/ui makes it easy for AI tools to work with your code. Its open code and consistent API allow AI models to read, understand, and even generate new components.
+The component files stay small and explicit, so AI tools and teammates can read them and generate new components that follow the same patterns.
 
 _An AI model can learn how your components work and suggest improvements or even create new components that integrate with your existing design._

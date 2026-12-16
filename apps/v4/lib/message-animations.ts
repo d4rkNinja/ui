@@ -44,63 +44,6 @@ const ANIMATIONS = [
     },
   },
   {
-    id: "pop",
-    name: "Pop",
-    variants: {
-      initial: {
-        opacity: 0,
-        scale: 0.94,
-        y: 6,
-        originX: 1,
-        originY: 1,
-      },
-      animate: {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        transition: { type: "spring", stiffness: 500, damping: 34, mass: 0.7 },
-      },
-      exit: { opacity: 0, scale: 0.98, transition: { duration: 0.12 } },
-    },
-  },
-  {
-    id: "spring-bounce",
-    name: "Spring Bounce",
-    variants: {
-      initial: { opacity: 0, y: 12, scale: 0.96 },
-      animate: {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        transition: {
-          type: "spring",
-          stiffness: 520,
-          damping: 30,
-          mass: 0.7,
-        },
-      },
-      exit: { opacity: 0, scale: 0.98, transition: { duration: 0.12 } },
-    },
-  },
-  {
-    id: "blur-fade",
-    name: "Blur Fade",
-    variants: {
-      initial: { opacity: 0, filter: "blur(4px)", y: 6 },
-      animate: {
-        opacity: 1,
-        y: 0,
-        filter: "blur(0px)",
-        transition: { duration: 0.28, ease: "easeOut" },
-      },
-      exit: {
-        opacity: 0,
-        filter: "blur(2px)",
-        transition: { duration: 0.15 },
-      },
-    },
-  },
-  {
     id: "scale-fade",
     name: "Scale Fade",
     variants: {

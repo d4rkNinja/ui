@@ -343,7 +343,7 @@ function DrawerContent({
         {children}
         <DrawerPrimitive.Close
           aria-label="Close drawer"
-          className="absolute top-4 right-4 rounded-xs opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none"
+          className="absolute top-4 right-4 grid size-7 place-items-center rounded-md bg-transparent opacity-70 ring-offset-background motion-safe:transition-[opacity,background-color,scale] motion-safe:duration-150 hover:bg-muted hover:opacity-100 motion-safe:active:scale-[.98] focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none"
         >
           <XIcon className="size-4" />
         </DrawerPrimitive.Close>

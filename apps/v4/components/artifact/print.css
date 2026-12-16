@@ -13,15 +13,10 @@
   background: var(--primary);
   color: var(--on-primary);
 }
-.am .am-btn.quiet {
-  background: var(--secondary);
-  color: var(--ink);
-}
-.am .am-btn.solid:enabled:hover {
-  background: color-mix(in srgb, var(--primary) 90%, var(--on-primary));
-}
-.am .am-btn.quiet:enabled:hover {
-  background: color-mix(in srgb, var(--secondary) 88%, var(--ink));
+@media (hover: hover) and (pointer: fine) {
+  .am .am-btn.solid:enabled:hover {
+    background: color-mix(in srgb, var(--primary) 90%, var(--on-primary));
+  }
 }
 
 .am .am-line :is(.am-entry, .am-select, .am-native-select, .am-input-group) {
@@ -87,7 +82,7 @@
   min-height: calc(var(--nav-height) + var(--space-4));
 }
 .am-brand {
-  font-weight: 900;
+  font-weight: 600;
   letter-spacing: var(--tracking-display);
 }
 .am-brand svg {
@@ -99,10 +94,6 @@
 .am-hero h1 {
   margin-block-start: var(--space-2);
   font-size: clamp(var(--text-heading), 3vw, var(--text-title));
-}
-.am-edition:before {
-  filter: blur(var(--hairline));
-  box-shadow: 0 0 var(--space-2) var(--coral);
 }
 .am-imprint {
   width: min(38%, calc(52 * var(--unit)));
@@ -204,7 +195,6 @@
 .am-beacon[data-active="true"]:before {
   filter: blur(var(--rule));
   background: var(--coral);
-  box-shadow: 0 0 var(--space-2) var(--coral);
 }
 /* PigmentLabel tones reach the dot through --pigment (impressions.tsx). */
 .am-pigment[data-tone="green"] {
@@ -284,7 +274,7 @@
 }
 .am-technical b {
   font-size: var(--text-heading);
-  font-weight: 900;
+  font-weight: 600;
   letter-spacing: 0.08em;
 }
 .am-technical svg {
@@ -461,12 +451,6 @@
 }
 .am .am-btn:disabled {
   cursor: not-allowed;
-}
-.am .am-btn:not(:disabled):hover {
-  transition:
-    background-color var(--ink-time) var(--ease),
-    color var(--ink-time) var(--ease),
-    transform var(--press) var(--ease);
 }
 /* Compact-balanced density for base.css card plates (loaded after base.css):
    65-85 units of forced height left short records floating in empty fog. */

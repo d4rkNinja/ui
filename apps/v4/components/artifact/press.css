@@ -163,7 +163,6 @@
   aspect-ratio: 1;
   background: var(--coral);
   border-radius: 50%;
-  box-shadow: 0 0 var(--space-2) var(--coral);
 }
 .am-pr-top strong {
   font: var(--weight-bold) var(--text-title) / 1 var(--font-heading);

@@ -27,7 +27,7 @@ function ComponentLink({
           <span className="sr-only">New</span>
           <span
             aria-hidden="true"
-            className="flex size-2 rounded-full bg-blue-500"
+            className="flex size-2 rounded-full bg-foreground"
           />
         </>
       )}

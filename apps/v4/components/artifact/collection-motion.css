@@ -225,21 +225,6 @@
   .am .am-filter nav button:hover:after {
     transform: scaleX(1);
   }
-  .am .am-identity-slip:hover .am-registration:after {
-    transform: translateX(calc(-1 * var(--shift) * var(--motion-strength)));
-  }
-  .am .am-identity-slip:hover .am-registration i {
-    transform: translateX(calc(var(--shift) * var(--motion-strength)));
-  }
-  .am .am-identity-slip:hover .am-beacon:before {
-    transform: scale(calc(1 + 0.2 * var(--motion-strength)));
-  }
-  .am .am-specimen:hover .am-dot-field {
-    transform: scale(calc(1 + 0.045 * var(--motion-strength)));
-  }
-  .am .am-technical:hover > svg {
-    transform: scale(calc(1 + 0.06 * var(--motion-strength)));
-  }
   .am .am-af-swatch:enabled:hover:not(:active) {
     transform: translateY(calc(-1 * var(--rule) * var(--motion-strength)));
   }

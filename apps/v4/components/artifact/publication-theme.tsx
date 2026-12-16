@@ -35,14 +35,14 @@ export function PublicationTheme() {
  [data-publication]{${palette(false)}font-family:var(--font-sans);color:var(--foreground);letter-spacing:var(--page-tracking)}
  .dark [data-publication]{${palette(true)}}
  [data-publication]>header{border-bottom:var(--page-rule) solid var(--border)}
- [data-publication]>header nav a:first-child{font-weight:900;letter-spacing:-.06em;font-size:1.2em}
+ [data-publication]>header nav a:first-child{font-weight:600;letter-spacing:0;font-size:1.2em}
  [data-publication]>header nav a[href*="#studio"]:before{content:"";display:block;width:.6em;height:.6em;background:var(--accent);border-radius:100%}
  [data-publication] [data-slot=docs]{font-size:var(--page-size);line-height:var(--page-leading)}
  [data-publication] [data-slot=docs] h1{font:var(--page-weight) var(--page-title)/1.1 var(--font-heading);letter-spacing:-.055em}
  [data-publication] [data-slot=docs] h1:before{content:"PX / DOCUMENTATION";display:block;font:var(--page-label)/1.4 var(--font-mono);letter-spacing:.04em;margin-bottom:var(--page-padding);padding-inline-start:.8em;border-inline-start:.6em solid var(--accent)}
  [data-publication] [data-slot=docs] :is(h2,h3){font-family:var(--font-heading);letter-spacing:-.035em}
  [data-publication] [data-slot=docs] pre{border-radius:var(--page-radius);font-family:var(--font-mono)}
- [data-publication] [data-slot=docs] [data-slot=sidebar-group-label]{font-family:var(--font-mono);text-transform:uppercase;font-size:var(--page-label)}
+ [data-publication] [data-slot=docs] [data-slot=sidebar-group-label]{font-family:var(--font-mono);font-size:var(--page-label)}
  `}</style>
   )
 }

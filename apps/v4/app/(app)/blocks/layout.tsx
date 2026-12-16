@@ -52,7 +52,7 @@ export default function BlocksLayout({
         <PageHeaderHeading>{title}</PageHeaderHeading>
         <PageHeaderDescription>{description}</PageHeaderDescription>
         <PageActions>
-          <Button asChild className="h-[35px]">
+          <Button asChild className="h-9">
             <a href="#blocks">Browse Blocks</a>
           </Button>
           <Button asChild variant="secondary">

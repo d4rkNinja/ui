@@ -1,12 +1,12 @@
 export const siteConfig = {
-  name: "shadcn/ui",
-  url: "https://ui.shadcn.com",
-  ogImage: "https://ui.shadcn.com/og.jpg",
+  name: "Pixelcn",
+  url: "https://github.com/d4rkNinja/ui",
+  ogImage: "https://github.com/d4rkNinja/ui",
   description:
-    "Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own.",
+    "Pixelcn components expand from their trigger instead of sliding in from nowhere. Copy the source into your project, then change it.",
   links: {
     twitter: "https://twitter.com/shadcn",
-    github: "https://github.com/shadcn-ui/ui",
+    github: "https://github.com/d4rkNinja/ui",
   },
   navItems: [
     {

@@ -60,7 +60,7 @@ export function InputGroupWithAddons() {
             <MicIcon className="text-muted-foreground" />
           </InputGroupAddon>
           <InputGroupAddon align="inline-end">
-            <RadioIcon className="animate-pulse text-red-500" />
+            <RadioIcon className="text-destructive" />
           </InputGroupAddon>
         </InputGroup>
       </Field>
@@ -98,7 +98,7 @@ export function InputGroupWithAddons() {
             </InputGroupButton>
           </InputGroupAddon>
           <InputGroupAddon>
-            <RadioIcon className="animate-pulse text-red-500" />
+            <RadioIcon className="text-destructive" />
           </InputGroupAddon>
         </InputGroup>
       </Field>

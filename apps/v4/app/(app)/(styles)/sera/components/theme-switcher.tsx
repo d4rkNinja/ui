@@ -36,7 +36,7 @@ export function ThemeSwitcher() {
 
   return (
     <div className="fixed inset-x-0 bottom-8 z-50 flex justify-center px-4">
-      <div className="w-full max-w-[60vw] rounded-full border-0 bg-neutral-950/50 p-1.5 shadow-xl backdrop-blur-xl sm:max-w-fit">
+      <div className="w-full max-w-[60vw] rounded-full border-0 bg-neutral-950 p-1.5 shadow-xl sm:max-w-fit">
         <div className="no-scrollbar flex snap-x snap-mandatory items-center overflow-x-auto">
           {THEME_OPTIONS.map((option) => (
             <button

@@ -17,13 +17,12 @@ export default function AccordionDemo() {
         <AccordionTrigger>Product Information</AccordionTrigger>
         <AccordionContent className="flex flex-col gap-4 text-balance">
           <p>
-            Our flagship product combines cutting-edge technology with sleek
-            design. Built with premium materials, it offers unparalleled
-            performance and reliability.
+            The sheet ships flat-packed. Assembly takes about ten minutes with
+            the included hex key, and every joint is a visible bolt.
           </p>
           <p>
-            Key features include advanced processing capabilities, and an
-            intuitive user interface designed for both beginners and experts.
+            Steel frame, birch ply shelf, matte lacquer. Rated to 25 kg per
+            shelf. Full dimensions are in the diagram on the box.
           </p>
         </AccordionContent>
       </AccordionItem>

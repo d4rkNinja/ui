@@ -11,7 +11,7 @@ export default function AlertDemo() {
     <div className="grid w-full max-w-xl items-start gap-4">
       <Alert>
         <CheckCircle2Icon />
-        <AlertTitle>Success! Your changes have been saved</AlertTitle>
+        <AlertTitle>Changes saved</AlertTitle>
         <AlertDescription>
           This is an alert with icon, title and description.
         </AlertDescription>

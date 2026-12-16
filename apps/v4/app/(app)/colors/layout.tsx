@@ -51,7 +51,7 @@ export default function ColorsLayout({
         <PageHeaderHeading>{title}</PageHeaderHeading>
         <PageHeaderDescription>{description}</PageHeaderDescription>
         <PageActions>
-          <Button asChild className="h-[35px]">
+          <Button asChild className="h-9">
             <a href="#colors">Browse Colors</a>
           </Button>
           <Button asChild variant="secondary">

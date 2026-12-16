@@ -159,7 +159,7 @@
   --control-medium: 34px;
   --control-small: 30px;
   --control-large: 44px;
-  --pad-x: 11px;
+  --pad-x: 12px;
   --pad-y: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -167,7 +167,7 @@
   --icon-small: 16px;
   --icon: 18px;
   --field-width: 256px;
-  --card-pad: 18px;
+  --card-pad: 16px;
   --nav-height: 38px;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-enter: cubic-bezier(0.22, 0.61, 0.36, 1);

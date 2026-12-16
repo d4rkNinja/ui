@@ -91,13 +91,13 @@ export function MobileNav({
             <div className="relative size-4">
               <span
                 className={cn(
-                  "absolute left-0 block h-0.5 w-4 bg-foreground transition-all duration-100",
+                  "absolute left-0 block h-0.5 w-4 bg-foreground transition-[transform,opacity] duration-100",
                   open ? "top-[0.4rem] -rotate-45" : "top-1"
                 )}
               />
               <span
                 className={cn(
-                  "absolute left-0 block h-0.5 w-4 bg-foreground transition-all duration-100",
+                  "absolute left-0 block h-0.5 w-4 bg-foreground transition-[transform,opacity] duration-100",
                   open ? "top-[0.4rem] rotate-45" : "top-2.5"
                 )}
               />
@@ -143,7 +143,7 @@ export function MobileNav({
                     {name}
                     {PAGES_NEW.includes(href) && (
                       <span
-                        className="flex size-2 rounded-full bg-blue-500"
+                        className="flex size-2 rounded-full bg-foreground"
                         title="New"
                       />
                     )}
@@ -175,7 +175,7 @@ export function MobileNav({
                           >
                             {item.name}{" "}
                             {PAGES_NEW.includes(item.url) && (
-                              <span className="flex size-2 rounded-full bg-blue-500" />
+                              <span className="flex size-2 rounded-full bg-foreground" />
                             )}
                           </MobileLink>
                         )

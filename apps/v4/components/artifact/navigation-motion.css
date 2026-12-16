@@ -23,7 +23,9 @@
 @media (prefers-reduced-motion: no-preference) {
   .am-tabs:not(:has(:focus-visible)) button,
   .am-menubar:not(:has(:focus-visible)) > button,
-  .am-sidebar > button:not(:focus-visible),
+  .am-sidebar button:not(:focus-visible),
+  :is(.am-ws-links, .am-ws-actions, .am-ws-detail nav, .am-ws-files)
+    > button:not(.am-btn, :focus-visible),
   .am-chapter button:not(:focus-visible) > small {
     transition: var(--ink-motion);
   }

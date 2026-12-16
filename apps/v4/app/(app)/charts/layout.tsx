@@ -53,7 +53,7 @@ export default function ChartsLayout({
         <PageHeaderHeading>{title}</PageHeaderHeading>
         <PageHeaderDescription>{description}</PageHeaderDescription>
         <PageActions>
-          <Button asChild className="h-[35px]">
+          <Button asChild className="h-9">
             <a href="#charts">Browse Charts</a>
           </Button>
           <Button asChild variant="secondary">

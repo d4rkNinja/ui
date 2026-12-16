@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "pnpm icons:dev & next dev --turbopack --port 4000",
+    "build:pages": "node --import tsx pages-site/build.mjs",
     "build": "pnpm registry:build && next build",
     "start": "next start --port 4000",
     "preview": "pnpm registry:build && next build && next start --port 4000",

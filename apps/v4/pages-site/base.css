@@ -1,0 +1,32 @@
+@import "tailwindcss/preflight.css";
+
+@font-face {
+  font-family: Geist;
+  src: url("/fonts/geist-400.ttf");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Geist;
+  src: url("/fonts/geist-500.ttf");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Geist;
+  src: url("/fonts/geist-600.ttf");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/geist-mono-400.ttf");
+  font-display: swap;
+}
+:root {
+  --font-sans: Geist, sans-serif;
+  --font-mono: "Geist Mono", monospace;
+}
+button:enabled {
+  cursor: pointer;
+}

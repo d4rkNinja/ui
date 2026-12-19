@@ -236,18 +236,34 @@ export function Scale({
 }
 export function Lever({
   size,
+  onClick,
   ...props
 }: ComponentProps<typeof Switch.Root> & { size?: ControlSize }) {
   return (
     <Switch.Root
       data-size={size}
       {...props}
+      onClick={(event) => {
+        onClick?.(event)
+        // A direct tap chooses a side. Keyboard, label and center clicks toggle.
+        if (!event.detail || event.defaultPrevented) return
+        const button = event.currentTarget
+        const { left, width } = button.getBoundingClientRect()
+        const offset = event.clientX - left - width / 2
+        if (Math.abs(offset) < 1) return
+        const chooseOn = button.matches(":dir(rtl)") ? offset > 0 : offset < 0
+        if (chooseOn === (button.dataset.state === "checked"))
+          event.preventDefault()
+      }}
       className={"am-lever " + (props.className ?? "")}
     >
-      <Switch.Thumb aria-hidden>
-        <span>ON</span>
-        <span>OFF</span>
-      </Switch.Thumb>
+      <Switch.Thumb aria-hidden className="am-lever-thumb" />
+      <span aria-hidden data-choice="checked">
+        On
+      </span>
+      <span aria-hidden data-choice="unchecked">
+        Off
+      </span>
     </Switch.Root>
   )
 }

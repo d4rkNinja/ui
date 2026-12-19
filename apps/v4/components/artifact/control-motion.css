@@ -23,7 +23,7 @@
   .am .am-segments button[data-state="off"]:enabled:hover {
     background: var(--hover);
   }
-  .am :is(.am-lever, .am-radio, .am-tick):enabled:hover:not(:focus-visible) {
+  .am :is(.am-radio, .am-tick):enabled:hover:not(:focus-visible) {
     outline: var(--hairline) solid var(--gray);
     outline-offset: var(--rule);
   }
@@ -197,8 +197,11 @@
   .am-tick:not([data-state="unchecked"]) > span {
     clip-path: inset(0);
   }
-  .am .am-lever:not(:focus-visible) > span {
-    transition: translate var(--panel-time) var(--ease-edge);
+  .am .am-lever:not(:focus-visible) > .am-lever-thumb {
+    transition: translate var(--panel-time) var(--ease-move);
+  }
+  .am .am-lever [data-choice] {
+    transition: color var(--ink-time) var(--ease-fade);
   }
   .am
     :is(

@@ -239,18 +239,9 @@ function MicroDemos() {
       <div className="mp-micro" data-reveal="media">
         <div className="mp-frame">
           <Segmented options={["Day", "Week", "Month"]} label="Selection demo" />
-          <div className="mp-switch-row">
+          <div className="am mp-switch-row">
             <span id="micro-switch-label">Feedback</span>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={switchOn}
-              aria-labelledby="micro-switch-label"
-              className="mp-switch"
-              onClick={() => setSwitchOn((v) => !v)}
-            >
-              <span className="mp-thumb" />
-            </button>
+            <Lever aria-labelledby="micro-switch-label" checked={switchOn} onCheckedChange={setSwitchOn} />
           </div>
         </div>
         <h3>Selection indicators</h3>
@@ -592,18 +583,9 @@ export default function MotionPage() {
         <div className="mp-life-grid">
           <article className="mp-card" data-reveal="media">
             <div className="mp-frame mp-frame-small">
-              <div className="mp-switch-row">
+              <div className="am mp-switch-row">
                 <span id="rm-label">Reduced motion preview</span>
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={instant}
-                  aria-labelledby="rm-label"
-                  className="mp-switch"
-                  onClick={() => setInstant((v) => !v)}
-                >
-                  <span className="mp-thumb" />
-                </button>
+                <Lever aria-labelledby="rm-label" checked={instant} onCheckedChange={setInstant} />
               </div>
               <p className="mp-frame-note">{instant ? "Instant states on" : "Full motion on"}</p>
             </div>

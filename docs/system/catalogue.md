@@ -948,7 +948,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`, `am-tools (max-width:36em)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(hover: hover) and (pointer: fine)`, `am-tools (max-width:36em)`, `am-tools (max-width:22em)`, `(pointer: coarse)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -956,9 +956,9 @@ Check Escape, focus return, scroll locking and reduced motion with both card and
 
 ## Tokens
 
---card-pad, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-pad, --control-radius, --control-small, --ease-enter, --ease-exit, --ease-fade, --ease-move, --edge-time, --exit-time, --fast, --feedback, --font-heading, --form-width, --gap-fields, --gap-group, --gap-related, --gap-section, --hairline, --hover, --ink, --ink-motion, --ink-time, --inset-nested, --layer-local, --layer-panel, --layer-veil, --leading-body, --leading-tight, --menu, --motion, --motion-strength, --on-primary, --pad-y, --panel-time, --paper, --popup-width, --presence-buffer, --press, --pressed, --primary, --red, --rose, --rule, --screen-fill, --screen-origin, --scrim, --secondary, --selected, --sheet-radius, --shift, --space-1, --space-2, --stock, --text-small, --text-title, --tracking-body, --tracking-tight, --weight-bold, --weight-medium
+--card-pad, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-pad, --control-radius, --control-small, --ease-edge, --ease-enter, --ease-exit, --ease-fade, --ease-move, --edge-time, --exit-time, --fast, --feedback, --font-heading, --form-width, --gap-fields, --gap-group, --gap-related, --gap-section, --hairline, --hover, --ink, --ink-motion, --ink-time, --inset-nested, --layer-local, --layer-panel, --layer-veil, --leading-body, --leading-tight, --lift, --menu, --motion, --motion-strength, --on-primary, --pad-y, --panel-time, --paper, --popup-width, --presence-buffer, --press, --pressed, --primary, --red, --rose, --rule, --screen-close, --screen-fill, --screen-origin, --screen-shift, --scrim, --secondary, --selected, --sheet-radius, --shift, --space-1, --space-2, --space-4, --stagger, --stock, --text-small, --text-title, --tracking-body, --tracking-tight, --weight-bold, --weight-medium
 
-Motion · Related transition and animation variables include --ease-enter, --ease-exit, --ease-fade, --ease-move, --edge-time, --exit-time, --fast, --feedback, --ink-motion, --ink-time, --menu, --motion, --panel-time, --presence-buffer, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
+Motion · Related transition and animation variables include --ease-edge, --ease-enter, --ease-exit, --ease-fade, --ease-move, --edge-time, --exit-time, --fast, --feedback, --ink-motion, --ink-time, --menu, --motion, --panel-time, --presence-buffer, --press, --screen-close, --stagger. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
 ## Related
 
@@ -3790,7 +3790,7 @@ Initial attributes by example, including nested controls
 - **Stepped** · disabled=false
 - **Disabled** · disabled=true
 
-Related selectors include `[data-dark="true"]`, `[data-ink="true"]`, `[data-track="range"]`, `[data-track="continuous"]`, `[data-track="stepped"]`, `[data-state="checked"]`, `:focus-visible`, `[data-disabled]`, `:active`, `:focus`, `[data-orientation="vertical"]`, `[data-active="false"]`, `[data-active="true"]`, `[data-state="indeterminate"]`, `[data-inverted="true"]`.
+Related selectors include `[data-dark="true"]`, `[data-ink="true"]`, `[data-track="range"]`, `[data-track="continuous"]`, `[data-track="stepped"]`, `[data-state="checked"]`, `[data-choice]`, `:focus-visible`, `[data-disabled]`, `:active`, `:focus`, `[data-orientation="vertical"]`, `[data-active="false"]`, `[data-active="true"]`, `[data-state="indeterminate"]`, `[data-inverted="true"]`.
 
 ## Props
 
@@ -3824,7 +3824,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: coarse)`, `(max-width:320px)`, `am-dashboard (max-width:27rem)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(pointer: coarse)`, `(max-width:320px)`, `am-dashboard (max-width:27rem)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -3832,9 +3832,9 @@ Set descriptive thumb labels and units. Test small increments with the arrow key
 
 ## Tokens
 
---accent, --arrival, --card-pad, --control-font, --control-height, --control-large, --control-radius, --control-small, --coral, --disabled, --ease, --ease-edge, --ease-enter, --ease-fade, --ease-move, --fast, --focus, --fog, --gap-fields, --gray, --hairline, --handle-press, --ink, --leading-tight, --line, --mark-medium, --menu, --mono, --motion, --numeric, --on-accent, --orange, --panel-time, --paper, --pattern, --press, --pressed, --primary, --print-ink, --release, --rule, --shadow, --sheet-radius, --slow, --space-1, --space-10, --space-2, --space-3, --space-4, --space-6, --stagger, --text-caption, --text-display, --text-heading, --text-hero, --text-large, --text-lead, --text-masthead, --text-micro, --text-title, --tracking-display, --tracking-tight, --unit, --weight-medium, --weight-normal
+--arrival, --card-pad, --control-font, --control-height, --control-large, --control-radius, --control-small, --coral, --disabled, --ease, --ease-enter, --ease-fade, --ease-move, --fast, --focus, --fog, --gap-fields, --gray, --hairline, --handle-press, --ink, --ink-time, --leading-tight, --lever-height, --lever-inset, --line, --mark-medium, --menu, --mono, --motion, --numeric, --orange, --panel-time, --paper, --pattern, --press, --pressed, --primary, --print-ink, --quiet, --release, --rule, --shadow, --sheet-radius, --slow, --space-1, --space-10, --space-2, --space-3, --space-4, --space-6, --stagger, --stock, --text-caption, --text-display, --text-heading, --text-hero, --text-large, --text-lead, --text-masthead, --text-micro, --text-title, --tracking-display, --tracking-mono, --tracking-tight, --unit, --weight-medium, --weight-normal
 
-Motion · Related transition and animation variables include --arrival, --ease, --ease-edge, --ease-enter, --ease-fade, --ease-move, --fast, --handle-press, --menu, --motion, --panel-time, --press, --release, --slow, --stagger. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
+Motion · Related transition and animation variables include --arrival, --ease, --ease-enter, --ease-fade, --ease-move, --fast, --handle-press, --ink-time, --menu, --motion, --panel-time, --press, --release, --slow, --stagger. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
 ## Related
 
@@ -11072,7 +11072,7 @@ Initial attributes by example, including nested controls
 - **Format** · haspopup=dialog, expanded=false
 - **Marks** · haspopup=dialog, expanded=false
 
-Related selectors include `[data-layout="compact"]`, `[data-state="checked"]`, `:hover`, `[data-state="on"]`, `[aria-pressed="true"]`, `:active`, `:focus-visible`, `[aria-busy="true"]`, `[data-state="unchecked"]`, `[data-layout="vertical"]`, `[data-open="false"]`, `[data-vaul-handle]`, `[data-radix-scroll-area-viewport]`, `[aria-checked="true"]`, `[data-palette]`, `[data-expandable]`, `[data-vaul-drawer]`, `[data-state="closed"]`, `[data-state]`, `[data-vaul-drawer-direction]`, `[data-vaul-overlay]`, `:disabled`, `[data-plate="21"]`.
+Related selectors include `[data-layout="compact"]`, `[data-state="checked"]`, `[data-choice]`, `:hover`, `[data-state="on"]`, `[aria-pressed="true"]`, `:active`, `:focus-visible`, `[aria-busy="true"]`, `[data-state="unchecked"]`, `[data-layout="vertical"]`, `[data-open="false"]`, `[data-vaul-handle]`, `[data-radix-scroll-area-viewport]`, `[aria-checked="true"]`, `[data-palette]`, `[data-expandable]`, `[data-vaul-drawer]`, `[data-state="closed"]`, `[data-state]`, `[data-vaul-drawer-direction]`, `[data-vaul-overlay]`, `:disabled`, `[data-plate="21"]`.
 
 ## Props
 
@@ -11098,6 +11098,7 @@ Related selectors include `[data-layout="compact"]`, `[data-state="checked"]`, `
 ~~~tsx
 {
   size,
+  onClick,
   ...props
 }: ComponentProps<typeof Switch.Root> & { size?: ControlSize }
 ~~~
@@ -11152,9 +11153,9 @@ Name the surface from its heading. Verify Escape dismissal and focus return to t
 
 ## Tokens
 
---accent, --acid, --arrival, --border, --calendar-width, --card-pad, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-medium, --control-pad, --control-radius, --control-small, --coral, --cycle, --density, --disabled, --dot, --drawer-width, --ease, --ease-edge, --ease-enter, --ease-exit, --ease-fade, --ease-move, --edge-time, --enter-scale, --error, --exit-time, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --fog, --font-heading, --font-sans, --form-width, --gap-fields, --gap-group, --gap-label, --gap-related, --gap-section, --gray, --green, --grow-delay, --hairline, --handle-press, --hidden, --hover, --icon, --icon-small, --indicator, --indicator-motion, --info, --ink, --ink-motion, --ink-time, --inset-nested, --label-drop, --label-opacity, --label-time, --layer-alpha, --layer-ease, --layer-local, --layer-offset, --layer-panel, --layer-popover, --layer-scale, --layer-time, --layer-toast, --layer-veil, --layout-gap, --leading-body, --leading-display, --leading-tight, --leave-time, --lift, --lilac, --line, --mark-large, --mark-medium, --mark-small, --menu, --menu-shadow, --mint, --mono, --motion, --motion-strength, --nav-height, --number-font, --numeric, --olive, --on-accent, --on-primary, --orange, --origin, --pad-x, --pad-y, --panel-time, --paper, --pattern, --pitch, --popup-gutter, --popup-width, --presence-buffer, --press, --pressed, --primary, --print-ink, --quiet, --red, --reduced-motion, --release, --rest, --rose, --rule, --scrim, --scroll-mark, --scroll-size, --scroll-thumb, --scroll-track, --secondary, --selected, --shade, --shadow, --sheet-radius, --shift, --slow, --space-1, --space-10, --space-12, --space-14, --space-16, --space-2, --space-20, --space-24, --space-3, --space-35, --space-4, --space-5, --space-6, --space-7, --space-8, --space-9, --stagger, --stock, --stroke, --success, --text-body, --text-caption, --text-display, --text-heading, --text-hero, --text-large, --text-lead, --text-masthead, --text-micro, --text-number, --text-regular, --text-small, --text-title, --touch-input-size, --tracking-body, --tracking-display, --tracking-mono, --tracking-tight, --tree-indent, --unit, --warning, --weight-bold, --weight-medium, --weight-normal
+--accent, --acid, --arrival, --border, --calendar-width, --card-pad, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-medium, --control-pad, --control-radius, --control-small, --coral, --cycle, --density, --disabled, --dot, --drawer-width, --ease, --ease-edge, --ease-enter, --ease-exit, --ease-fade, --ease-move, --edge-time, --enter-scale, --error, --exit-time, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --fog, --font-heading, --font-sans, --form-width, --gap-fields, --gap-group, --gap-label, --gap-related, --gap-section, --gray, --green, --grow-delay, --hairline, --handle-press, --hidden, --hover, --icon, --icon-small, --indicator, --indicator-motion, --info, --ink, --ink-motion, --ink-time, --inset-nested, --label-drop, --label-opacity, --label-time, --layer-alpha, --layer-ease, --layer-local, --layer-offset, --layer-panel, --layer-popover, --layer-scale, --layer-time, --layer-toast, --layer-veil, --layout-gap, --leading-body, --leading-display, --leading-tight, --leave-time, --lever-height, --lever-inset, --lift, --lilac, --line, --mark-large, --mark-medium, --mark-small, --menu, --menu-shadow, --mint, --mono, --motion, --motion-strength, --nav-height, --number-font, --numeric, --olive, --on-accent, --on-primary, --orange, --origin, --pad-x, --pad-y, --panel-time, --paper, --pattern, --pitch, --popup-gutter, --popup-width, --presence-buffer, --press, --pressed, --primary, --print-ink, --quiet, --red, --reduced-motion, --release, --rest, --rose, --rule, --scrim, --scroll-mark, --scroll-size, --scroll-thumb, --scroll-track, --secondary, --selected, --shade, --shadow, --sheet-radius, --shift, --slow, --space-1, --space-10, --space-12, --space-14, --space-16, --space-2, --space-20, --space-24, --space-3, --space-35, --space-4, --space-5, --space-6, --space-7, --space-8, --space-9, --stagger, --stock, --stroke, --success, --text-body, --text-caption, --text-display, --text-heading, --text-hero, --text-large, --text-lead, --text-masthead, --text-micro, --text-number, --text-regular, --text-small, --text-title, --touch-input-size, --tracking-body, --tracking-display, --tracking-mono, --tracking-tight, --tree-indent, --unit, --warning, --weight-bold, --weight-medium, --weight-normal
 
-Motion · Related transition and animation variables include --arrival, --ease-edge, --ease-enter, --ease-exit, --ease-fade, --fast, --feedback, --float-time, --grow-delay, --ink-motion, --layer-ease, --layer-time, --leave-time, --menu, --panel-time, --presence-buffer, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
+Motion · Related transition and animation variables include --arrival, --ease-edge, --ease-enter, --ease-exit, --ease-fade, --ease-move, --fast, --feedback, --float-time, --grow-delay, --ink-motion, --ink-time, --layer-ease, --layer-time, --leave-time, --menu, --panel-time, --presence-buffer, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
 ## Related
 
@@ -20390,7 +20391,7 @@ Initial attributes by example, including nested controls
 - **Profile** · current=true, current=false, checked=true, checked
 - **Alerts** · current=false, current=true, checked=true, checked
 
-Related selectors include `[data-state="checked"]`, `[data-type="password"]`, `:focus-visible`, `[data-error="true"]`.
+Related selectors include `[data-state="checked"]`, `[data-choice]`, `[data-type="password"]`, `:focus-visible`, `[data-error="true"]`.
 
 ## Props
 
@@ -20418,6 +20419,7 @@ Related selectors include `[data-state="checked"]`, `[data-type="password"]`, `:
 ~~~tsx
 {
   size,
+  onClick,
   ...props
 }: ComponentProps<typeof Switch.Root> & { size?: ControlSize }
 ~~~
@@ -20466,9 +20468,9 @@ Give each navigation landmark a distinct name. Mark the current destination and 
 
 ## Tokens
 
---accent, --arrival, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --ease-edge, --ease-enter, --ease-fade, --enter-scale, --error, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --fog, --font-sans, --gap-fields, --gap-label, --gap-related, --gray, --hairline, --hidden, --hover, --ink, --ink-motion, --inset-nested, --leading-body, --line, --menu, --mono, --nav-height, --on-accent, --on-primary, --pad-y, --panel-time, --paper, --pressed, --primary, --red, --rule, --sheet-radius, --shift, --space-1, --space-2, --space-3, --space-6, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-medium
+--arrival, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --ease-enter, --ease-fade, --ease-move, --enter-scale, --error, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --fog, --font-sans, --gap-fields, --gap-label, --gap-related, --gray, --hairline, --hidden, --hover, --ink, --ink-motion, --ink-time, --inset-nested, --leading-body, --lever-height, --lever-inset, --line, --menu, --mono, --nav-height, --on-primary, --pad-y, --panel-time, --paper, --pressed, --primary, --quiet, --red, --rule, --sheet-radius, --shift, --space-1, --space-2, --space-3, --space-6, --stock, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-medium, --weight-normal
 
-Motion · Related transition and animation variables include --arrival, --control-pad, --ease-edge, --ease-enter, --ease-fade, --float-time, --ink-motion, --menu, --panel-time, --space-1. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
+Motion · Related transition and animation variables include --arrival, --control-pad, --ease-enter, --ease-fade, --ease-move, --float-time, --ink-motion, --ink-time, --menu, --panel-time, --space-1. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
 ## Related
 
@@ -22283,7 +22285,7 @@ Style sources · advanced-data.css, advanced-forms.css, base.css, catalogue.css,
 
 ## Description
 
-Enable live proofing to unlock auto balance. Each switch reports its state on the moving internal marker.
+Enable live proofing to unlock auto balance. Choose On or Off, or press Space to toggle the focused switch.
 
 ## Examples
 
@@ -22343,7 +22345,7 @@ Initial attributes by example, including nested controls
 - **Monitor** · checked=true, checked, checked=false
 - **Locked** · disabled, checked=true, checked
 
-Related selectors include `[data-state="checked"]`, `:focus-visible`.
+Related selectors include `[data-state="checked"]`, `[data-choice]`, `:focus-visible`.
 
 ## Props
 
@@ -22352,6 +22354,7 @@ Related selectors include `[data-state="checked"]`, `:focus-visible`.
 ~~~tsx
 {
   size,
+  onClick,
   ...props
 }: ComponentProps<typeof Switch.Root> & { size?: ControlSize }
 ~~~
@@ -22392,7 +22395,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: coarse)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(pointer: coarse)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -22400,9 +22403,9 @@ Associate each field with a visible label. Link validation feedback with aria-de
 
 ## Tokens
 
---accent, --arrival, --control-font, --control-height, --control-radius, --ease-edge, --ease-fade, --focus, --font-sans, --gap-fields, --gap-group, --gray, --hairline, --ink, --leading-body, --menu, --mono, --on-accent, --panel-time, --paper, --pressed, --rule, --space-1, --space-2, --text-small, --tracking-body, --weight-medium
+--arrival, --control-font, --control-height, --control-radius, --ease-fade, --ease-move, --focus, --font-sans, --gap-fields, --gap-group, --gray, --hairline, --ink, --ink-time, --leading-body, --lever-height, --lever-inset, --menu, --mono, --panel-time, --paper, --pressed, --quiet, --rule, --space-1, --space-2, --stock, --text-small, --tracking-body, --tracking-mono, --weight-medium, --weight-normal
 
-Motion · Related transition and animation variables include --arrival, --ease-edge, --ease-fade, --menu, --panel-time. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
+Motion · Related transition and animation variables include --arrival, --ease-fade, --ease-move, --ink-time, --menu, --panel-time. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
 ## Related
 

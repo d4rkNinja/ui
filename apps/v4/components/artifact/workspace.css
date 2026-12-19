@@ -747,18 +747,23 @@
   --screen-origin: inset(40% round var(--sheet-radius));
   z-index: var(--layer-panel);
   background: var(--paper);
-  overflow: auto;
-  overscroll-behavior: contain;
+  overflow: hidden;
   max-width: none;
   outline: none;
 }
+.am-fullscreen-scroll {
+  position: absolute;
+  overflow: auto;
+  overscroll-behavior: contain;
+  inset: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
 .am-fullscreen-frame {
+  box-sizing: border-box;
   max-width: var(--form-width);
   width: 100%;
   margin-inline: auto;
   padding: var(--card-pad);
-  padding-top: max(env(safe-area-inset-top), var(--card-pad));
-  padding-bottom: max(env(safe-area-inset-bottom), var(--card-pad));
   overflow-wrap: anywhere;
 }
 .am-fullscreen-frame > header {
@@ -801,9 +806,6 @@
   .am-fullscreen-frame > header button:hover {
     background: var(--hover);
   }
-  .am-expand-card:hover > svg:last-child {
-    transform: translate(var(--shift), calc(-1 * var(--shift)));
-  }
 }
 
 .am-file-leaf {
@@ -812,44 +814,89 @@
 .am-file-leaf [aria-current="true"] {
   background: var(--paper);
 }
-/* Transition from the measured trigger to the viewport. Reversals begin
-   from the current outline, even if Escape interrupts the opening. */
+
+@media (pointer: coarse) {
+  .am.am-fullscreen :is(input, textarea, select) {
+    font-size: max(var(--control-font), var(--space-4));
+  }
+}
+
+/* Keep scrollable text at its final size. Only the outline changes shape.
+   The trigger color fades on its own layer so the page avoids a paint per frame. */
 @media (prefers-reduced-motion: no-preference) {
+  .am.am-fullscreen,
+  .am.am-fullscreen-backdrop {
+    --screen-close: calc(var(--exit-time) * 1.25);
+  }
   .am.am-fullscreen {
     clip-path: inset(0 round 0);
-    transition:
-      clip-path var(--edge-time) var(--ease-enter),
-      background-color var(--panel-time) var(--ease-fade);
+    transition: clip-path var(--edge-time) var(--ease-edge);
   }
-  .am.am-fullscreen-backdrop,
-  .am-fullscreen-frame {
+  .am.am-fullscreen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: var(--screen-fill);
+    opacity: 0;
     transition: opacity var(--panel-time) var(--ease-fade);
+  }
+  .am.am-fullscreen-backdrop {
+    transition: opacity var(--panel-time) var(--ease-fade);
+  }
+  .am-fullscreen-frame {
+    --screen-shift: calc(var(--lift) * var(--motion-strength));
+    transition:
+      opacity var(--panel-time) var(--ease-fade) var(--stagger),
+      transform var(--panel-time) var(--ease-enter) var(--stagger);
   }
   @starting-style {
     .am.am-fullscreen[data-state="open"] {
       clip-path: var(--screen-origin);
-      background-color: var(--screen-fill);
     }
-    .am.am-fullscreen-backdrop[data-state="open"],
+    .am.am-fullscreen[data-state="open"]::before {
+      opacity: 1;
+    }
+    .am.am-fullscreen-backdrop[data-state="open"] {
+      opacity: 0;
+    }
     .am-fullscreen[data-state="open"] .am-fullscreen-frame {
       opacity: 0;
+      transform: translateY(var(--screen-shift));
     }
   }
   .am.am-fullscreen[data-state="closed"],
   .am.am-fullscreen-backdrop[data-state="closed"] {
-    animation: am-presence calc(var(--exit-time) + var(--presence-buffer)) both;
-    transition-duration: var(--exit-time);
+    animation: am-presence calc(var(--screen-close) + var(--presence-buffer))
+      both;
+    transition-duration: var(--screen-close);
     transition-timing-function: var(--ease-exit);
     pointer-events: none;
   }
   .am.am-fullscreen[data-state="closed"] {
     clip-path: var(--screen-origin);
-    background-color: var(--screen-fill);
   }
-  .am.am-fullscreen-backdrop[data-state="closed"],
+  .am.am-fullscreen[data-state="closed"]::before {
+    opacity: 1;
+    transition-duration: var(--screen-close);
+  }
+  .am.am-fullscreen-backdrop[data-state="closed"] {
+    opacity: 0;
+  }
   .am-fullscreen[data-state="closed"] .am-fullscreen-frame {
     opacity: 0;
+    transform: translateY(var(--screen-shift));
     transition-duration: var(--exit-time);
+    transition-delay: 0s;
+    transition-timing-function: var(--ease-exit);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .am-expand-card:hover > svg:last-child {
+      transform: translate(
+        calc(var(--shift) * var(--motion-strength)),
+        calc(-1 * var(--shift) * var(--motion-strength))
+      );
+    }
   }
   .am-folder-line svg,
   .am-expand-card > svg:last-child {

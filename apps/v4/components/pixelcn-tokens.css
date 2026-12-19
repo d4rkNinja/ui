@@ -19,8 +19,6 @@
   --home-action: max(var(--nav-height), calc(var(--control-medium) + var(--space-1)));
   --home-badge: calc(var(--control-large) + var(--space-3));
   --home-icon-large: calc(var(--icon) * 1.5);
-  --home-switch: calc(var(--control-large) + var(--space-2));
-  --home-thumb: calc(var(--control-large) - var(--space-4));
   --home-column: 82.5rem;
   --home-wide-copy: 42rem;
   --home-copy: 34rem;

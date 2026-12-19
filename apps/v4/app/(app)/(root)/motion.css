@@ -574,29 +574,6 @@ body:has(.motion-page .rm-instant) :is(.am-veil, .am-panel, .am-panel *) { anima
 }
 .motion-page .mp-seg button[aria-pressed="true"] { color: var(--on-accent); }
 .motion-page .mp-switch-row { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-group); width: 100%; }
-.motion-page .mp-switch {
-  flex: none;
-  width: var(--home-switch);
-  height: var(--control-large);
-  padding: 0 var(--space-1);
-  display: inline-flex;
-  align-items: center;
-  border-radius: var(--control-radius);
-  background-color: var(--control-tint);
-  cursor: pointer;
-  transition: var(--control-transition);
-}
-.motion-page .mp-switch .mp-thumb {
-  width: var(--home-thumb);
-  height: var(--home-thumb);
-  border-radius: var(--radius-round);
-  background-color: var(--gray);
-  transition-property: transform, background-color;
-  transition-duration: var(--motion), var(--ink-time);
-  transition-timing-function: var(--ease), var(--ease);
-}
-.motion-page .mp-switch[aria-checked="true"] { background-color: var(--accent); }
-.motion-page .mp-switch[aria-checked="true"] .mp-thumb { transform: translateX(calc(var(--home-switch) - var(--home-thumb) - 2 * var(--space-1))); background-color: var(--on-accent); }
 .motion-page .mp-expand {
   display: grid;
   grid-template-rows: 0fr;

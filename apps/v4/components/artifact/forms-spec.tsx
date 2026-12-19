@@ -768,7 +768,7 @@ export const formSpecs = {
   Switch: {
     category: "Forms",
     summary:
-      "Enable live proofing to unlock auto balance. Each switch reports its state on the moving internal marker.",
+      "Enable live proofing to unlock auto balance. Choose On or Off, or press Space to toggle the focused switch.",
     variants: {
       Monitor: <Settings />,
       Locked: (

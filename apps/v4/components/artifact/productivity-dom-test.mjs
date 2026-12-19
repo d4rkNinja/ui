@@ -17,7 +17,8 @@ globalThis.ResizeObserver = class {
 }
 const { workspaceSpecs } = await import("./workspace-spec.tsx")
 const { productivitySpecs } = await import("./productivity-spec.tsx")
-const specs = { ...workspaceSpecs, ...productivitySpecs }
+const { formSpecs } = await import("./forms-spec.tsx")
+const specs = { ...formSpecs, ...workspaceSpecs, ...productivitySpecs }
 const app = createRoot(document.querySelector("#app"))
 const all = (s) => Array.from(document.querySelectorAll(s))
 function get(s) {
@@ -159,6 +160,34 @@ try {
   assert.equal(results(), 0)
   await button("Clear all")
   assert.equal(results(), 5)
+  await show("Switch")
+  const [lever, dependent] = all('[role="switch"]')
+  assert.deepEqual(
+    all(".am-lever:first-of-type [data-choice]")
+      .slice(0, 2)
+      .map((node) => node.textContent),
+    ["On", "Off"]
+  )
+  lever.getBoundingClientRect = () => ({ left: 0, width: 80 })
+  const tap = (x) =>
+    act(async () =>
+      lever.dispatchEvent(
+        new MouseEvent("click", {
+          clientX: x,
+          detail: 1,
+          bubbles: true,
+          cancelable: true,
+        })
+      )
+    )
+  await tap(20)
+  assert.equal(lever.getAttribute("aria-checked"), "true")
+  await tap(60)
+  assert.equal(dependent.disabled, true)
+  await tap(60)
+  assert.equal(lever.getAttribute("aria-checked"), "false")
+  await act(async () => lever.click())
+  assert.equal(dependent.disabled, false)
   await show("Expandable Screen")
   const card = get(".am-expand-card")
   card.getBoundingClientRect = () => ({
@@ -175,6 +204,17 @@ try {
     get("[role=dialog]").style.getPropertyValue("--screen-origin"),
     /20px .*15px round/
   )
+  const beforeRotation = card.getBoundingClientRect()
+  card.getBoundingClientRect = () => ({ ...beforeRotation, top: 55 })
+  card.style.borderRadius = "0px"
+  await act(async () => {
+    window.dispatchEvent(new Event("resize"))
+    await new Promise((resolve) => window.requestAnimationFrame(resolve))
+  })
+  assert.match(
+    get("[role=dialog]").style.getPropertyValue("--screen-origin"),
+    /55px .*round 0px/
+  )
   assert.ok(get("[role=dialog] input"))
   await act(async () =>
     document.dispatchEvent(
@@ -188,8 +228,10 @@ try {
   await click('[aria-label="Close expanded screen"]')
   await button("Resume draft")
   assert.equal(get("textarea").value, "In progress")
+  await button("Done")
+  assert.equal(all("[role=dialog]").length, 0)
   console.log(
-    "File/folder moves, cycle prevention, folder imports, inbox undo, combined filters, dialog geometry, Escape and draft retention passed."
+    "Switch selection, rotation, file/folder moves, cycle prevention, folder imports, inbox undo, combined filters, dialog geometry, Escape and draft retention passed."
   )
 } finally {
   await act(async () => app.unmount())

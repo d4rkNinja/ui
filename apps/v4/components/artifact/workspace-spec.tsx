@@ -72,6 +72,8 @@ const messages = [
     title: "Sea wall",
     description: "Proof requested",
     time: "11:42",
+    date: "2026-05-12",
+    category: "Review",
     read: false,
   },
   {
@@ -79,6 +81,8 @@ const messages = [
     title: "Breakwater",
     description: "Sent to press",
     time: "10:24",
+    date: "2026-05-11",
+    category: "Production",
     read: true,
   },
 ]
@@ -97,7 +101,29 @@ function Queue({ initial = jobs }: { initial?: typeof jobs }) {
     />
   )
 }
-function Inbox({ initial = messages }: { initial?: WorkspaceNotice[] }) {
+function Inbox({
+  initial = [
+    ...messages,
+    {
+      id: "3",
+      title: "Catalogue",
+      description: "Ava shared a new version",
+      date: "2026-05-09",
+      category: "Sharing",
+      read: false,
+    },
+    {
+      id: "4",
+      title: "North pier",
+      description: "Changes approved",
+      date: "2026-05-08",
+      category: "Review",
+      read: true,
+    },
+  ],
+}: {
+  initial?: WorkspaceNotice[]
+}) {
   const [items, update] = useState(initial)
   return <NotificationCenter items={items} onChange={update} />
 }
@@ -117,13 +143,24 @@ const files = [
       { id: "contact", name: "Contact sheet.pdf", metadata: "3 MB" },
     ],
   },
+  {
+    id: "exports",
+    name: "Exports",
+    children: [{ id: "cover", name: "Cover.pdf", metadata: "2 MB" }],
+  },
   { id: "index", name: "Catalogue.csv", metadata: "8 KB" },
 ]
 function Library({ items = files }: { items?: ExplorerEntry[] }) {
+  const [entries, updateEntries] = useState<ExplorerEntry[]>(items)
   const [file, open] = useState<ExplorerEntry>()
   return (
     <div className="am-stack">
-      <FileExplorer items={items} selected={file?.id} onOpen={open} />
+      <FileExplorer
+        items={entries}
+        onChange={updateEntries}
+        selected={file?.id}
+        onOpen={open}
+      />
       {file && (
         <StatusBar tone="info" status={file.name}>
           <small>{file.metadata}</small>
@@ -179,6 +216,7 @@ function Dashboard({ items = jobs }: { items?: typeof jobs }) {
 }
 
 export function WorkspaceDemo() {
+  const [entries, updateEntries] = useState<ExplorerEntry[]>(files)
   const [current, go] = useState("overview")
   const [items, update] = useState(jobs)
   const [notices, setNotices] = useState<WorkspaceNotice[]>(messages)
@@ -236,7 +274,12 @@ export function WorkspaceDemo() {
       )}
       {current === "board" && queue}
       {current === "files" && (
-        <FileExplorer items={files} selected={file?.id} onOpen={open} />
+        <FileExplorer
+          items={entries}
+          onChange={updateEntries}
+          selected={file?.id}
+          onOpen={open}
+        />
       )}
       {current === "inbox" && (
         <NotificationCenter items={notices} onChange={setNotices} />
@@ -470,7 +513,7 @@ export const workspaceSpecs = {
     { Profile: <Preferences />, Alerts: <Preferences start="alerts" /> }
   ),
   "Notification Center": spec(
-    "Filter unread notices, mark individual or all notices read and dismiss completed items.",
+    "Search notices by category and date. Show unread messages, mark all read or undo a dismissal.",
     { Inbox: <Inbox />, Empty: <Inbox initial={[]} /> }
   ),
   "Command Center": spec(
@@ -490,7 +533,7 @@ export const workspaceSpecs = {
     { Production: <Queue />, Intake: <Queue initial={jobs.slice(0, 1)} /> }
   ),
   "File Explorer": spec(
-    "Navigate nested folders by breadcrumb, search within a folder and inspect file metadata.",
+    "Drag files and folders onto a folder or breadcrumb. Use Move on touch screens. Local additions last for this demo session.",
     { Library: <Library />, Empty: <Library items={[]} /> }
   ),
 } satisfies Record<string, Spec>

@@ -281,6 +281,14 @@ const guidance = {
     "Put shared instructions in help and name the choice set in the legend so each option has context.",
     "Avoid disabling only the first choice for a locked record because the remaining choices would still accept changes.",
   ],
+  "Expandable Screen": [
+    "Use a focusable trigger that forwards its ref and give the screen a descriptive title.",
+    "Keep draft state outside the screen when closing should preserve edits.",
+  ],
+  "Filter Bar": [
+    "Give fields stable IDs and provide ISO calendar dates. Select several options to match any within a field.",
+    "Avoid applying a hidden constraint. Show active values and the number of results.",
+  ],
   "File Explorer": [
     "Track the selected file by its id from onOpen so identical names in separate folders remain distinguishable.",
     "Avoid describing the folder search as a global search because results are scoped to the current location.",
@@ -720,6 +728,12 @@ const categories = {
 }
 /** @type {Record<string, string>} */
 const notes = {
+  "File Explorer":
+    "Offer a Move menu as an alternative to dragging. Verify that descendants are excluded and folder changes are announced.",
+  "Expandable Screen":
+    "Check Escape, focus return, scroll locking and reduced motion with both card and button triggers.",
+  "Filter Bar":
+    "Use named range inputs, expose invalid intervals and announce the filtered result count.",
   "Empty State":
     "Keep focus on the current control when the message changes. Use a specific action that resolves the empty view. Reserve loading indicators for requests still in progress.",
   "Hold To Confirm":

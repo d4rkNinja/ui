@@ -2,7 +2,7 @@
 
 [System guide](../../../../docs/system/README.md) · [Component reference](../../../../docs/system/catalogue.md) · [Brand and typography](../../../../docs/system/brand/README.md)
 
-Browse [156 components](http://localhost:4000/artifact#components), [306 live variants](http://localhost:4000/artifact#proofs), [41 compositions](http://localhost:4000/artifact#compositions) or the [sizing examples](http://localhost:4000/artifact#foundations). Select a caption to open its component page. Ctrl/⌘ K searches the current collection. The [coverage checklist](./COVERAGE.md) links each component to its interactive examples.
+Browse [158 components](http://localhost:4000/artifact#components), [309 live variants](http://localhost:4000/artifact#proofs), [41 compositions](http://localhost:4000/artifact#compositions) or the [sizing examples](http://localhost:4000/artifact#foundations). Select a caption to open its component page. Ctrl/⌘ K searches the current collection. The [coverage checklist](./COVERAGE.md) links each component to its interactive examples.
 
 See the [motion guide](./MOTION.md) for shared presets, interaction decisions and profiling instructions. Try the [live examples](http://localhost:4000/artifact#foundations) with and without reduced motion.
 

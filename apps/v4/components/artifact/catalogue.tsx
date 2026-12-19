@@ -20,12 +20,14 @@ import { layerSpecs } from "./layers-spec"
 import { motion } from "./motion"
 import { plateSpecs } from "./plates-spec"
 import { pressSpecs } from "./press-spec"
+import { productivitySpecs } from "./productivity-spec"
 import { Reference } from "./reference"
 import { scheduleSpecs } from "./schedule-spec"
 import { slug, type Spec } from "./spec"
 import { workspaceSpecs } from "./workspace-spec"
 
 const specs: Record<string, Spec> = {
+  ...productivitySpecs,
   ...pressSpecs,
   ...insightsSpecs,
   ...editionsSpecs,
@@ -45,6 +47,10 @@ const featured: string[] = [
   "Button",
   "Input",
   "Dropdown Menu",
+  "Expandable Screen",
+  "File Explorer",
+  "Filter Bar",
+  "Notification Center",
   "Grouped Table",
   "Tree Table",
   "Data Table",

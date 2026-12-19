@@ -80,10 +80,10 @@ async function route(page, id) {
 async function inspect(page, id, dark) {
   if (id !== "touch") await route(page, id)
   if (id === "proofs") {
-    assert.equal(await page.$$eval(".am-proof", (els) => els.length), 172)
+    assert.equal(await page.$$eval(".am-proof", (els) => els.length), 174)
     assert.equal(
       await page.$$eval("section[data-variant]", (els) => els.length),
-      306
+      309
     )
     for (const width of [260, 340, 480]) {
       const bad = await page.evaluate((w) => {

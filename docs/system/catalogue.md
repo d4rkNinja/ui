@@ -5,6 +5,10 @@ Generated from client examples, server-rendered initial markup, public TypeScrip
 - [Button](#button)
 - [Input](#input)
 - [Dropdown Menu](#dropdown-menu)
+- [Expandable Screen](#expandable-screen)
+- [File Explorer](#file-explorer)
+- [Filter Bar](#filter-bar)
+- [Notification Center](#notification-center)
 - [Grouped Table](#grouped-table)
 - [Tree Table](#tree-table)
 - [Data Table](#data-table)
@@ -82,7 +86,6 @@ Generated from client examples, server-rendered initial markup, public TypeScrip
 - [Empty](#empty)
 - [Expandable Search](#expandable-search)
 - [Field](#field)
-- [File Explorer](#file-explorer)
 - [File Upload](#file-upload)
 - [Filter Builder](#filter-builder)
 - [Floating Action Toolbar](#floating-action-toolbar)
@@ -114,7 +117,6 @@ Generated from client examples, server-rendered initial markup, public TypeScrip
 - [Multi Step Form](#multi-step-form)
 - [Native Select](#native-select)
 - [Navigation Menu](#navigation-menu)
-- [Notification Center](#notification-center)
 - [Number Input](#number-input)
 - [Order Summary](#order-summary)
 - [Pagination](#pagination)
@@ -435,7 +437,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`, `(max-width:320px)`, `(pointer: coarse)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(hover: hover) and (pointer: fine)`, `(max-width:320px)`, `(pointer: coarse)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -665,6 +667,871 @@ Motion · Related transition and animation variables include --arrival, --ease-e
 
 Style sources · advanced-data.css, advanced-forms.css, base.css, catalogue.css, collection-motion.css, control-motion.css, documents.css, forms.css, insights.css, interactions.css, layers.css, motion.css, navigation-motion.css, press.css, print.css, responsive.css, showcase.css, studio.css, surface-motion.css, workspace.css
 
+# Expandable Screen
+
+## Description
+
+Expand a card or button into a full-screen workspace. Close with Escape or the minimize control. The notebook preserves a draft between openings.
+
+## Examples
+
+[Live example](http://localhost:4000/artifact#expandable-screen)
+
+~~~tsx
+"use client"
+
+import "./artifact/artifact.css"
+
+import { useState } from "react"
+
+import { Expand, Files } from "lucide-react"
+
+import { Button } from "./artifact/controls"
+
+import { ExpandableScreen } from "./artifact/expandable-screen"
+
+import {
+  emptyFilters,
+  FilterBar,
+  filterItems,
+  type FilterField,
+} from "./artifact/filter-bar"
+
+const projects = [
+  {
+    name: "North pier",
+    stage: "Proof",
+    owner: "Ava",
+    date: "2026-05-08",
+    copies: 120,
+    rush: true,
+  },
+  {
+    name: "Sea wall",
+    stage: "Ready",
+    owner: "Noa",
+    date: "2026-05-12",
+    copies: 400,
+    rush: false,
+  },
+  {
+    name: "Breakwater",
+    stage: "Draft",
+    owner: "Ali",
+    date: "2026-05-17",
+    copies: 75,
+    rush: true,
+  },
+  {
+    name: "Harbour lights",
+    stage: "Proof",
+    owner: "Noa",
+    date: "2026-06-01",
+    copies: 250,
+    rush: false,
+  },
+  {
+    name: "North atlas",
+    stage: "Ready",
+    owner: "Ava",
+    date: "2026-06-03",
+    copies: 40,
+    rush: false,
+  },
+]
+
+type Job = (typeof projects)[number]
+
+const fields: FilterField<Job>[] = [
+  { id: "date", label: "Due date", type: "date", value: (j) => j.date },
+  {
+    id: "stage",
+    label: "Stage",
+    type: "multi",
+    options: ["Draft", "Proof", "Ready"],
+    value: (j) => j.stage,
+  },
+  {
+    id: "owner",
+    label: "Owner",
+    type: "select",
+    options: ["Ava", "Noa", "Ali"],
+    value: (j) => j.owner,
+  },
+  { id: "copies", label: "Copies", type: "number", value: (j) => j.copies },
+  { id: "rush", label: "Rush order", type: "boolean", value: (j) => j.rush },
+  { id: "name", label: "Title", type: "text", value: (j) => j.name },
+  {
+    id: "batch",
+    label: "Batch size",
+    type: "custom",
+    render: ([size], set) => (
+      <div className="am-data-line">
+        {["Short run", "Large run"].map((v) => (
+          <Button
+            key={v}
+            size="small"
+            kind="quiet"
+            aria-pressed={size === v}
+            onClick={() => set(size === v ? [] : [v])}
+          >
+            {v}
+          </Button>
+        ))}
+      </div>
+    ),
+    matches: (j, [size]) =>
+      size === "Short run" ? j.copies < 100 : j.copies >= 100,
+    describe: ([size]) => (size === "Short run" ? "Under 100" : "100 or more"),
+  },
+]
+
+function Register() {
+  const [value, set] = useState(emptyFilters)
+  const shown = filterItems(projects, fields, value, (j) =>
+    [j.name, j.stage, j.owner, j.date].join(" ")
+  )
+  return (
+    <div className="am-stack">
+      <FilterBar
+        label="Search projects"
+        fields={fields}
+        value={value}
+        onChange={set}
+        count={shown.length}
+      />
+      <ul className="am-project-list">
+        {shown.map((j) => (
+          <li key={j.name}>
+            <div>
+              <strong>{j.name}</strong>
+              <small>
+                {j.owner} · {j.stage}
+                {j.rush ? " · Rush" : ""}
+              </small>
+            </div>
+            <div>
+              <time dateTime={j.date}>{j.date}</time>
+              <small>{j.copies} copies</small>
+            </div>
+          </li>
+        ))}
+      </ul>
+      {!shown.length && <p>No projects match. Try removing a filter.</p>}
+    </div>
+  )
+}
+
+function ProjectScreen() {
+  return (
+    <ExpandableScreen
+      title="Production schedule"
+      trigger={
+        <button type="button" className="am-expand-card">
+          <Files />
+          <span>
+            <small>Studio · May – June</small>
+            <strong>Production schedule</strong>
+            <small>{projects.length} active projects</small>
+          </span>
+          <Expand />
+        </button>
+      }
+    >
+      <Register />
+    </ExpandableScreen>
+  )
+}
+
+export default function Example() {
+  return (
+    <div className="am">
+      <ProjectScreen />
+    </div>
+  )
+}
+~~~
+
+### Example files
+
+See [usage.ts](../../apps/v4/components/artifact/usage.ts) under “Expandable Screen” and the [catalogue](../../apps/v4/components/artifact/catalogue.tsx).
+
+## Variants
+
+Schedule card · Draft button
+
+## States
+
+Initial attributes by example, including nested controls
+
+- **Schedule card** · haspopup=dialog, expanded=false
+- **Draft button** · haspopup=dialog, expanded=false
+
+Related selectors include `[data-layout="compact"]`, `:hover`, `[data-state="on"]`, `[aria-pressed="true"]`, `:active`, `:focus-visible`, `[aria-busy="true"]`, `[data-layout="vertical"]`, `[data-open="false"]`, `:disabled`, `[data-state="open"]`, `[data-state="closed"]`.
+
+## Props
+
+**Button** · [controls.tsx](../../apps/v4/components/artifact/controls.tsx)
+
+~~~tsx
+{
+  kind = "solid",
+  size,
+  busy,
+  children,
+  className = "",
+  ...props
+}: ComponentProps<"button"> & {
+  kind?: "solid" | "quiet" | "danger" | "icon" | "text"
+  size?: ControlSize
+  busy?: boolean
+}
+~~~
+
+**ExpandableScreen** · [expandable-screen.tsx](../../apps/v4/components/artifact/expandable-screen.tsx)
+
+~~~tsx
+{
+  trigger,
+  title,
+  children,
+  open,
+  onOpenChange,
+}: {
+  trigger: ReactElement
+  title: string
+  children: ReactNode
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
+}
+~~~
+
+**FilterBar** · [filter-bar.tsx](../../apps/v4/components/artifact/filter-bar.tsx)
+
+~~~tsx
+{
+  fields,
+  value,
+  onChange,
+  label = "Search",
+  count,
+}: {
+  fields: readonly FilterField<T>[]
+  value: FilterState
+  onChange: (next: FilterState) => void
+  label?: string
+  count?: number
+}
+~~~
+
+## Usage
+
+### When to use
+
+Use a focusable trigger that forwards its ref and give the screen a descriptive title.
+
+### When not to use
+
+Keep draft state outside the screen when closing should preserve edits.
+
+### Rules
+
+Overlays · Use the public configuration above and keep callbacks in the owning view.
+
+### Content
+
+Adapt the example labels and values to the task.
+
+### Anti-slop
+
+Use the shared theme and density. Avoid per-instance decorative borders.
+
+### Limits
+
+Related conditions include `(hover: hover) and (pointer: fine)`, `am-tools (max-width:36em)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+
+## Accessibility
+
+Check Escape, focus return, scroll locking and reduced motion with both card and button triggers.
+
+## Tokens
+
+--card-pad, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-pad, --control-radius, --control-small, --ease-enter, --ease-exit, --ease-fade, --ease-move, --edge-time, --exit-time, --fast, --feedback, --font-heading, --form-width, --gap-fields, --gap-group, --gap-related, --gap-section, --hairline, --hover, --ink, --ink-motion, --ink-time, --inset-nested, --layer-local, --layer-panel, --layer-veil, --leading-body, --leading-tight, --menu, --motion, --motion-strength, --on-primary, --pad-y, --panel-time, --paper, --popup-width, --presence-buffer, --press, --pressed, --primary, --red, --rose, --rule, --screen-fill, --screen-origin, --scrim, --secondary, --selected, --sheet-radius, --shift, --space-1, --space-2, --stock, --text-small, --text-title, --tracking-body, --tracking-tight, --weight-bold, --weight-medium
+
+Motion · Related transition and animation variables include --ease-enter, --ease-exit, --ease-fade, --ease-move, --edge-time, --exit-time, --fast, --feedback, --ink-motion, --ink-time, --menu, --motion, --panel-time, --presence-buffer, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
+
+## Related
+
+Style sources · advanced-data.css, advanced-forms.css, base.css, catalogue.css, collection-motion.css, control-motion.css, documents.css, forms.css, insights.css, interactions.css, layers.css, navigation-motion.css, print.css, showcase.css, studio.css, workspace.css
+
+# File Explorer
+
+## Description
+
+Drag files and folders onto a folder or breadcrumb. Use Move on touch screens. Local additions last for this demo session.
+
+## Examples
+
+[Live example](http://localhost:4000/artifact#file-explorer)
+
+~~~tsx
+"use client"
+
+import "./artifact/artifact.css"
+
+import { useState } from "react"
+
+import {
+  FileExplorer,
+  StatusBar,
+  type ExplorerEntry,
+} from "./artifact/workspace"
+
+const files = [
+  {
+    id: "artwork",
+    name: "Plates",
+    children: [
+      {
+        id: "originals",
+        name: "Originals",
+        children: [
+          { id: "original", name: "North pier.tif", metadata: "22 MB" },
+        ],
+      },
+      { id: "contact", name: "Contact sheet.pdf", metadata: "3 MB" },
+    ],
+  },
+  {
+    id: "exports",
+    name: "Exports",
+    children: [{ id: "cover", name: "Cover.pdf", metadata: "2 MB" }],
+  },
+  { id: "index", name: "Catalogue.csv", metadata: "8 KB" },
+]
+
+function Library({ items = files }: { items?: ExplorerEntry[] }) {
+  const [entries, updateEntries] = useState<ExplorerEntry[]>(items)
+  const [file, open] = useState<ExplorerEntry>()
+  return (
+    <div className="am-stack">
+      <FileExplorer
+        items={entries}
+        onChange={updateEntries}
+        selected={file?.id}
+        onOpen={open}
+      />
+      {file && (
+        <StatusBar tone="info" status={file.name}>
+          <small>{file.metadata}</small>
+        </StatusBar>
+      )}
+    </div>
+  )
+}
+
+export default function Example() {
+  return (
+    <div className="am">
+      <Library />
+    </div>
+  )
+}
+~~~
+
+### Example files
+
+See [usage.ts](../../apps/v4/components/artifact/usage.ts) under “File Explorer” and the [catalogue](../../apps/v4/components/artifact/catalogue.tsx).
+
+## Variants
+
+Library · Empty
+
+## States
+
+Initial attributes by example, including nested controls
+
+- **Library** · expanded=true, expanded=false, multiple, current=location, current=false, disabled
+- **Empty** · expanded=true, expanded=false, multiple, current=location, disabled
+
+Related selectors include `[data-layout="compact"]`, `:hover`, `[data-type="password"]`, `[data-state="on"]`, `[aria-pressed="true"]`, `:active`, `:focus-visible`, `[aria-busy="true"]`, `[data-layout="vertical"]`, `[data-error="true"]`, `[data-open="false"]`, `:disabled`, `[data-tone="warning"]`, `[data-tone="info"]`, `[data-tone="error"]`, `[aria-current="location"]`, `[aria-expanded="true"]`, `[aria-current="true"]`.
+
+## Props
+
+**FileExplorer** · [workspace.tsx](../../apps/v4/components/artifact/workspace.tsx)
+
+~~~tsx
+{
+  items,
+  label = "Files",
+  onOpen,
+  selected,
+  onChange,
+}: {
+  items: readonly ExplorerEntry[]
+  label?: string
+  onOpen: (file: ExplorerEntry) => void
+  selected?: string
+  onChange?: (items: ExplorerEntry[]) => void
+}
+~~~
+
+**StatusBar** · [workspace.tsx](../../apps/v4/components/artifact/workspace.tsx)
+
+~~~tsx
+{
+  status,
+  tone = "success",
+  children,
+}: {
+  status: string
+  tone?: "success" | "warning" | "error" | "info"
+  children?: ReactNode
+}
+~~~
+
+## Usage
+
+### When to use
+
+Track the selected file by its id from onOpen so identical names in separate folders remain distinguishable.
+
+### When not to use
+
+Avoid describing the folder search as a global search because results are scoped to the current location.
+
+### Rules
+
+Navigation · Use the public configuration above and keep callbacks in the owning view.
+
+### Content
+
+Adapt the example labels and values to the task.
+
+### Anti-slop
+
+Use the shared theme and density. Avoid per-instance decorative borders.
+
+### Limits
+
+Related conditions include `(hover: hover) and (pointer: fine)`, `(max-width:320px)`, `(pointer: coarse)`, `(max-width: 700px)`, `am-tools (max-width:36em)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+
+## Accessibility
+
+Offer a Move menu as an alternative to dragging. Verify that descendants are excluded and folder changes are announced.
+
+## Tokens
+
+--accent, --arrival, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --control-small, --ease-enter, --ease-fade, --ease-move, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --fog, --font-sans, --gap-fields, --gap-label, --gap-related, --gray, --hairline, --hover, --info, --ink, --ink-motion, --ink-time, --inset-nested, --layer-local, --leading-body, --line, --menu, --motion, --motion-strength, --nav-height, --on-accent, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rose, --rule, --secondary, --selected, --sheet-radius, --shift, --space-1, --space-2, --space-3, --space-6, --stock, --success, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --tree-indent, --unit, --warning, --weight-medium
+
+Motion · Related transition and animation variables include --arrival, --control-pad, --ease-enter, --ease-fade, --ease-move, --fast, --feedback, --float-time, --ink-motion, --ink-time, --menu, --motion, --press, --space-1. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
+
+## Related
+
+Style sources · advanced-data.css, advanced-forms.css, base.css, catalogue.css, collection-motion.css, control-motion.css, documents.css, editions.css, forms.css, insights.css, interactions.css, layers.css, navigation-motion.css, press.css, print.css, responsive.css, showcase.css, studio.css, workspace.css
+
+# Filter Bar
+
+## Description
+
+Search projects and combine inclusive date and number ranges, multiple stages, owner, text, yes or no and custom batch sizes. Edit or remove applied filters.
+
+## Examples
+
+[Live example](http://localhost:4000/artifact#filter-bar)
+
+~~~tsx
+"use client"
+
+import "./artifact/artifact.css"
+
+import { useState } from "react"
+
+import { Button } from "./artifact/controls"
+
+import {
+  emptyFilters,
+  FilterBar,
+  filterItems,
+  type FilterField,
+} from "./artifact/filter-bar"
+
+const projects = [
+  {
+    name: "North pier",
+    stage: "Proof",
+    owner: "Ava",
+    date: "2026-05-08",
+    copies: 120,
+    rush: true,
+  },
+  {
+    name: "Sea wall",
+    stage: "Ready",
+    owner: "Noa",
+    date: "2026-05-12",
+    copies: 400,
+    rush: false,
+  },
+  {
+    name: "Breakwater",
+    stage: "Draft",
+    owner: "Ali",
+    date: "2026-05-17",
+    copies: 75,
+    rush: true,
+  },
+  {
+    name: "Harbour lights",
+    stage: "Proof",
+    owner: "Noa",
+    date: "2026-06-01",
+    copies: 250,
+    rush: false,
+  },
+  {
+    name: "North atlas",
+    stage: "Ready",
+    owner: "Ava",
+    date: "2026-06-03",
+    copies: 40,
+    rush: false,
+  },
+]
+
+type Job = (typeof projects)[number]
+
+const fields: FilterField<Job>[] = [
+  { id: "date", label: "Due date", type: "date", value: (j) => j.date },
+  {
+    id: "stage",
+    label: "Stage",
+    type: "multi",
+    options: ["Draft", "Proof", "Ready"],
+    value: (j) => j.stage,
+  },
+  {
+    id: "owner",
+    label: "Owner",
+    type: "select",
+    options: ["Ava", "Noa", "Ali"],
+    value: (j) => j.owner,
+  },
+  { id: "copies", label: "Copies", type: "number", value: (j) => j.copies },
+  { id: "rush", label: "Rush order", type: "boolean", value: (j) => j.rush },
+  { id: "name", label: "Title", type: "text", value: (j) => j.name },
+  {
+    id: "batch",
+    label: "Batch size",
+    type: "custom",
+    render: ([size], set) => (
+      <div className="am-data-line">
+        {["Short run", "Large run"].map((v) => (
+          <Button
+            key={v}
+            size="small"
+            kind="quiet"
+            aria-pressed={size === v}
+            onClick={() => set(size === v ? [] : [v])}
+          >
+            {v}
+          </Button>
+        ))}
+      </div>
+    ),
+    matches: (j, [size]) =>
+      size === "Short run" ? j.copies < 100 : j.copies >= 100,
+    describe: ([size]) => (size === "Short run" ? "Under 100" : "100 or more"),
+  },
+]
+
+function Register() {
+  const [value, set] = useState(emptyFilters)
+  const shown = filterItems(projects, fields, value, (j) =>
+    [j.name, j.stage, j.owner, j.date].join(" ")
+  )
+  return (
+    <div className="am-stack">
+      <FilterBar
+        label="Search projects"
+        fields={fields}
+        value={value}
+        onChange={set}
+        count={shown.length}
+      />
+      <ul className="am-project-list">
+        {shown.map((j) => (
+          <li key={j.name}>
+            <div>
+              <strong>{j.name}</strong>
+              <small>
+                {j.owner} · {j.stage}
+                {j.rush ? " · Rush" : ""}
+              </small>
+            </div>
+            <div>
+              <time dateTime={j.date}>{j.date}</time>
+              <small>{j.copies} copies</small>
+            </div>
+          </li>
+        ))}
+      </ul>
+      {!shown.length && <p>No projects match. Try removing a filter.</p>}
+    </div>
+  )
+}
+
+export default function Example() {
+  return (
+    <div className="am">
+      <Register />
+    </div>
+  )
+}
+~~~
+
+### Example files
+
+See [usage.ts](../../apps/v4/components/artifact/usage.ts) under “Filter Bar” and the [catalogue](../../apps/v4/components/artifact/catalogue.tsx).
+
+## Variants
+
+Production search
+
+## States
+
+Initial attributes by example, including nested controls
+
+- **Production search** · expanded=false
+
+Related selectors include `[data-layout="compact"]`, `:hover`, `[data-type="password"]`, `[data-state="on"]`, `[aria-pressed="true"]`, `:active`, `:focus-visible`, `[aria-busy="true"]`, `[data-layout="vertical"]`, `[data-error="true"]`, `[data-open="false"]`, `:disabled`.
+
+## Props
+
+**Button** · [controls.tsx](../../apps/v4/components/artifact/controls.tsx)
+
+~~~tsx
+{
+  kind = "solid",
+  size,
+  busy,
+  children,
+  className = "",
+  ...props
+}: ComponentProps<"button"> & {
+  kind?: "solid" | "quiet" | "danger" | "icon" | "text"
+  size?: ControlSize
+  busy?: boolean
+}
+~~~
+
+**FilterBar** · [filter-bar.tsx](../../apps/v4/components/artifact/filter-bar.tsx)
+
+~~~tsx
+{
+  fields,
+  value,
+  onChange,
+  label = "Search",
+  count,
+}: {
+  fields: readonly FilterField<T>[]
+  value: FilterState
+  onChange: (next: FilterState) => void
+  label?: string
+  count?: number
+}
+~~~
+
+## Usage
+
+### When to use
+
+Give fields stable IDs and provide ISO calendar dates. Select several options to match any within a field.
+
+### When not to use
+
+Avoid applying a hidden constraint. Show active values and the number of results.
+
+### Rules
+
+Forms · Use the public configuration above and keep callbacks in the owning view.
+
+### Content
+
+Adapt the example labels and values to the task.
+
+### Anti-slop
+
+Use the shared theme and density. Avoid per-instance decorative borders.
+
+### Limits
+
+Related conditions include `(hover: hover) and (pointer: fine)`, `(max-width:320px)`, `(pointer: coarse)`, `am-tools (max-width:36em)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+
+## Accessibility
+
+Use named range inputs, expose invalid intervals and announce the filtered result count.
+
+## Tokens
+
+--arrival, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --control-small, --ease-enter, --ease-fade, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --fog, --font-sans, --gap-fields, --gap-label, --gap-related, --gray, --hairline, --hover, --ink, --ink-motion, --ink-time, --inset-nested, --layer-local, --leading-body, --line, --menu, --motion, --motion-strength, --numeric, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rose, --rule, --secondary, --selected, --sheet-radius, --shift, --space-1, --space-2, --space-3, --space-6, --stock, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-medium
+
+Motion · Related transition and animation variables include --arrival, --ease-enter, --ease-fade, --fast, --feedback, --float-time, --ink-motion, --ink-time, --menu, --motion, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
+
+## Related
+
+Style sources · advanced-data.css, advanced-forms.css, base.css, catalogue.css, collection-motion.css, control-motion.css, documents.css, editions.css, forms.css, insights.css, interactions.css, layers.css, navigation-motion.css, press.css, print.css, responsive.css, showcase.css, studio.css, workspace.css
+
+# Notification Center
+
+## Description
+
+Search notices by category and date. Show unread messages, mark all read or undo a dismissal.
+
+## Examples
+
+[Live example](http://localhost:4000/artifact#notification-center)
+
+~~~tsx
+"use client"
+
+import "./artifact/artifact.css"
+
+import { useState } from "react"
+
+import { NotificationCenter, type WorkspaceNotice } from "./artifact/workspace"
+
+const messages = [
+  {
+    id: "1",
+    title: "Sea wall",
+    description: "Proof requested",
+    time: "11:42",
+    date: "2026-05-12",
+    category: "Review",
+    read: false,
+  },
+  {
+    id: "2",
+    title: "Breakwater",
+    description: "Sent to press",
+    time: "10:24",
+    date: "2026-05-11",
+    category: "Production",
+    read: true,
+  },
+]
+
+function Inbox({
+  initial = [
+    ...messages,
+    {
+      id: "3",
+      title: "Catalogue",
+      description: "Ava shared a new version",
+      date: "2026-05-09",
+      category: "Sharing",
+      read: false,
+    },
+    {
+      id: "4",
+      title: "North pier",
+      description: "Changes approved",
+      date: "2026-05-08",
+      category: "Review",
+      read: true,
+    },
+  ],
+}: {
+  initial?: WorkspaceNotice[]
+}) {
+  const [items, update] = useState(initial)
+  return <NotificationCenter items={items} onChange={update} />
+}
+
+export default function Example() {
+  return (
+    <div className="am">
+      <Inbox />
+    </div>
+  )
+}
+~~~
+
+### Example files
+
+See [usage.ts](../../apps/v4/components/artifact/usage.ts) under “Notification Center” and the [catalogue](../../apps/v4/components/artifact/catalogue.tsx).
+
+## Variants
+
+Inbox · Empty
+
+## States
+
+Initial attributes by example, including nested controls
+
+- **Inbox** · pressed=false, expanded=false, pressed=true
+- **Empty** · pressed=false, disabled
+
+Related selectors include `[data-layout="compact"]`, `:hover`, `[data-type="password"]`, `[data-state="on"]`, `[aria-pressed="true"]`, `:active`, `:focus-visible`, `[aria-busy="true"]`, `[data-layout="vertical"]`, `[data-error="true"]`, `[data-open="false"]`, `:disabled`, `[data-read]`, `[data-read="true"]`, `[data-read="false"]`.
+
+## Props
+
+**NotificationCenter** · [workspace.tsx](../../apps/v4/components/artifact/workspace.tsx)
+
+~~~tsx
+{
+  items,
+  onChange,
+  label = "Inbox",
+}: {
+  items: readonly WorkspaceNotice[]
+  onChange: (items: WorkspaceNotice[]) => void
+  label?: string
+}
+~~~
+
+## Usage
+
+### When to use
+
+Save the updated collection from onChange so read and dismissed notices stay consistent across filters.
+
+### When not to use
+
+Avoid replacing the source list with the unread subset because doing so would discard read history.
+
+### Rules
+
+Navigation · Use the public configuration above and keep callbacks in the owning view.
+
+### Content
+
+Adapt the example labels and values to the task.
+
+### Anti-slop
+
+Use the shared theme and density. Avoid per-instance decorative borders.
+
+### Limits
+
+Related conditions include `(hover: hover) and (pointer: fine)`, `(max-width:320px)`, `(pointer: coarse)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+
+## Accessibility
+
+Give each navigation landmark a distinct name. Mark the current destination and keep focus visible when layouts collapse.
+
+## Tokens
+
+--arrival, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --control-small, --coral, --disabled, --ease, --ease-enter, --ease-fade, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --fog, --font-sans, --gap-fields, --gap-label, --gap-related, --gray, --hairline, --hover, --ink, --ink-motion, --ink-time, --inset-nested, --layer-local, --leading-body, --line, --menu, --motion, --motion-strength, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --quiet, --red, --rose, --rule, --secondary, --selected, --sheet-radius, --shift, --space-1, --space-2, --space-3, --space-6, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-medium
+
+Motion · Related transition and animation variables include --arrival, --ease, --ease-enter, --ease-fade, --fast, --feedback, --float-time, --ink-motion, --ink-time, --menu, --motion, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
+
+## Related
+
+Style sources · advanced-data.css, advanced-forms.css, base.css, catalogue.css, collection-motion.css, control-motion.css, documents.css, editions.css, forms.css, insights.css, interactions.css, layers.css, navigation-motion.css, press.css, print.css, responsive.css, showcase.css, studio.css, workspace.css
+
 # Grouped Table
 
 ## Description
@@ -851,7 +1718,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: fine)`, `(pointer: coarse)`, `(max-width:320px)`, `filters (max-width: 65rem)`, `am-lane (min-width:12rem) and (max-width:16rem)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: fine)`, `(pointer: coarse)`, `(max-width:320px)`, `filters (max-width: 65rem)`, `am-lane (min-width:12rem) and (max-width:16rem)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -859,7 +1726,7 @@ Name each group and expose its expanded state. Check that selection survives a c
 
 ## Tokens
 
---acid, --arrival, --card-pad, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --coral, --disabled, --ease, --ease-enter, --ease-exit, --ease-fade, --ease-move, --enter-scale, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --fog, --font-sans, --gap-fields, --gap-label, --gap-related, --gray, --hairline, --hidden, --hover, --icon, --icon-small, --indicator, --ink, --ink-motion, --ink-time, --layer-local, --leading-body, --line, --mark-large, --mark-medium, --menu, --menu-shadow, --mono, --motion, --motion-strength, --numeric, --on-primary, --pad-y, --paper, --popup-width, --press, --pressed, --primary, --red, --rest, --rose, --rule, --secondary, --selected, --sheet-radius, --shift, --space-1, --space-2, --space-3, --space-4, --space-6, --stock, --success, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --tree-indent, --unit, --weight-bold, --weight-medium
+--acid, --arrival, --card-pad, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --control-small, --coral, --disabled, --ease, --ease-enter, --ease-exit, --ease-fade, --ease-move, --enter-scale, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --fog, --font-sans, --gap-fields, --gap-label, --gap-related, --gray, --hairline, --hidden, --hover, --icon, --icon-small, --indicator, --ink, --ink-motion, --ink-time, --layer-local, --leading-body, --line, --mark-large, --mark-medium, --menu, --menu-shadow, --mono, --motion, --motion-strength, --numeric, --on-primary, --pad-y, --paper, --popup-width, --press, --pressed, --primary, --red, --rest, --rose, --rule, --secondary, --selected, --sheet-radius, --shift, --space-1, --space-2, --space-3, --space-4, --space-6, --stock, --success, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --tree-indent, --unit, --weight-bold, --weight-medium
 
 Motion · Related transition and animation variables include --arrival, --ease, --ease-enter, --ease-exit, --ease-fade, --ease-move, --fast, --feedback, --float-time, --ink-motion, --ink-time, --menu, --motion, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -1141,7 +2008,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: fine)`, `(pointer: coarse)`, `(max-width:320px)`, `am-lane (min-width:12rem) and (max-width:16rem)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: fine)`, `(pointer: coarse)`, `(max-width:320px)`, `am-lane (min-width:12rem) and (max-width:16rem)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -1149,7 +2016,7 @@ Name each expansion control, expose aria-expanded and retain the parent in filte
 
 ## Tokens
 
---acid, --arrival, --card-pad, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --coral, --disabled, --ease, --ease-enter, --ease-exit, --ease-fade, --ease-move, --enter-scale, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --fog, --font-sans, --gap-fields, --gap-group, --gap-label, --gap-related, --gray, --hairline, --hidden, --hover, --icon, --icon-small, --indicator, --ink, --ink-motion, --ink-time, --layer-local, --leading-body, --line, --mark-large, --mark-medium, --menu, --menu-shadow, --mono, --motion, --motion-strength, --numeric, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rest, --rose, --rule, --secondary, --selected, --sheet-radius, --shift, --space-1, --space-2, --space-3, --space-4, --space-6, --stock, --success, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --tree-indent, --unit, --weight-bold, --weight-medium
+--acid, --arrival, --card-pad, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --control-small, --coral, --disabled, --ease, --ease-enter, --ease-exit, --ease-fade, --ease-move, --enter-scale, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --fog, --font-sans, --gap-fields, --gap-group, --gap-label, --gap-related, --gray, --hairline, --hidden, --hover, --icon, --icon-small, --indicator, --ink, --ink-motion, --ink-time, --layer-local, --leading-body, --line, --mark-large, --mark-medium, --menu, --menu-shadow, --mono, --motion, --motion-strength, --numeric, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rest, --rose, --rule, --secondary, --selected, --sheet-radius, --shift, --space-1, --space-2, --space-3, --space-4, --space-6, --stock, --success, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --tree-indent, --unit, --weight-bold, --weight-medium
 
 Motion · Related transition and animation variables include --arrival, --ease, --ease-enter, --ease-exit, --ease-fade, --ease-move, --fast, --feedback, --float-time, --ink-motion, --ink-time, --menu, --motion, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -1433,7 +2300,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: fine)`, `(pointer: coarse)`, `(max-width:320px)`, `am-lane (min-width:12rem) and (max-width:16rem)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: fine)`, `(pointer: coarse)`, `(max-width:320px)`, `am-lane (min-width:12rem) and (max-width:16rem)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -1441,7 +2308,7 @@ Use stable row IDs and mark a primary column. Check sort announcements and resiz
 
 ## Tokens
 
---acid, --arrival, --card-pad, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --coral, --disabled, --ease, --ease-enter, --ease-exit, --ease-fade, --ease-move, --enter-scale, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --fog, --font-sans, --gap-fields, --gap-group, --gap-label, --gap-related, --gray, --hairline, --hidden, --hover, --icon, --icon-small, --indicator, --ink, --ink-motion, --ink-time, --layer-local, --leading-body, --line, --mark-large, --mark-medium, --menu, --menu-shadow, --mono, --motion, --motion-strength, --numeric, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rest, --rose, --rule, --secondary, --selected, --sheet-radius, --shift, --space-1, --space-2, --space-3, --space-4, --space-6, --stock, --success, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --tree-indent, --unit, --weight-bold, --weight-medium
+--acid, --arrival, --card-pad, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --control-small, --coral, --disabled, --ease, --ease-enter, --ease-exit, --ease-fade, --ease-move, --enter-scale, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --fog, --font-sans, --gap-fields, --gap-group, --gap-label, --gap-related, --gray, --hairline, --hidden, --hover, --icon, --icon-small, --indicator, --ink, --ink-motion, --ink-time, --layer-local, --leading-body, --line, --mark-large, --mark-medium, --menu, --menu-shadow, --mono, --motion, --motion-strength, --numeric, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rest, --rose, --rule, --secondary, --selected, --sheet-radius, --shift, --space-1, --space-2, --space-3, --space-4, --space-6, --stock, --success, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --tree-indent, --unit, --weight-bold, --weight-medium
 
 Motion · Related transition and animation variables include --arrival, --ease, --ease-enter, --ease-exit, --ease-fade, --ease-move, --fast, --feedback, --float-time, --ink-motion, --ink-time, --menu, --motion, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -1552,7 +2419,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: coarse)`, `(max-width:320px)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: coarse)`, `(max-width:320px)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -1560,7 +2427,7 @@ Verify mixed checkboxes, branch expansion with Space and selection after clearin
 
 ## Tokens
 
---acid, --arrival, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --coral, --ease-enter, --ease-exit, --ease-fade, --ease-move, --enter-scale, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --font-sans, --gap-fields, --gap-label, --gap-related, --gray, --hairline, --hidden, --hover, --icon-small, --indicator, --ink, --ink-motion, --ink-time, --layer-local, --leading-body, --line, --mark-large, --menu, --motion, --motion-strength, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rest, --rose, --rule, --secondary, --selected, --sheet-radius, --shift, --space-1, --space-2, --space-3, --space-6, --stock, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --tree-indent, --unit, --weight-medium
+--acid, --arrival, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --control-small, --coral, --ease-enter, --ease-exit, --ease-fade, --ease-move, --enter-scale, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --font-sans, --gap-fields, --gap-label, --gap-related, --gray, --hairline, --hidden, --hover, --icon-small, --indicator, --ink, --ink-motion, --ink-time, --layer-local, --leading-body, --line, --mark-large, --menu, --motion, --motion-strength, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rest, --rose, --rule, --secondary, --selected, --sheet-radius, --shift, --space-1, --space-2, --space-3, --space-6, --stock, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --tree-indent, --unit, --weight-medium
 
 Motion · Related transition and animation variables include --arrival, --ease-enter, --ease-exit, --ease-fade, --ease-move, --fast, --feedback, --float-time, --ink-motion, --ink-time, --menu, --motion, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -1706,7 +2573,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(hover: hover) and (pointer: fine)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -1714,7 +2581,7 @@ Keep the active topic pressed and give each reading action a unique accessible n
 
 ## Tokens
 
---accent, --card-pad, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-pad, --control-radius, --ease-enter, --ease-fade, --ease-move, --fast, --feedback, --fog, --font-heading, --gap-fields, --gap-related, --gray, --hairline, --handle-press, --hover, --ink, --ink-motion, --ink-time, --layer-local, --leading-body, --menu, --motion, --motion-strength, --on-accent, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rose, --rule, --secondary, --selected, --sheet-radius, --shift, --space-1, --space-2, --stock, --text-masthead, --text-title, --tracking-body, --tracking-display, --weight-bold, --weight-medium
+--accent, --card-pad, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-pad, --control-radius, --control-small, --ease-enter, --ease-fade, --ease-move, --fast, --feedback, --fog, --font-heading, --gap-fields, --gap-related, --gray, --hairline, --handle-press, --hover, --ink, --ink-motion, --ink-time, --layer-local, --leading-body, --menu, --motion, --motion-strength, --on-accent, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rose, --rule, --secondary, --selected, --sheet-radius, --shift, --space-1, --space-2, --stock, --text-masthead, --text-title, --tracking-body, --tracking-display, --weight-bold, --weight-medium
 
 Motion · Related transition and animation variables include --ease-enter, --ease-fade, --ease-move, --fast, --feedback, --ink-motion, --ink-time, --menu, --motion, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -4050,6 +4917,8 @@ const messages = [
     title: "Sea wall",
     description: "Proof requested",
     time: "11:42",
+    date: "2026-05-12",
+    category: "Review",
     read: false,
   },
   {
@@ -4057,6 +4926,8 @@ const messages = [
     title: "Breakwater",
     description: "Sent to press",
     time: "10:24",
+    date: "2026-05-11",
+    category: "Production",
     read: true,
   },
 ]
@@ -4075,6 +4946,11 @@ const files = [
       },
       { id: "contact", name: "Contact sheet.pdf", metadata: "3 MB" },
     ],
+  },
+  {
+    id: "exports",
+    name: "Exports",
+    children: [{ id: "cover", name: "Cover.pdf", metadata: "2 MB" }],
   },
   { id: "index", name: "Catalogue.csv", metadata: "8 KB" },
 ]
@@ -4126,6 +5002,7 @@ function Dashboard({ items = jobs }: { items?: typeof jobs }) {
 }
 
 function WorkspaceDemo() {
+  const [entries, updateEntries] = useState<ExplorerEntry[]>(files)
   const [current, go] = useState("overview")
   const [items, update] = useState(jobs)
   const [notices, setNotices] = useState<WorkspaceNotice[]>(messages)
@@ -4183,7 +5060,12 @@ function WorkspaceDemo() {
       )}
       {current === "board" && queue}
       {current === "files" && (
-        <FileExplorer items={files} selected={file?.id} onOpen={open} />
+        <FileExplorer
+          items={entries}
+          onChange={updateEntries}
+          selected={file?.id}
+          onOpen={open}
+        />
       )}
       {current === "inbox" && (
         <NotificationCenter items={notices} onChange={setNotices} />
@@ -4215,7 +5097,7 @@ Initial attributes by example, including nested controls
 
 - **Production** · haspopup=dialog, expanded=false, pressed=false, current=page, selected
 
-Related selectors include `[data-layout="compact"]`, `[data-dark="true"]`, `:hover`, `[data-state="on"]`, `[aria-pressed="true"]`, `[data-over="true"]`, `:active`, `:focus-visible`, `[aria-busy="true"]`, `[data-active="false"]`, `[data-active="true"]`, `[aria-expanded="true"]`, `[data-layout="vertical"]`, `[data-open="false"]`, `:disabled`, `[data-collapsed="true"]`, `[data-collapsed="false"]`, `[aria-pressed]`, `[data-tone="warning"]`, `[data-tone="info"]`, `[data-tone="error"]`, `[data-read="true"]`, `[aria-current="location"]`.
+Related selectors include `[data-layout="compact"]`, `[data-dark="true"]`, `:hover`, `[data-state="on"]`, `[aria-pressed="true"]`, `[data-over="true"]`, `:active`, `:focus-visible`, `[aria-busy="true"]`, `[data-active="false"]`, `[data-active="true"]`, `[aria-expanded="true"]`, `[data-layout="vertical"]`, `[data-open="false"]`, `:disabled`, `[data-collapsed="true"]`, `[data-collapsed="false"]`, `[aria-pressed]`, `[data-tone="warning"]`, `[data-tone="info"]`, `[data-tone="error"]`, `[data-read]`, `[data-read="true"]`, `[aria-current="location"]`, `[data-read="false"]`, `[aria-current="true"]`.
 
 ## Props
 
@@ -4281,11 +5163,13 @@ Related selectors include `[data-layout="compact"]`, `[data-dark="true"]`, `:hov
   label = "Files",
   onOpen,
   selected,
+  onChange,
 }: {
   items: readonly ExplorerEntry[]
   label?: string
   onOpen: (file: ExplorerEntry) => void
   selected?: string
+  onChange?: (items: ExplorerEntry[]) => void
 }
 ~~~
 
@@ -4357,7 +5241,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: fine)`, `am-rail (max-width: 7rem)`, `am-workspace (max-width:34rem)`, `am-dashboard (max-width:27rem)`, `am-lane (max-width:12rem)`, `(max-width: 700px)`, `(pointer: coarse)`, `am-lane (min-width:12rem) and (max-width:16rem)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: fine)`, `am-rail (max-width: 7rem)`, `am-workspace (max-width:34rem)`, `am-dashboard (max-width:27rem)`, `am-lane (max-width:12rem)`, `(max-width: 700px)`, `(pointer: coarse)`, `am-lane (min-width:12rem) and (max-width:16rem)`, `am-tools (max-width:36em)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -4365,9 +5249,9 @@ Give each navigation landmark a distinct name. Mark the current destination and 
 
 ## Tokens
 
---arrival, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --coral, --disabled, --ease, --ease-enter, --ease-exit, --ease-fade, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --fog, --font-sans, --gap-fields, --gap-label, --gap-related, --gray, --hairline, --hidden, --hover, --info, --ink, --ink-motion, --ink-time, --inset-nested, --layer-local, --leading-body, --leading-tight, --line, --menu, --menu-shadow, --motion, --motion-strength, --nav-height, --number-font, --numeric, --on-primary, --pad-y, --paper, --pattern, --press, --pressed, --primary, --quiet, --red, --rest, --rose, --rule, --secondary, --selected, --sheet-radius, --shift, --space-1, --space-10, --space-12, --space-2, --space-3, --stagger, --success, --text-caption, --text-heading, --text-lead, --text-small, --tracking-body, --tracking-tight, --unit, --warning, --weight-medium
+--accent, --arrival, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --control-small, --coral, --disabled, --ease, --ease-enter, --ease-exit, --ease-fade, --ease-move, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --fog, --font-sans, --gap-fields, --gap-label, --gap-related, --gray, --hairline, --hidden, --hover, --info, --ink, --ink-motion, --ink-time, --inset-nested, --layer-local, --leading-body, --leading-tight, --menu, --menu-shadow, --motion, --motion-strength, --nav-height, --number-font, --numeric, --on-accent, --on-primary, --pad-y, --paper, --pattern, --press, --pressed, --primary, --quiet, --red, --rest, --rose, --rule, --secondary, --selected, --sheet-radius, --shift, --space-1, --space-10, --space-12, --space-2, --space-3, --stagger, --stock, --success, --text-caption, --text-heading, --text-lead, --text-small, --tracking-body, --tracking-tight, --tree-indent, --unit, --warning, --weight-medium
 
-Motion · Related transition and animation variables include --arrival, --control-pad, --ease, --ease-enter, --ease-exit, --ease-fade, --fast, --feedback, --float-time, --ink-motion, --ink-time, --menu, --motion, --press, --space-1, --stagger. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
+Motion · Related transition and animation variables include --arrival, --control-pad, --ease, --ease-enter, --ease-exit, --ease-fade, --ease-move, --fast, --feedback, --float-time, --ink-motion, --ink-time, --menu, --motion, --press, --space-1, --stagger. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
 ## Related
 
@@ -5565,7 +6449,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: fine)`, `(max-width:320px)`, `(pointer: coarse)`, `sc-book (min-width: 500px)`, `sc-screen (max-width: 380px)`, `am-lane (min-width:12rem) and (max-width:16rem)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: fine)`, `(max-width:320px)`, `(pointer: coarse)`, `sc-book (min-width: 500px)`, `sc-screen (max-width: 380px)`, `am-lane (min-width:12rem) and (max-width:16rem)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -6804,7 +7688,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)`, `(hover: hover) and (pointer: fine)`, `(max-width:320px)`, `(pointer: coarse)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)`, `(hover: hover) and (pointer: fine)`, `(max-width:320px)`, `(pointer: coarse)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -7345,7 +8229,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: coarse)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: coarse)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -7353,13 +8237,13 @@ Preserve reading order as records wrap. Label units, group related values and pr
 
 ## Tokens
 
---acid, --arrival, --card-pad, --control-gap, --control-height, --control-icon, --control-radius, --coral, --ease-enter, --ease-exit, --ease-fade, --enter-scale, --float-time, --focus, --fog, --gap-label, --gap-related, --gray, --hairline, --hidden, --indicator, --ink, --layer-local, --line, --mark-large, --mark-medium, --menu, --mono, --numeric, --press, --pressed, --rest, --rule, --sheet-radius, --space-1, --space-2, --space-3, --success, --text-caption, --text-small, --tracking-mono
+--acid, --arrival, --card-pad, --control-gap, --control-height, --control-icon, --control-radius, --control-small, --coral, --ease-enter, --ease-exit, --ease-fade, --enter-scale, --float-time, --focus, --fog, --gap-fields, --gap-label, --gap-related, --gray, --hairline, --hidden, --indicator, --ink, --layer-local, --line, --mark-large, --mark-medium, --menu, --mono, --numeric, --press, --pressed, --rest, --rule, --sheet-radius, --space-1, --space-2, --space-3, --success, --text-caption, --text-small, --tracking-mono
 
 Motion · Related transition and animation variables include --arrival, --ease-enter, --ease-exit, --ease-fade, --float-time, --menu, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
 ## Related
 
-Style sources · advanced-data.css, advanced-forms.css, base.css, control-motion.css, forms.css, surface-motion.css
+Style sources · advanced-data.css, advanced-forms.css, base.css, control-motion.css, forms.css, surface-motion.css, workspace.css
 
 # Context Menu
 
@@ -8251,7 +9135,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`, `(max-width:320px)`, `(pointer: coarse)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(hover: hover) and (pointer: fine)`, `(max-width:320px)`, `(pointer: coarse)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -8909,7 +9793,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`, `(max-width:320px)`, `(pointer: coarse)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(hover: hover) and (pointer: fine)`, `(max-width:320px)`, `(pointer: coarse)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -9318,7 +10202,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`, `(max-width: 700px)`, `(max-width:320px)`, `(pointer: coarse)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(hover: hover) and (pointer: fine)`, `(max-width: 700px)`, `(max-width:320px)`, `(pointer: coarse)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -9547,7 +10431,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`, `dispatch (min-width:600px)`, `dispatch (max-width:599px)`, `in-app (max-width:23rem)`, `(max-width:320px)`, `(pointer: coarse)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(hover: hover) and (pointer: fine)`, `dispatch (min-width:600px)`, `dispatch (max-width:599px)`, `in-app (max-width:23rem)`, `(max-width:320px)`, `(pointer: coarse)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -10385,7 +11269,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: fine)`, `(max-width:320px)`, `(pointer: coarse)`, `am-lane (min-width:12rem) and (max-width:16rem)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: fine)`, `(max-width:320px)`, `(pointer: coarse)`, `am-lane (min-width:12rem) and (max-width:16rem)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -10933,7 +11817,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: fine)`, `(min-width:42em)`, `(max-width:23em)`, `(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)`, `(max-width:320px)`, `(pointer: coarse)`, `am-lane (min-width:12rem) and (max-width:16rem)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: fine)`, `(min-width:42em)`, `(max-width:23em)`, `(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)`, `(max-width:320px)`, `(pointer: coarse)`, `am-lane (min-width:12rem) and (max-width:16rem)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -11527,159 +12411,6 @@ Motion · Related transition and animation variables include --arrival, --ease-e
 
 Style sources · advanced-data.css, base.css, control-motion.css, documents.css, forms.css, layers.css, motion.css, press.css, print.css, responsive.css, showcase.css, surface-motion.css
 
-# File Explorer
-
-## Description
-
-Navigate nested folders by breadcrumb, search within a folder and inspect file metadata.
-
-## Examples
-
-[Live example](http://localhost:4000/artifact#file-explorer)
-
-~~~tsx
-"use client"
-
-import "./artifact/artifact.css"
-
-import { useState } from "react"
-
-import {
-  FileExplorer,
-  StatusBar,
-  type ExplorerEntry,
-} from "./artifact/workspace"
-
-const files = [
-  {
-    id: "artwork",
-    name: "Plates",
-    children: [
-      {
-        id: "originals",
-        name: "Originals",
-        children: [
-          { id: "original", name: "North pier.tif", metadata: "22 MB" },
-        ],
-      },
-      { id: "contact", name: "Contact sheet.pdf", metadata: "3 MB" },
-    ],
-  },
-  { id: "index", name: "Catalogue.csv", metadata: "8 KB" },
-]
-
-function Library({ items = files }: { items?: ExplorerEntry[] }) {
-  const [file, open] = useState<ExplorerEntry>()
-  return (
-    <div className="am-stack">
-      <FileExplorer items={items} selected={file?.id} onOpen={open} />
-      {file && (
-        <StatusBar tone="info" status={file.name}>
-          <small>{file.metadata}</small>
-        </StatusBar>
-      )}
-    </div>
-  )
-}
-
-export default function Example() {
-  return (
-    <div className="am">
-      <Library />
-    </div>
-  )
-}
-~~~
-
-### Example files
-
-See [usage.ts](../../apps/v4/components/artifact/usage.ts) under “File Explorer” and the [catalogue](../../apps/v4/components/artifact/catalogue.tsx).
-
-## Variants
-
-Library · Empty
-
-## States
-
-Initial attributes by example, including nested controls
-
-- **Library** · disabled, current=location, current=false
-- **Empty** · disabled, current=location
-
-Related selectors include `[data-layout="compact"]`, `:hover`, `[data-type="password"]`, `[data-state="on"]`, `[aria-pressed="true"]`, `:active`, `:focus-visible`, `[aria-busy="true"]`, `[data-layout="vertical"]`, `[data-error="true"]`, `[data-open="false"]`, `:disabled`, `[data-tone="warning"]`, `[data-tone="info"]`, `[data-tone="error"]`, `[aria-current="location"]`.
-
-## Props
-
-**FileExplorer** · [workspace.tsx](../../apps/v4/components/artifact/workspace.tsx)
-
-~~~tsx
-{
-  items,
-  label = "Files",
-  onOpen,
-  selected,
-}: {
-  items: readonly ExplorerEntry[]
-  label?: string
-  onOpen: (file: ExplorerEntry) => void
-  selected?: string
-}
-~~~
-
-**StatusBar** · [workspace.tsx](../../apps/v4/components/artifact/workspace.tsx)
-
-~~~tsx
-{
-  status,
-  tone = "success",
-  children,
-}: {
-  status: string
-  tone?: "success" | "warning" | "error" | "info"
-  children?: ReactNode
-}
-~~~
-
-## Usage
-
-### When to use
-
-Track the selected file by its id from onOpen so identical names in separate folders remain distinguishable.
-
-### When not to use
-
-Avoid describing the folder search as a global search because results are scoped to the current location.
-
-### Rules
-
-Navigation · Use the public configuration above and keep callbacks in the owning view.
-
-### Content
-
-Adapt the example labels and values to the task.
-
-### Anti-slop
-
-Use the shared theme and density. Avoid per-instance decorative borders.
-
-### Limits
-
-Related conditions include `(hover: hover) and (pointer: fine)`, `(max-width:320px)`, `(pointer: coarse)`, `(max-width: 700px)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
-
-## Accessibility
-
-Give each navigation landmark a distinct name. Mark the current destination and keep focus visible when layouts collapse.
-
-## Tokens
-
---arrival, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --ease-enter, --ease-fade, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --fog, --font-sans, --gap-fields, --gap-label, --gap-related, --hairline, --hover, --info, --ink, --ink-motion, --inset-nested, --layer-local, --leading-body, --line, --menu, --nav-height, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rose, --rule, --secondary, --selected, --sheet-radius, --space-1, --space-2, --space-3, --space-6, --success, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --warning, --weight-medium
-
-Motion · Related transition and animation variables include --arrival, --control-pad, --ease-enter, --ease-fade, --fast, --feedback, --float-time, --ink-motion, --menu, --press, --space-1. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
-
-## Related
-
-Style sources · advanced-data.css, advanced-forms.css, base.css, catalogue.css, collection-motion.css, control-motion.css, documents.css, editions.css, forms.css, insights.css, interactions.css, layers.css, navigation-motion.css, press.css, print.css, responsive.css, showcase.css, studio.css, workspace.css
-
 # File Upload
 
 ## Description
@@ -11962,7 +12693,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: fine)`, `(max-width:320px)`, `(pointer: coarse)`, `am-lane (min-width:12rem) and (max-width:16rem)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: fine)`, `(max-width:320px)`, `(pointer: coarse)`, `am-lane (min-width:12rem) and (max-width:16rem)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -11970,7 +12701,7 @@ Preserve reading order as records wrap. Label units, group related values and pr
 
 ## Tokens
 
---arrival, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --ease-enter, --ease-exit, --ease-fade, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --font-sans, --gap-fields, --gap-label, --gap-related, --gray, --hairline, --hidden, --hover, --ink, --ink-motion, --layer-local, --leading-body, --line, --menu, --menu-shadow, --mono, --numeric, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rest, --rose, --rule, --secondary, --selected, --sheet-radius, --space-1, --space-2, --space-3, --space-6, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-medium
+--arrival, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --control-small, --ease-enter, --ease-exit, --ease-fade, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --font-sans, --gap-fields, --gap-label, --gap-related, --gray, --hairline, --hidden, --hover, --ink, --ink-motion, --layer-local, --leading-body, --line, --menu, --menu-shadow, --mono, --numeric, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rest, --rose, --rule, --secondary, --selected, --sheet-radius, --space-1, --space-2, --space-3, --space-6, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-medium
 
 Motion · Related transition and animation variables include --arrival, --ease-enter, --ease-exit, --ease-fade, --fast, --feedback, --float-time, --ink-motion, --menu, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -12349,7 +13080,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: fine)`, `(pointer: coarse)`, `(max-width:320px)`, `am-lane (min-width:12rem) and (max-width:16rem)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: fine)`, `(pointer: coarse)`, `(max-width:320px)`, `am-lane (min-width:12rem) and (max-width:16rem)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -12787,7 +13518,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Check wrapping at 320px and the containing panel width. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -12795,13 +13526,13 @@ Preserve reading order as records wrap. Label units, group related values and pr
 
 ## Tokens
 
---control-gap, --control-radius, --coral, --gap-label, --primary
+--control-gap, --control-radius, --control-small, --coral, --gap-fields, --gap-label, --primary
 
 Motion · No direct timing variables indexed. Check nested controls and script-driven feedback. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
 ## Related
 
-Style sources · advanced-data.css, advanced-forms.css
+Style sources · advanced-data.css, advanced-forms.css, workspace.css
 
 # Hold To Confirm
 
@@ -13955,7 +14686,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Check wrapping at 320px and the containing panel width. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -13963,13 +14694,13 @@ Preserve reading order as records wrap. Label units, group related values and pr
 
 ## Tokens
 
---card-pad, --control-gap, --fog, --gap-related, --gray, --hairline, --line, --mono, --numeric, --sheet-radius, --space-1, --space-2, --text-caption, --text-small, --tracking-mono
+--card-pad, --control-gap, --control-small, --fog, --gap-fields, --gap-related, --gray, --hairline, --line, --mono, --numeric, --sheet-radius, --space-1, --space-2, --text-caption, --text-small, --tracking-mono
 
 Motion · No direct timing variables indexed. Check nested controls and script-driven feedback. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
 ## Related
 
-Style sources · advanced-data.css, advanced-forms.css
+Style sources · advanced-data.css, advanced-forms.css, workspace.css
 
 # Label
 
@@ -14922,7 +15653,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`, `(max-width: 700px)`, `(max-width:320px)`, `(pointer: coarse)`, `(max-width: 900px)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(hover: hover) and (pointer: fine)`, `(max-width: 700px)`, `(max-width:320px)`, `(pointer: coarse)`, `(max-width: 900px)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -15029,7 +15760,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Check wrapping at 320px and the containing panel width. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -15037,13 +15768,13 @@ Preserve reading order as records wrap. Label units, group related values and pr
 
 ## Tokens
 
---card-pad, --control-gap, --control-height, --error, --fog, --number-font, --numeric, --primary, --sheet-radius, --success, --text-small, --text-title, --tracking-tight, --weight-medium
+--card-pad, --control-gap, --control-height, --control-small, --error, --fog, --gap-fields, --number-font, --numeric, --primary, --sheet-radius, --success, --text-small, --text-title, --tracking-tight, --weight-medium
 
 Motion · No direct timing variables indexed. Check nested controls and script-driven feedback. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
 ## Related
 
-Style sources · advanced-data.css, advanced-forms.css
+Style sources · advanced-data.css, advanced-forms.css, workspace.css
 
 # Microchart
 
@@ -15686,7 +16417,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`, `(max-width:320px)`, `(pointer: coarse)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(hover: hover) and (pointer: fine)`, `(max-width:320px)`, `(pointer: coarse)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -15956,129 +16687,6 @@ Motion · Related transition and animation variables include --arrival, --ease, 
 
 Style sources · base.css, control-motion.css, documents.css, layers.css, motion.css, print.css, surface-motion.css
 
-# Notification Center
-
-## Description
-
-Filter unread notices, mark individual or all notices read and dismiss completed items.
-
-## Examples
-
-[Live example](http://localhost:4000/artifact#notification-center)
-
-~~~tsx
-"use client"
-
-import "./artifact/artifact.css"
-
-import { useState } from "react"
-
-import { NotificationCenter, type WorkspaceNotice } from "./artifact/workspace"
-
-const messages = [
-  {
-    id: "1",
-    title: "Sea wall",
-    description: "Proof requested",
-    time: "11:42",
-    read: false,
-  },
-  {
-    id: "2",
-    title: "Breakwater",
-    description: "Sent to press",
-    time: "10:24",
-    read: true,
-  },
-]
-
-function Inbox({ initial = messages }: { initial?: WorkspaceNotice[] }) {
-  const [items, update] = useState(initial)
-  return <NotificationCenter items={items} onChange={update} />
-}
-
-export default function Example() {
-  return (
-    <div className="am">
-      <Inbox />
-    </div>
-  )
-}
-~~~
-
-### Example files
-
-See [usage.ts](../../apps/v4/components/artifact/usage.ts) under “Notification Center” and the [catalogue](../../apps/v4/components/artifact/catalogue.tsx).
-
-## Variants
-
-Inbox · Empty
-
-## States
-
-Initial attributes by example, including nested controls
-
-- **Inbox** · pressed=false, pressed=true
-- **Empty** · pressed=false, disabled
-
-Related selectors include `[data-layout="compact"]`, `:hover`, `[data-state="on"]`, `[aria-pressed="true"]`, `:active`, `:focus-visible`, `[aria-busy="true"]`, `[data-layout="vertical"]`, `[data-open="false"]`, `:disabled`, `[data-read="true"]`.
-
-## Props
-
-**NotificationCenter** · [workspace.tsx](../../apps/v4/components/artifact/workspace.tsx)
-
-~~~tsx
-{
-  items,
-  onChange,
-  label = "Inbox",
-}: {
-  items: readonly WorkspaceNotice[]
-  onChange: (items: WorkspaceNotice[]) => void
-  label?: string
-}
-~~~
-
-## Usage
-
-### When to use
-
-Save the updated collection from onChange so read and dismissed notices stay consistent across filters.
-
-### When not to use
-
-Avoid replacing the source list with the unread subset because doing so would discard read history.
-
-### Rules
-
-Navigation · Use the public configuration above and keep callbacks in the owning view.
-
-### Content
-
-Adapt the example labels and values to the task.
-
-### Anti-slop
-
-Use the shared theme and density. Avoid per-instance decorative borders.
-
-### Limits
-
-Related conditions include `(hover: hover) and (pointer: fine)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
-
-## Accessibility
-
-Give each navigation landmark a distinct name. Mark the current destination and keep focus visible when layouts collapse.
-
-## Tokens
-
---compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-pad, --control-radius, --coral, --disabled, --ease, --ease-enter, --ease-fade, --fast, --feedback, --fog, --gray, --hairline, --hover, --ink, --ink-motion, --ink-time, --inset-nested, --layer-local, --leading-body, --line, --menu, --motion, --motion-strength, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --quiet, --red, --rose, --rule, --secondary, --selected, --sheet-radius, --shift, --space-1, --space-2, --space-3, --text-small, --tracking-body, --weight-medium
-
-Motion · Related transition and animation variables include --ease, --ease-enter, --ease-fade, --fast, --feedback, --ink-motion, --ink-time, --menu, --motion, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
-
-## Related
-
-Style sources · advanced-data.css, advanced-forms.css, base.css, catalogue.css, collection-motion.css, control-motion.css, documents.css, forms.css, insights.css, interactions.css, layers.css, navigation-motion.css, print.css, showcase.css, studio.css, workspace.css
-
 # Number Input
 
 ## Description
@@ -16168,7 +16776,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`, `(max-width:320px)`, `(pointer: coarse)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(hover: hover) and (pointer: fine)`, `(max-width:320px)`, `(pointer: coarse)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -16674,7 +17282,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`, `(max-width:320px)`, `(pointer: coarse)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(hover: hover) and (pointer: fine)`, `(max-width:320px)`, `(pointer: coarse)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -17139,7 +17747,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`, `pressroom (min-width:620px)`, `pressroom (max-width:340px)`, `(max-width: 700px)`, `(max-width:320px)`, `(pointer: coarse)`, `(max-width: 900px)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(hover: hover) and (pointer: fine)`, `pressroom (min-width:620px)`, `pressroom (max-width:340px)`, `(max-width: 700px)`, `(max-width:320px)`, `(pointer: coarse)`, `(max-width: 900px)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -17828,7 +18436,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: fine)`, `(pointer: coarse)`, `(max-width:320px)`, `am-lane (min-width:12rem) and (max-width:16rem)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: fine)`, `(pointer: coarse)`, `(max-width:320px)`, `am-lane (min-width:12rem) and (max-width:16rem)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -17836,7 +18444,7 @@ Preserve reading order as records wrap. Label units, group related values and pr
 
 ## Tokens
 
---acid, --arrival, --card-pad, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --coral, --ease-enter, --ease-exit, --ease-fade, --enter-scale, --error, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --fog, --font-sans, --gap-fields, --gap-label, --gap-related, --gray, --hairline, --hidden, --hover, --indicator, --ink, --leading-body, --line, --mark-large, --menu, --menu-shadow, --mono, --numeric, --pad-y, --paper, --press, --pressed, --red, --rest, --rule, --sheet-radius, --space-1, --space-2, --space-3, --space-6, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-medium
+--acid, --arrival, --card-pad, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --control-small, --coral, --ease-enter, --ease-exit, --ease-fade, --enter-scale, --error, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --fog, --font-sans, --gap-fields, --gap-label, --gap-related, --gray, --hairline, --hidden, --hover, --indicator, --ink, --leading-body, --line, --mark-large, --menu, --menu-shadow, --mono, --numeric, --pad-y, --paper, --press, --pressed, --red, --rest, --rule, --sheet-radius, --space-1, --space-2, --space-3, --space-6, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-medium
 
 Motion · Related transition and animation variables include --arrival, --ease-enter, --ease-exit, --ease-fade, --float-time, --menu, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -19293,7 +19901,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`, `(max-width:320px)`, `(pointer: coarse)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(hover: hover) and (pointer: fine)`, `(max-width:320px)`, `(pointer: coarse)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -19301,7 +19909,7 @@ Preserve reading order as records wrap. Label units, group related values and pr
 
 ## Tokens
 
---arrival, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --ease-enter, --ease-fade, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --font-sans, --gap-fields, --gap-label, --gap-related, --gray, --hairline, --hover, --ink, --ink-motion, --layer-local, --leading-body, --line, --menu, --mono, --numeric, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rose, --rule, --secondary, --selected, --sheet-radius, --space-1, --space-2, --space-3, --space-6, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-medium
+--arrival, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --control-small, --ease-enter, --ease-fade, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --font-sans, --gap-fields, --gap-label, --gap-related, --gray, --hairline, --hover, --ink, --ink-motion, --layer-local, --leading-body, --line, --menu, --mono, --numeric, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rose, --rule, --secondary, --selected, --sheet-radius, --space-1, --space-2, --space-3, --space-6, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-medium
 
 Motion · Related transition and animation variables include --arrival, --ease-enter, --ease-fade, --fast, --feedback, --float-time, --ink-motion, --menu, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -19850,7 +20458,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: coarse)`, `(max-width:320px)`, `am-detail (max-width:34rem)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: coarse)`, `(max-width:320px)`, `am-detail (max-width:34rem)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -21039,7 +21647,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`, `(max-width:320px)`, `(pointer: coarse)`, `am-dashboard (max-width:27rem)`, `(max-width: 700px)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(hover: hover) and (pointer: fine)`, `(max-width:320px)`, `(pointer: coarse)`, `am-dashboard (max-width:27rem)`, `(max-width: 700px)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -21889,7 +22497,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: coarse)`, `(max-width: 700px)`, `(max-width:320px)`, `(max-width: 900px)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: coarse)`, `(max-width: 700px)`, `(max-width:320px)`, `(max-width: 900px)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -22187,7 +22795,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`, `(max-width:320px)`, `(pointer: coarse)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(hover: hover) and (pointer: fine)`, `(max-width:320px)`, `(pointer: coarse)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -23216,7 +23824,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(hover: hover) and (pointer: fine)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 
@@ -23224,13 +23832,13 @@ Test arrow navigation, Home and End, and verify that collapsing a branch leaves 
 
 ## Tokens
 
---arrival, --card-pad, --control-gap, --control-height, --control-icon, --control-radius, --ease-fade, --fog, --gap-related, --gray, --hairline, --hover, --indicator-motion, --line, --menu, --mono, --numeric, --rule, --selected, --sheet-radius, --space-1, --space-2, --text-caption, --text-small, --tracking-mono
+--arrival, --card-pad, --control-gap, --control-height, --control-icon, --control-radius, --control-small, --ease-fade, --fog, --gap-fields, --gap-related, --gray, --hairline, --hover, --indicator-motion, --line, --menu, --mono, --numeric, --rule, --selected, --sheet-radius, --space-1, --space-2, --text-caption, --text-small, --tracking-mono
 
 Motion · Related transition and animation variables include --arrival, --ease-fade, --indicator-motion, --menu. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
 ## Related
 
-Style sources · advanced-data.css, advanced-forms.css, collection-motion.css, surface-motion.css
+Style sources · advanced-data.css, advanced-forms.css, collection-motion.css, surface-motion.css, workspace.css
 
 # Triage Queue
 
@@ -23312,7 +23920,7 @@ Use the shared theme and density. Avoid per-instance decorative borders.
 
 ### Limits
 
-Related conditions include `(hover: hover) and (pointer: fine)`, `dispatch (min-width:600px)`, `dispatch (max-width:599px)`, `in-app (max-width:23rem)`, `(max-width:320px)`, `(pointer: coarse)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+Related conditions include `(hover: hover) and (pointer: fine)`, `dispatch (min-width:600px)`, `dispatch (max-width:599px)`, `in-app (max-width:23rem)`, `(max-width:320px)`, `(pointer: coarse)`, `am-tools (max-width:22em)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
 
 ## Accessibility
 

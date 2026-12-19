@@ -2,6 +2,15 @@
 
 Start with the [component reference](catalogue.md), [brand kit](brand/README.md), [motion guide](../../apps/v4/components/artifact/MOTION.md) or [review record](review.md). The library opens with Button, Input and Dropdown Menu. Try these controls in the same form before choosing another pattern.
 
+## Workspace components
+
+- [File Explorer](catalogue.md#file-explorer) uses unique nonempty IDs and an empty children array for an empty folder. Pass `onChange` to enable local imports, creation and moves. Imported files retain their File objects in memory. The demo never uploads them or changes files on disk. Use Move for touch or keyboard access.
+- [Notification Center](catalogue.md#notification-center) accepts category and calendar date metadata. Undo restores the most recently dismissed notice in its original position.
+- [Filter Bar](catalogue.md#filter-bar) uses the same field definitions for rendering and matching. Filters combine across fields. Any selected option can match within a multi-select field. Dates use YYYY-MM-DD and include both endpoints. Supply `render` and `matches` for a custom field.
+- [Expandable Screen](catalogue.md#expandable-screen) takes a focusable button or card that forwards its ref. Keep draft values in the parent if they should survive closing. The screen measures the trigger on open and close and uses its current fill and radius.
+
+Run `node --import tsx productivity-dom-test.mjs` from the artifact directory to check these examples in a simulated DOM.
+
 ## Building a screen
 
 Import the client components from [the public entry point](../../apps/v4/components/artifact/index.ts). Keep a single theme per document so menus rendered into the document body inherit the active appearance. Apply the project’s Tailwind preflight before the component styles.

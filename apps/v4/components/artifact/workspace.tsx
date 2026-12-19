@@ -1,22 +1,17 @@
 "use client"
 
 import { useEffect, useRef, useState, type ReactNode } from "react"
-import {
-  ArrowLeft,
-  Bell,
-  Check,
-  CheckCheck,
-  ChevronRight,
-  File,
-  Folder,
-  PanelLeft,
-  Search,
-  X,
-} from "lucide-react"
+import { Bell, Check, CheckCheck, PanelLeft, Search, X } from "lucide-react"
 import { Toolbar } from "radix-ui"
 import { Group, Panel, Separator } from "react-resizable-panels"
 
-import { Button, Entry } from "./controls"
+import { Button } from "./controls"
+import {
+  emptyFilters,
+  FilterBar,
+  filterItems,
+  type FilterField,
+} from "./filter-bar"
 import { NativeSelect } from "./forms"
 import { useReorderMotion } from "./motion"
 import { Palette } from "./surfaces"
@@ -320,6 +315,8 @@ export type WorkspaceNotice = {
   title: string
   description?: ReactNode
   time?: string
+  date?: string
+  category?: string
   read: boolean
 }
 export function NotificationCenter({
@@ -333,9 +330,39 @@ export function NotificationCenter({
 }) {
   const [unreadOnly, filter] = useState(false)
   const unread = items.filter((n) => !n.read)
-  const shown = unreadOnly ? unread : items
+  const [filters, setFilters] = useState(emptyFilters)
+  const [removed, stash] = useState<{ item: WorkspaceNotice; index: number }>()
+  const host = useRef<HTMLElement>(null)
+  const capture = useReorderMotion(host, ":scope > [data-motion-id]")
+  const categories = [
+    ...new Set(items.flatMap((n) => (n.category ? [n.category] : []))),
+  ]
+  const fields: FilterField<WorkspaceNotice>[] = []
+  if (categories.length || filters.values.category)
+    fields.push({
+      id: "category",
+      type: "multi",
+      label: "Category",
+      options: categories,
+      value: (n) => n.category,
+    })
+  if (items.some((n) => n.date) || filters.values.date)
+    fields.push({
+      id: "date",
+      type: "date",
+      label: "Date",
+      value: (n) => n.date,
+    })
+  const shown = filterItems(unreadOnly ? unread : items, fields, filters, (n) =>
+    [
+      n.title,
+      n.category,
+      typeof n.description === "string" ? n.description : "",
+    ].join(" ")
+  )
+  const filtered = !!filters.query || Object.keys(filters.values).length > 0
   return (
-    <section aria-label={label} className="am-ws-inbox">
+    <section ref={host} aria-label={label} className="am-ws-inbox">
       <header>
         <Bell />
         <strong>{label}</strong>
@@ -343,7 +370,10 @@ export function NotificationCenter({
           size="small"
           kind="quiet"
           aria-pressed={unreadOnly}
-          onClick={() => filter(!unreadOnly)}
+          onClick={(e) => {
+            if (e.detail) capture()
+            filter(!unreadOnly)
+          }}
         >
           Unread ({unread.length})
         </Button>
@@ -358,11 +388,40 @@ export function NotificationCenter({
           <CheckCheck />
         </Button>
       </header>
+      <FilterBar
+        label="Search notifications"
+        value={filters}
+        fields={fields}
+        count={shown.length}
+        onChange={setFilters}
+      />
+      {removed && (
+        <footer role="status">
+          {removed.item.title} dismissed
+          <Button
+            size="small"
+            kind="text"
+            onClick={() => {
+              if (!items.some((n) => n.id === removed.item.id)) {
+                const next = [...items]
+                next.splice(removed.index, 0, removed.item)
+                capture()
+                onChange(next)
+              }
+              stash(undefined)
+            }}
+          >
+            Undo
+          </Button>
+        </footer>
+      )}
       {shown.map((n) => (
-        <div key={n.id} data-read={n.read}>
+        <div key={n.id} data-motion-id={n.id} data-read={n.read}>
           <div>
             <strong>{n.title}</strong>
-            {n.time && <small>{n.time}</small>}
+            <small>
+              {[n.category, n.date, n.time].filter(Boolean).join(" · ")}
+            </small>
             {n.description}
           </div>
           <Button
@@ -384,14 +443,24 @@ export function NotificationCenter({
             size="small"
             kind="icon"
             aria-label={"Dismiss " + n.title}
-            onClick={() => onChange(items.filter((item) => item.id !== n.id))}
+            onClick={(e) => {
+              if (e.detail) capture()
+              stash({ item: n, index: items.indexOf(n) })
+              onChange(items.filter((item) => item.id !== n.id))
+            }}
           >
             <X />
           </Button>
         </div>
       ))}
       {shown.length === 0 && (
-        <p role="status">{unreadOnly ? "All caught up" : "Inbox empty"}</p>
+        <p role="status">
+          {filtered
+            ? "No matching notices"
+            : unreadOnly
+              ? "All caught up"
+              : "Inbox empty"}
+        </p>
       )}
     </section>
   )
@@ -560,91 +629,4 @@ export function KanbanBoard({
   )
 }
 
-export type ExplorerEntry = {
-  id: string
-  name: string
-  metadata?: string
-  children?: readonly ExplorerEntry[]
-}
-export function FileExplorer({
-  items,
-  label = "Files",
-  onOpen,
-  selected,
-}: {
-  items: readonly ExplorerEntry[]
-  label?: string
-  onOpen: (file: ExplorerEntry) => void
-  selected?: string
-}) {
-  const [path, navigate] = useState<string[]>([])
-  const [query, search] = useState("")
-  let entries = items
-  const crumbs = [{ name: label, id: "" }]
-  for (const id of path) {
-    const dir = entries.find((item) => item.id === id)
-    if (!dir?.children) break
-    crumbs.push(dir)
-    entries = dir.children
-  }
-  const visible = entries.filter((item) =>
-    item.name.toLowerCase().includes(query.trim().toLowerCase())
-  )
-  function go(to: string[]) {
-    navigate(to)
-    search("")
-  }
-  return (
-    <section aria-label={label} className="am-ws-files">
-      <nav aria-label="Folder path">
-        <Button
-          kind="icon"
-          disabled={crumbs.length === 1}
-          aria-label="Up one folder"
-          onClick={() => go(path.slice(0, crumbs.length - 2))}
-        >
-          <ArrowLeft />
-        </Button>
-        {crumbs.map((crumb, i) => (
-          <button
-            key={i}
-            type="button"
-            aria-current={i === crumbs.length - 1 ? "location" : undefined}
-            disabled={i === crumbs.length - 1}
-            onClick={() => go(path.slice(0, i))}
-          >
-            {i > 0 && <ChevronRight />}
-            {crumb.name}
-          </button>
-        ))}
-      </nav>
-      <Entry
-        type="search"
-        label="Search this folder"
-        value={query}
-        onChange={(e) => search(e.target.value)}
-        leading={<Search />}
-      />
-      {visible.map((item) => (
-        <button
-          key={item.id}
-          type="button"
-          aria-current={!item.children && item.id === selected}
-          onClick={() =>
-            item.children
-              ? go([...path.slice(0, crumbs.length - 1), item.id])
-              : onOpen(item)
-          }
-        >
-          {item.children ? <Folder /> : <File />}
-          {item.name}
-          <small>{item.metadata ?? item.children?.length}</small>
-          {item.children && <ChevronRight />}
-        </button>
-      ))}
-      {!visible.length && (
-        <p role="status">{entries.length ? "No matches" : "Folder empty"}</p>
-      )}
-    </section>
-  )
-}
+export { FileExplorer, type ExplorerEntry } from "./file-explorer"

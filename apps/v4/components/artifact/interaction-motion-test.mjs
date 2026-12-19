@@ -67,11 +67,11 @@ try {
       ),
     }))
   )
-  assert.equal(catalogue.length, 172)
+  assert.equal(catalogue.length, 174)
   const expected = catalogue.flatMap(({ name, variants }) =>
     variants.map((variant) => name + "/" + variant)
   )
-  assert.equal(expected.length, 306)
+  assert.equal(expected.length, 309)
   await page.evaluate(() => {
     window.arrivals = new Set()
     document.addEventListener(
@@ -106,12 +106,12 @@ try {
     await page.evaluate(() => Array.from(window.arrivals).sort()),
     expected.sort()
   )
-  console.log("All 172 detail pages and 306 preview entrances checked")
+  console.log("All 174 detail pages and 309 preview entrances checked")
   await page.evaluate(() => {
     location.hash = "proofs"
   })
   await page.waitForFunction(
-    () => document.querySelectorAll(".am-proof").length === 172
+    () => document.querySelectorAll(".am-proof").length === 174
   )
   for (const reduced of [false, true]) {
     await page.emulateMediaFeatures([

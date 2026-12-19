@@ -197,11 +197,9 @@
 .am-sc-book {
   container: sc-book / inline-size;
 }
-.am-sc-book input[type="date"] {
-  appearance: none;
-}
-.am-sc-book input[type="date"]::-webkit-date-and-time-value {
-  text-align: start;
+/* Date is our DayPickerField (Calendar popover), aligned with Entry. */
+.am-sc-book .am-select {
+  min-width: 0;
 }
 .am-sc-book .am-sc-row > .am-sc-row {
   justify-content: flex-start;

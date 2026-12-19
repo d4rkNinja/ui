@@ -20,8 +20,7 @@ import {
   ZoomOut,
 } from "lucide-react"
 
-import { Button, Entry } from "./controls"
-import { NativeSelect } from "./forms"
+import { Button, Directory, Entry } from "./controls"
 import { Print } from "./graphics"
 import { AnimatedCounter, EmptyState } from "./interactions"
 
@@ -73,25 +72,27 @@ export function PaperSwatches({
   onChange: (paper: EditionPaper) => void
   label?: string
 }) {
-  const name = useId()
   return (
     <fieldset className="am-ed-paper">
       <legend>
         <small>{label}</small>
       </legend>
-      {finishes.map((paper) => (
-        <label key={paper} data-paper={paper}>
-          <input
-            type="radio"
-            name={name}
-            className="am-sr"
-            checked={value === paper}
-            onChange={() => onChange(paper)}
-          />
-          <span>{paper}</span>
-          <Check aria-hidden />
-        </label>
-      ))}
+      <div role="radiogroup" aria-label={label} className="am-line">
+        {finishes.map((paper) => (
+          <Button
+            key={paper}
+            kind="quiet"
+            role="radio"
+            aria-checked={value === paper}
+            aria-pressed={value === paper}
+            data-paper={paper}
+            onClick={() => onChange(paper)}
+          >
+            <span>{paper}</span>
+            {value === paper && <Check aria-hidden />}
+          </Button>
+        ))}
+      </div>
     </fieldset>
   )
 }
@@ -308,15 +309,12 @@ export function EditionConfigurator({
         </div>
         <PaperSwatches value={paper} onChange={choose} />
         <div className="am-ed-pair">
-          <NativeSelect
+          <Directory
             label="Format"
+            items={Object.keys(sizes)}
             value={format}
-            onChange={(e) => setFormat(e.target.value as EditionFormat)}
-          >
-            {Object.keys(sizes).map((size) => (
-              <option key={size}>{size}</option>
-            ))}
-          </NativeSelect>
+            onValueChange={(next) => setFormat(next as EditionFormat)}
+          />
           <div>
             <small>Copies</small>
             <QuantityStepper
@@ -410,17 +408,23 @@ export function OrderSummary({
           <span>Prints</span>
           <span>{usd(subtotal)}</span>
         </div>
-        <NativeSelect
+        <Directory
           label="Delivery"
-          value={method}
-          onChange={(e) => setMethod(e.target.value as EditionShipping)}
-        >
-          {Object.entries(shipping).map(([name, fee]) => (
-            <option key={name} value={name}>
-              {name} · {usd(fee)}
-            </option>
-          ))}
-        </NativeSelect>
+          items={Object.entries(shipping).map(
+            ([name, fee]) => name + " · " + usd(fee)
+          )}
+          value={
+            Object.entries(shipping).find(([name]) => name === method)?.[0] +
+            " · " +
+            usd(shipping[method])
+          }
+          onValueChange={(choice) => {
+            const name = Object.keys(shipping).find((key) =>
+              choice.startsWith(key)
+            )
+            if (name) setMethod(name as EditionShipping)
+          }}
+        />
         <hr />
         <div className="am-row">
           <strong>Total</strong>
@@ -527,15 +531,12 @@ export function EditionShop({
                 value={search}
                 onChange={(e) => query(e.target.value)}
               />
-              <NativeSelect
+              <Directory
                 label="Sort by"
+                items={["Series", "Price", "Title"]}
                 value={sort}
-                onChange={(e) => order(e.target.value)}
-              >
-                <option>Series</option>
-                <option>Price</option>
-                <option>Title</option>
-              </NativeSelect>
+                onValueChange={(next) => order(next)}
+              />
             </div>
             {hits.length ? (
               <div className="am-ed-grid">

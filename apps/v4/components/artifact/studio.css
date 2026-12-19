@@ -103,11 +103,33 @@
   gap: var(--gap-related);
   min-height: var(--control-small);
 }
-.am-setting label {
+.am-setting > span:first-child {
   flex: 0 1 auto;
   overflow-wrap: anywhere;
   min-width: 34%;
   margin-inline-end: auto;
+}
+.am-setting-color {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-label);
+  flex: 1 1 4em;
+  min-width: 0;
+}
+.am-setting-scale {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-label);
+  flex: 1 1 8em;
+  min-width: 0;
+}
+.am-setting-scale .am-scale {
+  flex: 1 1 6em;
+  min-width: 0;
+}
+.am-setting-scale .am-scale output,
+.am-setting-scale .am-scale > small {
+  display: none;
 }
 .am-setting input {
   min-width: 0;

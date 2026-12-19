@@ -14,8 +14,7 @@ import {
   Upload,
 } from "lucide-react"
 
-import { Button, Entry } from "./controls"
-import { NativeSelect } from "./forms"
+import { Button, Directory, Entry } from "./controls"
 import { useReorderMotion } from "./motion"
 
 export type ExplorerEntry = {
@@ -158,7 +157,9 @@ export function FileExplorer({
   useEffect(() => {
     if (moving || creating)
       root.current
-        ?.querySelector<HTMLElement>(".am-file-editor :is(input,select)")
+        ?.querySelector<HTMLElement>(
+          ".am-file-editor :is(input,textarea,[role=combobox])"
+        )
         ?.focus()
   }, [moving, creating])
   function go(id: string) {
@@ -416,29 +417,33 @@ export function FileExplorer({
       )}
       {moving && index.has(moving) && (
         <div className="am-data-line am-file-editor">
-          <NativeSelect
+          <Directory
             size="small"
             label={"Move " + title(moving) + " to"}
-            value="none"
-            onChange={(e) => finish(moving, e.target.value.slice(1))}
-          >
-            <option value="none" disabled>
-              Choose folder
-            </option>
-            {targets
+            items={targets
               .filter((id) => canMove(index, moving, id))
-              .map((id) => (
-                <option key={id} value={"@" + id}>
-                  {id
+              .map((id) =>
+                id
+                  ? [label, ...index.get(id)!.path.map(title), title(id)].join(
+                      " / "
+                    )
+                  : label
+              )}
+            value="Choose folder"
+            onValueChange={(choice) => {
+              const target = targets.find(
+                (id) =>
+                  (id
                     ? [
                         label,
                         ...index.get(id)!.path.map(title),
                         title(id),
                       ].join(" / ")
-                    : label}
-                </option>
-              ))}
-          </NativeSelect>
+                    : label) === choice
+              )
+              if (target !== undefined) finish(moving, target)
+            }}
+          />
           <Button size="small" kind="text" onClick={() => move(undefined)}>
             Cancel
           </Button>

@@ -19,7 +19,7 @@ import {
   X,
 } from "lucide-react"
 
-import { Button } from "./controls"
+import { Button, Scale } from "./controls"
 
 type EmptyKind = "folder" | "search" | "inbox" | "complete"
 function EmptyIllustration({ kind }: { kind: EmptyKind }) {
@@ -258,46 +258,17 @@ export function RulerSlider({
   step = 1,
   unit = "",
 }: RangeProps & { min?: number; max?: number; step?: number; unit?: string }) {
-  const id = useId(),
-    ticks = Math.min(401, Math.max(2, Math.floor((max - min) / step) + 1))
   return (
     <div className="am-stack am-ix-ruler">
-      <div className="am-row">
-        <label htmlFor={id}>{label}</label>
-        <output>
-          <AnimatedCounter
-            value={value}
-            digits={String(step).split(".")[1]?.length ?? 0}
-          />
-          {unit}
-        </output>
-      </div>
-      <div className="am-ix-track">
-        <input
-          id={id}
-          type="range"
-          min={min}
-          max={max}
-          step={step}
-          value={value}
-          aria-valuetext={value + unit}
-          onChange={(e) => onChange(+e.target.value)}
-        />
-        <div
-          aria-hidden
-          style={{
-            transform:
-              "translateX(" +
-              (-100 * (value - min)) / Math.max(step, max - min) +
-              "%)",
-            width: "calc(" + (ticks - 1) + " * var(--space-2))",
-          }}
-        >
-          {Array.from({ length: ticks }, (_, i) => (
-            <i key={i} />
-          ))}
-        </div>
-      </div>
+      <Scale
+        label={label}
+        min={min}
+        max={max}
+        step={step}
+        unit={unit}
+        value={[value]}
+        onValueChange={([next]) => onChange(next)}
+      />
       <div className="am-row">
         <small>
           {min}
@@ -339,14 +310,13 @@ export function ImageCompare({
         <div>{after}</div>
         <div>{before}</div>
         <i aria-hidden>↔</i>
-        <input
-          type="range"
-          aria-label={label}
-          value={value}
+        <Scale
+          label={label}
           min={0}
           max={100}
-          aria-valuetext={value + "% " + beforeLabel}
-          onChange={(e) => onChange(+e.target.value)}
+          unit="%"
+          value={[value]}
+          onValueChange={([next]) => onChange(next)}
         />
       </div>
       <div className="am-row">

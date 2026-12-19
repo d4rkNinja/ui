@@ -553,13 +553,11 @@ export function Gallery() {
           defaultValue={inks[0]}
         />
         <Finder label="Search pigments" items={inks} swatches={swatches} />
-        <label>
-          <small>Finish</small>
-          <select className="am-directory">
-            <option>Matte</option>
-            <option>Gloss</option>
-          </select>
-        </label>
+        <Directory
+          label="Finish"
+          items={["Matte", "Gloss"]}
+          defaultValue="Matte"
+        />
       </div>
     ),
     example(
@@ -1178,22 +1176,17 @@ export function Gallery() {
           ) : (
             <>
               <div className="am-row am-filter">
-                <label className="am-category">
-                  <select
-                    aria-label="Filter components"
-                    value={group}
-                    onChange={(event) =>
-                      selectCategory(Number(event.target.value))
-                    }
-                  >
-                    {categories.map(({ name, index }) => (
-                      <option key={name} value={index}>
-                        {name}
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown aria-hidden />
-                </label>
+                <div className="am-category">
+                  <Directory
+                    label="Filter components"
+                    items={categories.map(({ name }) => name)}
+                    value={categories.find((c) => c.index === group)?.name}
+                    onValueChange={(name) => {
+                      const next = categories.find((c) => c.name === name)
+                      if (next) selectCategory(next.index)
+                    }}
+                  />
+                </div>
                 <nav aria-label="Filter components">
                   {categories.map(({ name, index }) => (
                     <button

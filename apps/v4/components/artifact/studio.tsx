@@ -5,7 +5,7 @@ import { ArrowDownToLine, Copy, Redo2, RotateCcw, Undo2 } from "lucide-react"
 
 import { RecordsDemo } from "./advanced-data-spec"
 import { catalogue, Sizing } from "./catalogue"
-import { Button } from "./controls"
+import { Button, Directory, Lever, Paper, Scale, Tick } from "./controls"
 import { DevicePicker } from "./devices"
 import { SegmentedMeasurement } from "./impressions"
 import { FieldMark } from "./impressions-spec"
@@ -199,7 +199,7 @@ function Setting({
 }) {
   return (
     <div className="am-setting">
-      <label htmlFor={"setting-" + name}>{labels[name]}</label>
+      <span id={"setting-" + name + "-label"}>{labels[name]}</span>
       {children}
       <button
         aria-label={"Reset " + labels[name]}
@@ -404,21 +404,13 @@ export function Studio({
         </div>
         {tab === "Export" ? (
           <div className="am-stack">
-            <select
+            <Directory
+              label="Export format"
+              items={Object.keys(exports ?? {})}
               value={format}
-              aria-label="Export format"
-              onChange={(e) => output(e.target.value as typeof format)}
-            >
-              {Object.keys(exports ?? {}).map((k) => (
-                <option key={k}>{k}</option>
-              ))}
-            </select>
-            <textarea
-              rows={10}
-              aria-label="Theme source"
-              readOnly
-              value={code}
+              onValueChange={(v) => output(v as typeof format)}
             />
+            <Paper label="Theme source" rows={10} readOnly value={code} />
             <div className="am-row">
               <Button onClick={() => copy(code)}>Copy</Button>
               <a
@@ -475,13 +467,16 @@ export function Studio({
                       name={k}
                       reset={() => update(defaults[mode][k])}
                     >
-                      <input
-                        type="color"
-                        id={"setting-" + k}
-                        value={colors[k]}
-                        onChange={(e) => update(e.target.value)}
-                      />
-                      <code>{colors[k]}</code>
+                      <span className="am-setting-color">
+                        <input
+                          type="color"
+                          id={"setting-" + k}
+                          aria-labelledby={"setting-" + k + "-label"}
+                          value={colors[k]}
+                          onChange={(e) => update(e.target.value)}
+                        />
+                        <code>{colors[k]}</code>
+                      </span>
                     </Setting>
                   )
                 })}
@@ -521,38 +516,39 @@ export function Studio({
                 change({ ...t, [k]: v })
               }
               const [min, max, step] = ranges[k as keyof typeof ranges] ?? []
+              const choiceItems =
+                typeof value === "string"
+                  ? (options[k as keyof typeof options] as string[])
+                  : []
               return (
                 <Setting name={k} key={k} reset={() => update(defaults[k])}>
                   {typeof value === "boolean" ? (
-                    <input
+                    <Lever
                       id={id}
-                      type="checkbox"
                       checked={value}
-                      onChange={(e) => update(e.target.checked)}
+                      aria-labelledby={id + "-label"}
+                      onCheckedChange={(checked) => update(checked)}
                     />
                   ) : typeof value === "string" ? (
-                    <select
-                      id={id}
+                    <Directory
+                      label={labels[k]}
+                      items={choiceItems}
                       value={value}
-                      onChange={(e) => update(e.target.value)}
-                    >
-                      {options[k as keyof typeof options].map((v) => (
-                        <option key={v}>{v}</option>
-                      ))}
-                    </select>
+                      onValueChange={(next) => update(next)}
+                    />
                   ) : (
-                    <>
-                      <input
-                        type="range"
-                        id={id}
+                    <span className="am-setting-scale">
+                      <Scale
+                        label={labels[k]}
                         min={min}
                         max={max}
                         step={step}
-                        value={value}
-                        onChange={(e) => update(+e.target.value)}
+                        unit=""
+                        value={[value]}
+                        onValueChange={([next]) => update(next)}
                       />
                       <output htmlFor={id}>{value}</output>
-                    </>
+                    </span>
                   )}
                 </Setting>
               )

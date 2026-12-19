@@ -3,7 +3,7 @@
 import { useRef, useState } from "react"
 import { Check, Inbox, Search, StickyNote, Undo2 } from "lucide-react"
 
-import { Button, Entry, Segments } from "./controls"
+import { Button, Entry, Paper, Segments } from "./controls"
 
 const levels = ["Low", "Normal", "High"]
 export function PriorityPicker({
@@ -91,10 +91,11 @@ export function ReplyComposer({
         value={mode}
         onValueChange={set}
       />
-      <textarea
+      <Paper
+        label={kind + " draft"}
+        maxLength={1000}
         ref={input}
         rows={3}
-        aria-label={kind + " draft"}
         placeholder={kind === "Note" ? "Add a private note…" : "Write a reply…"}
         value={text}
         onChange={(e) => change(e.target.value)}

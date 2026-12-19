@@ -22,8 +22,7 @@ import {
   X,
 } from "lucide-react"
 
-import { Button, Entry, Tick } from "./controls"
-import { NativeSelect } from "./forms"
+import { Button, Directory, Entry, Tick } from "./controls"
 import { EmptyState } from "./interactions"
 import { useReorderMotion } from "./motion"
 
@@ -74,30 +73,20 @@ export function FilterBuilder({
           onChange(rules.map((r, j) => (i === j ? { ...r, ...patch } : r)))
         return (
           <div className="am-data-line" key={i}>
-            <NativeSelect
+            <Directory
               label={i ? "And" : "Where"}
+              items={fields.map((f) => f.id)}
               value={rule.field}
-              onChange={(e) => update({ field: e.target.value })}
-            >
-              {fields.map((f) => (
-                <option value={f.id} key={f.id}>
-                  {f.label}
-                </option>
-              ))}
-            </NativeSelect>
-            <NativeSelect
+              onValueChange={(field) => update({ field })}
+            />
+            <Directory
               label="Condition"
+              items={Object.keys(operators)}
               value={rule.op}
-              onChange={(e) =>
-                update({ op: e.target.value as FilterRule["op"] })
+              onValueChange={(op) =>
+                update({ op: op as FilterRule["op"] })
               }
-            >
-              {Object.entries(operators).map(([id, label]) => (
-                <option value={id} key={id}>
-                  {label}
-                </option>
-              ))}
-            </NativeSelect>
+            />
             <Entry
               label="Value"
               value={rule.value}
@@ -649,21 +638,16 @@ export function DataTable<T>({
         }}
       >
         {layout !== "table" && (
-          <NativeSelect
+          <Directory
             label="Sort by"
-            value={sorted?.id ?? ""}
-            onChange={(e) => {
-              if (!e.target.matches(":focus-visible")) captureRows()
-              changeSort(e.target.value)
+            items={["Original", ...visible.map((c) => c.label)]}
+            value={sorted?.label ?? "Original"}
+            onValueChange={(label) => {
+              captureRows()
+              const next = visible.find((c) => c.label === label)
+              changeSort(next?.id ?? "")
             }}
-          >
-            <option value="">Original</option>
-            {visible.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.label}
-              </option>
-            ))}
-          </NativeSelect>
+          />
         )}
         {layout !== "table" && sorted && (
           <Button
@@ -820,20 +804,15 @@ export function DataTable<T>({
         </small>
         <div className="am-data-line">
           {sizes.length > 1 && (
-            <NativeSelect
+            <Directory
               label={groupBy ? "Groups per page" : "Rows per page"}
-              value={limit}
-              onChange={(e) => {
-                setPerPage(Number(e.target.value))
+              items={sizes.map(String)}
+              value={String(limit)}
+              onValueChange={(v) => {
+                setPerPage(Number(v))
                 go(0)
               }}
-            >
-              {sizes.map((n) => (
-                <option key={n} value={n}>
-                  {n}
-                </option>
-              ))}
-            </NativeSelect>
+            />
           )}
           <Button
             kind="icon"
@@ -1197,16 +1176,13 @@ export function PropertyInspector({
           )
         if (field.options)
           return (
-            <NativeSelect
+            <Directory
               key={field.id}
               label={field.label}
-              value={v}
-              onChange={(e) => set(e.target.value)}
-            >
-              {field.options.map((option) => (
-                <option key={option}>{option}</option>
-              ))}
-            </NativeSelect>
+              items={field.options as string[]}
+              value={String(v)}
+              onValueChange={(next) => set(next)}
+            />
           )
         return (
           <Entry

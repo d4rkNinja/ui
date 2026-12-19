@@ -59,12 +59,17 @@ const search = async (value) =>
   })
 const select = async (label, value) =>
   act(async () => {
-    const el = all("select").find(
-      (s) => s.parentElement.querySelector("small").textContent === label
+    // Our Directory is Base UI Select: open the trigger, click the option.
+    const trigger = all("[role=combobox]").find((s) =>
+      s.getAttribute("aria-label")?.includes(label)
     )
-    assert.ok(el, label)
-    el.value = value
-    el.dispatchEvent(new Event("change", { bubbles: true }))
+    assert.ok(trigger, label)
+    trigger.click()
+    const option = all("[role=option]").find((o) =>
+      o.textContent?.trim().startsWith(value)
+    )
+    assert.ok(option, label + " -> " + value)
+    option.click()
   })
 try {
   await show("Data Table")
@@ -93,7 +98,7 @@ try {
       return { finished: Promise.resolve(), cancel() {} }
     }
   }
-  await select("Sort by", "copies")
+  await select("Sort by", "Copies")
   assert.ok(plays.length > 0)
   assert.equal(plays[0].options.duration, 160)
   assert.equal(plays[0].options.easing, "linear")

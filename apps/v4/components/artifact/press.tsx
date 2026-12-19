@@ -18,7 +18,7 @@ import {
   Undo2,
 } from "lucide-react"
 
-import { Button, Entry } from "./controls"
+import { Button, Entry, Scale } from "./controls"
 import { useReorderMotion } from "./motion"
 
 export type FieldSettings = {
@@ -184,17 +184,15 @@ export function PrintMixer({
         ))}
       </div>
       {(["waves", "rise", "phase"] as const).map((key) => (
-        <label key={key}>
-          <small>{key}</small>
-          <input
-            type="range"
-            min={key === "waves" ? 4 : 0}
-            max={key === "waves" ? 56 : 100}
-            value={settings[key]}
-            onChange={(e) => onChange({ ...settings, [key]: +e.target.value })}
-          />
-          <output>{settings[key]}</output>
-        </label>
+        <Scale
+          key={key}
+          label={key}
+          min={key === "waves" ? 4 : 0}
+          max={key === "waves" ? 56 : 100}
+          unit=""
+          value={[settings[key]]}
+          onValueChange={([next]) => onChange({ ...settings, [key]: next })}
+        />
       ))}
     </div>
   )

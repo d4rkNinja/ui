@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 
-import { Button } from "./controls"
+import { Button, Scale } from "./controls"
 import {
   AbstractLoader,
   ArtifactPass,
@@ -58,16 +58,14 @@ function Exposure({ dither = false }: { dither?: boolean }) {
   return (
     <div className="am-stack">
       <Component {...portrait} density={density} />
-      <label>
-        Resolution
-        <input
-          type="range"
-          min={12}
-          max={72}
-          value={density}
-          onChange={(e) => set(+e.target.value)}
-        />
-      </label>
+      <Scale
+        label="Resolution"
+        min={12}
+        max={72}
+        unit=""
+        value={[density]}
+        onValueChange={([next]) => set(next)}
+      />
     </div>
   )
 }

@@ -16,8 +16,8 @@ import {
   Trash2,
 } from "lucide-react"
 
-import { Button, Entry } from "./controls"
-import { NativeSelect } from "./forms"
+import { Button, Directory, Entry } from "./controls"
+import { DayPickerField } from "./data"
 
 // Dates are civil ISO dates in one studio. UTC arithmetic keeps navigation
 // independent of the visitor's timezone and daylight-saving boundaries.
@@ -357,26 +357,20 @@ export function BookingForm({
           required
           maxLength={80}
         />
-        <Entry
+        <DayPickerField
           label="Date"
-          type="date"
           min="1000-01-01"
           max="9998-12-31"
           required
           value={day}
-          onChange={(e) => change(e.target.value, duration)}
+          onChange={(iso) => change(iso, duration)}
         />
-        <NativeSelect
+        <Directory
           label="Duration"
-          value={duration}
-          onChange={(e) => change(day, +e.target.value)}
-        >
-          {durations.map((n) => (
-            <option value={n} key={n}>
-              {n} min
-            </option>
-          ))}
-        </NativeSelect>
+          items={durations.map((n) => n + " min")}
+          value={duration + " min"}
+          onValueChange={(v) => change(day, Number.parseInt(v, 10))}
+        />
       </div>
       <div className="am-sc-pick">
         <TimeDial value={start} max={closes - duration} onChange={choose} />

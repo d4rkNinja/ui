@@ -342,13 +342,31 @@ try {
         waitUntil: "networkidle2",
         timeout: 60000,
       })
-      const picker = ".am-category select"
+      const picker = ".am-category [role=combobox]"
       await page.waitForSelector(picker, { visible: true })
       const total = await page.$$eval(
         ".am-catalogue > section",
         (els) => els.length
       )
-      await page.select(picker, "4")
+      await page.click(picker)
+      await page
+        .waitForSelector('[role=option]:has-text("Forms")', {
+          visible: true,
+        })
+        .catch(async () => {
+          await page.evaluate(() => {
+            const option = [...document.querySelectorAll("[role=option]")].find(
+              (el) => el.textContent?.includes("Forms")
+            )
+            option?.dispatchEvent(new MouseEvent("click", { bubbles: true }))
+          })
+        })
+      await page.evaluate(() => {
+        const option = [...document.querySelectorAll("[role=option]")].find(
+          (el) => el.textContent?.includes("Forms")
+        )
+        option?.dispatchEvent(new MouseEvent("click", { bubbles: true }))
+      })
       await page.waitForFunction(() => location.hash === "#category/forms")
       await page.setViewport({ width: 1440, height: 850, hasTouch: true })
       await page.waitForSelector(".am-filter nav button[aria-pressed=true]", {

@@ -23,8 +23,15 @@ import {
   X,
 } from "lucide-react"
 
-import { Button, Finder, Input, type ControlSize } from "./controls"
-import { NativeSelect } from "./forms"
+import {
+  Button,
+  Directory,
+  Finder,
+  Input,
+  Tick,
+  type ControlSize,
+} from "./controls"
+import { DayPickerField } from "./data"
 import { placement } from "./metrics"
 
 type Binding<T> = {
@@ -374,18 +381,28 @@ export function ColorPicker({
         }
       />
       {swatches && (
-        <div className="am-line">
+        <div className="am-line" role="group" aria-label={label + " swatches"}>
           {swatches.map((hex) => (
-            <button
-              type="button"
+            <Button
+              key={hex}
+              kind="icon"
               aria-label={hex}
               aria-pressed={value.toLowerCase() === hex.toLowerCase()}
               className="am-af-swatch"
-              style={{ backgroundColor: hex }}
-              key={hex}
               disabled={disabled}
               onClick={() => select(hex)}
-            />
+            >
+              <i
+                aria-hidden
+                style={{
+                  backgroundColor: hex,
+                  display: "block",
+                  width: "100%",
+                  height: "100%",
+                  borderRadius: "inherit",
+                }}
+              />
+            </Button>
           ))}
         </div>
       )}
@@ -750,6 +767,9 @@ export function DynamicFormBuilder({
 }) {
   const [fields, change] = useBinding(binding, [])
   const [editing, edit] = useState(editable)
+  // Date fields are our Calendar picker; keep the ISO value here and
+  // mirror it into the submitted FormData under the field name.
+  const [dateValues, setDateValues] = useState<Record<string, string>>({})
   function add() {
     let n = fields.length + 1
     while (fields.some((f) => f.name === "field_" + n)) n++
@@ -798,24 +818,23 @@ export function DynamicFormBuilder({
                 required
                 onChange={(e) => patch(i, { label: e.target.value })}
               />
-              <NativeSelect
+              <Directory
                 label="Type"
+                items={["text", "number", "email", "date", "url"]}
                 value={field.type}
-                onChange={(e) =>
-                  patch(i, { type: e.target.value as DynamicField["type"] })
+                onValueChange={(type) =>
+                  patch(i, { type: type as DynamicField["type"] })
                 }
-              >
-                {["text", "number", "email", "date", "url"].map((t) => (
-                  <option key={t}>{t}</option>
-                ))}
-              </NativeSelect>
+              />
             </div>
             <div className="am-line">
               <label>
-                <input
-                  type="checkbox"
+                <Tick
+                  aria-label="Required"
                   checked={!!field.required}
-                  onChange={(e) => patch(i, { required: e.target.checked })}
+                  onCheckedChange={(checked) =>
+                    patch(i, { required: checked === true })
+                  }
                 />
                 Required
               </label>
@@ -850,12 +869,28 @@ export function DynamicFormBuilder({
           className="am-af"
           onSubmit={(e) => {
             e.preventDefault()
-            onSubmit?.(new FormData(e.currentTarget))
+            const data = new FormData(e.currentTarget)
+            for (const field of fields)
+              if (field.type === "date")
+                data.set(field.name, dateValues[field.name] ?? "")
+            onSubmit?.(data)
           }}
         >
-          {fields.map((field) => (
-            <Input key={field.name} {...field} />
-          ))}
+          {fields.map((field) =>
+            field.type === "date" ? (
+              <DayPickerField
+                key={field.name}
+                label={field.label}
+                required={field.required}
+                value={dateValues[field.name] ?? ""}
+                onChange={(iso) =>
+                  setDateValues((prev) => ({ ...prev, [field.name]: iso }))
+                }
+              />
+            ) : (
+              <Input key={field.name} {...field} />
+            )
+          )}
           {onSubmit && <Button type="submit">{submitLabel}</Button>}
         </form>
       )}
@@ -961,22 +996,30 @@ export function Rating({
       <legend>
         <small>{label}</small>
       </legend>
-      <div className="am-af-stars">
+      <div className="am-af-stars" role="radiogroup" aria-label={label}>
         {Array.from({ length: max }, (_, i) => (
-          <label key={i} data-lit={i < value}>
-            <input
-              className="am-sr"
-              aria-label={i + 1 + " of " + max}
-              required={required}
-              type="radio"
-              name={name ?? id}
-              value={i + 1}
-              checked={i + 1 === value}
-              onChange={() => change(i + 1)}
-            />
-            <Star />
-          </label>
+          <Button
+            key={i}
+            kind="icon"
+            data-lit={i < value}
+            aria-label={i + 1 + " of " + max}
+            aria-pressed={i + 1 <= value}
+            aria-checked={i + 1 === value}
+            role="radio"
+            disabled={disabled}
+            onClick={() => change(i + 1)}
+          >
+            <Star fill={i < value ? "currentColor" : "none"} />
+          </Button>
         ))}
+        {name && (
+          <input
+            name={name ?? id}
+            type="hidden"
+            value={value || ""}
+            disabled={disabled}
+          />
+        )}
         <output>
           {value} / {max}
         </output>

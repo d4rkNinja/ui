@@ -343,28 +343,13 @@
   }
   .am-gallery .am-category {
     display: flex;
-    position: relative;
     min-width: 0;
     flex: 1 1 calc(32 * var(--unit));
     max-width: calc(64 * var(--unit));
   }
-  .am-category select {
-    appearance: none;
+  .am-category .am-select {
     width: 100%;
     min-width: 0;
-    min-height: var(--control-large);
-    padding-inline: var(--space-2) var(--space-6);
-    font-size: var(--text-small);
-    font-weight: var(--weight-medium);
-    color: var(--ink);
-    background: var(--fog);
-    border-radius: var(--control-radius);
-    text-overflow: ellipsis;
-  }
-  .am-category svg {
-    position: absolute;
-    inset-inline-end: var(--space-1);
-    pointer-events: none;
   }
   .am-filter .am-group {
     margin-inline-start: auto;

@@ -140,7 +140,7 @@
 .am-dp-thread [data-kind="Note"] {
   background: color-mix(in srgb, var(--coral) 12%, var(--paper));
 }
-.am-dp-compose textarea {
+.am-dp-compose .am-entry textarea {
   min-width: 0;
   width: 100%;
   resize: vertical;

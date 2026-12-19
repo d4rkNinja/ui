@@ -308,6 +308,112 @@ export function DatePicker({ size }: { size?: ControlSize } = {}) {
     </Popover.Root>
   )
 }
+
+/* ISO day helpers (yyyy-mm-dd) shared by the single-date picker and the
+   filter bar. Local time mirrors <input type="date"> values. */
+export function isoDay(d: Date) {
+  const p = (n: number) => String(n).padStart(2, "0")
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate())
+}
+export function parseIsoDay(value: string): Date | undefined {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value)
+  if (!match) return undefined
+  const d = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
+  return isoDay(d) === value ? d : undefined
+}
+export function formatIsoDay(value: string) {
+  const d = parseIsoDay(value)
+  return d
+    ? d.toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      })
+    : value
+}
+
+/** Single-day picker on our Calendar: a labelled trigger (styled like
+    Entry/Directory) opening a one-month grid. Value is an ISO day. */
+export function DayPickerField({
+  label,
+  value,
+  onChange,
+  size,
+  min,
+  max,
+  required,
+  disabled,
+}: {
+  label: string
+  value: string
+  onChange: (iso: string) => void
+  size?: ControlSize
+  min?: string
+  max?: string
+  required?: boolean
+  disabled?: boolean
+}) {
+  const selected = parseIsoDay(value)
+  const [month, setMonth] = useState<Date | undefined>(selected)
+  const [open, setOpen] = useState(false)
+  const minDate = min ? parseIsoDay(min) : undefined
+  const maxDate = max ? parseIsoDay(max) : undefined
+  function pick(d: Date | undefined) {
+    if (!d) return
+    setMonth(d)
+    onChange(isoDay(d))
+    setOpen(false)
+  }
+  return (
+    <div className="am-select" data-size={size}>
+      <small id={label + "-label"}>{label}</small>
+      <Popover.Root open={open} onOpenChange={setOpen}>
+        <Popover.Trigger
+          className="am-directory"
+          aria-labelledby={label + "-label"}
+          aria-required={required || undefined}
+          disabled={disabled}
+        >
+          <span>
+            <CalendarDays aria-hidden />{" "}
+            {value ? formatIsoDay(value) : "Choose date"}
+          </span>
+          <ChevronsUpDown aria-hidden />
+        </Popover.Trigger>
+        <Popover.Portal>
+          <Popover.Content
+            className="am am-popup"
+            align="start"
+            sideOffset={placement.sideOffset}
+            collisionPadding={placement.collisionPadding}
+          >
+            <DayPicker
+              className="am-cal"
+              mode="single"
+              required
+              selected={selected}
+              month={month}
+              onMonthChange={setMonth}
+              onSelect={pick}
+              disabled={[
+                ...(minDate ? [{ before: minDate }] : []),
+                ...(maxDate ? [{ after: maxDate }] : []),
+              ]}
+              showOutsideDays
+              fixedWeeks
+              components={{
+                MonthGrid: CalendarGrid,
+                Chevron: ({ orientation }) =>
+                  orientation === "left" ? <ChevronLeft /> : <ChevronRight />,
+              }}
+            />
+            <Popover.Arrow width={0} height={0} aria-hidden />
+          </Popover.Content>
+        </Popover.Portal>
+      </Popover.Root>
+    </div>
+  )
+}
 export function Pagination({
   page,
   count,

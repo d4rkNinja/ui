@@ -3,8 +3,8 @@
 import { useRef, useState, type ReactNode } from "react"
 import { Search, SlidersHorizontal, X } from "lucide-react"
 
-import { Button, Entry, Tick } from "./controls"
-import { NativeSelect } from "./forms"
+import { Button, Directory, Entry, Tick } from "./controls"
+import { DayPickerField } from "./data"
 
 export type FilterState = { query: string; values: Record<string, string[]> }
 export const emptyFilters: FilterState = { query: "", values: {} }
@@ -115,35 +115,48 @@ export function FilterBar<T>({
     const values = Array.isArray(value.values[f.id]) ? value.values[f.id] : []
     const set = (next: string[]) => update(f.id, next)
     if (f.type === "custom") return f.render(values, set)
-    if (f.type === "date" || f.type === "number") {
-      const date = f.type === "date"
+    if (f.type === "date") {
       return (
         <>
-          {[date ? "From" : "Minimum", date ? "To" : "Maximum"].map(
-            (name, i) => (
-              <Entry
-                key={name}
-                label={name}
-                type={f.type}
-                step={date ? undefined : "any"}
-                size="small"
-                value={values[i] ?? ""}
-                onChange={(e) =>
-                  set(
-                    i
-                      ? [values[0] ?? "", e.target.value]
-                      : [e.target.value, values[1] ?? ""]
-                  )
-                }
-              />
-            )
-          )}
+          {["From", "To"].map((name, i) => (
+            <DayPickerField
+              key={name}
+              label={name}
+              size="small"
+              value={values[i] ?? ""}
+              onChange={(iso) =>
+                set(i ? [values[0] ?? "", iso] : [iso, values[1] ?? ""])
+              }
+            />
+          ))}
           {invalidRange(f.type, values) && (
-            <small role="alert">
-              {date
-                ? "End date must be on or after start date."
-                : "Maximum must be at least the minimum."}
-            </small>
+            <small role="alert">End date must be on or after start date.</small>
+          )}
+        </>
+      )
+    }
+    if (f.type === "number") {
+      return (
+        <>
+          {["Minimum", "Maximum"].map((name, i) => (
+            <Entry
+              key={name}
+              label={name}
+              type="number"
+              step="any"
+              size="small"
+              value={values[i] ?? ""}
+              onChange={(e) =>
+                set(
+                  i
+                    ? [values[0] ?? "", e.target.value]
+                    : [e.target.value, values[1] ?? ""]
+                )
+              }
+            />
+          ))}
+          {invalidRange(f.type, values) && (
+            <small role="alert">Maximum must be at least the minimum.</small>
           )}
         </>
       )
@@ -171,22 +184,34 @@ export function FilterBar<T>({
       )
     if (f.type === "select" || f.type === "boolean")
       return (
-        <NativeSelect
+        <Directory
           size="small"
           label={f.label}
-          value={values[0] ?? ""}
-          onChange={(e) => set([e.target.value])}
-        >
-          <option value="">Any</option>
-          {f.type === "boolean" ? (
-            <>
-              <option value="true">Yes</option>
-              <option value="false">No</option>
-            </>
-          ) : (
-            f.options.map((v) => <option key={v}>{v}</option>)
-          )}
-        </NativeSelect>
+          items={[
+            "Any",
+            ...(f.type === "boolean"
+              ? ["Yes", "No"]
+              : (f.options as readonly string[])),
+          ]}
+          value={
+            values[0] === "true"
+              ? "Yes"
+              : values[0] === "false"
+                ? "No"
+                : (values[0] ?? "Any")
+          }
+          onValueChange={(v) =>
+            set([
+              v === "Yes"
+                ? "true"
+                : v === "No"
+                  ? "false"
+                  : v === "Any"
+                    ? ""
+                    : v,
+            ])
+          }
+        />
       )
     return (
       <Entry
@@ -248,18 +273,16 @@ export function FilterBar<T>({
       </div>
       {field && (
         <div className="am-facet-editor am-data-line">
-          <NativeSelect
+          <Directory
             label="Filter by"
             size="small"
-            value={field.id}
-            onChange={(e) => edit(e.target.value)}
-          >
-            {fields.map((f) => (
-              <option key={f.id} value={f.id}>
-                {f.label}
-              </option>
-            ))}
-          </NativeSelect>
+            items={fields.map((f) => f.label)}
+            value={field.label}
+            onValueChange={(label) => {
+              const next = fields.find((f) => f.label === label)
+              if (next) edit(next.id)
+            }}
+          />
           <div key={field.id} className="am-facet-values am-data-line">
             {editor(field)}
           </div>

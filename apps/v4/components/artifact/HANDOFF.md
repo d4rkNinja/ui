@@ -13,7 +13,7 @@ See the [Pixel UI skill](../../../../skills/pixel-ui/SKILL.md) for selection and
   `data-size="small|medium|large"` for control sizing. Tailwind v4 Preflight
   assumed. Studio theming: `theme.ts` + `node sync-theme.mjs`.
 - Examples: every `*-spec.tsx` holds live variants; `usage.mjs` rebuilds
-  `usage.ts` (169 copyable snippets) and type-checks them in virtual files.
+  `usage.ts` (172 copyable snippets) and type-checks them in virtual files.
 - Verification: `node build.mjs` (65 spec components, exports, CSS tokens),
   `tsc --noEmit -p apps/v4/components/artifact/tsconfig.artifact.json`,
   browser suites need the gallery on `:4000`

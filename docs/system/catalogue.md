@@ -5,6 +5,11 @@ Generated from client examples, server-rendered initial markup, public TypeScrip
 - [Button](#button)
 - [Input](#input)
 - [Dropdown Menu](#dropdown-menu)
+- [Grouped Table](#grouped-table)
+- [Tree Table](#tree-table)
+- [Data Table](#data-table)
+- [Tree Picker](#tree-picker)
+- [Blog Grid](#blog-grid)
 - [Graphic Identity Card](#graphic-identity-card)
 - [Technical Information Card](#technical-information-card)
 - [Specimen Card](#specimen-card)
@@ -56,7 +61,6 @@ Generated from client examples, server-rendered initial markup, public TypeScrip
 - [Currency Input](#currency-input)
 - [Daily Agenda](#daily-agenda)
 - [Dashboard Grid](#dashboard-grid)
-- [Data Table](#data-table)
 - [Date Reel](#date-reel)
 - [Date Time Range Picker](#date-time-range-picker)
 - [Delivery Tracker](#delivery-tracker)
@@ -166,7 +170,6 @@ Generated from client examples, server-rendered initial markup, public TypeScrip
 - [Toggle Group](#toggle-group)
 - [Tooltip](#tooltip)
 - [Trace](#trace)
-- [Tree Table](#tree-table)
 - [Tree View](#tree-view)
 - [Triage Queue](#triage-queue)
 - [Virtualized List](#virtualized-list)
@@ -661,6 +664,1063 @@ Motion · Related transition and animation variables include --arrival, --ease-e
 ## Related
 
 Style sources · advanced-data.css, advanced-forms.css, base.css, catalogue.css, collection-motion.css, control-motion.css, documents.css, forms.css, insights.css, interactions.css, layers.css, motion.css, navigation-motion.css, press.css, print.css, responsive.css, showcase.css, studio.css, surface-motion.css, workspace.css
+
+# Grouped Table
+
+## Description
+
+Compare filtered subtotals by paper or stage. Collapse whole groups and switch preview widths without losing your selections.
+
+## Examples
+
+[Live example](http://localhost:4000/artifact#grouped-table)
+
+~~~tsx
+"use client"
+
+import "./artifact/artifact.css"
+
+import { editions, columns, rowId } from "./artifact/advanced-data-spec"
+
+import { useEffect, useRef, useState } from "react"
+
+import { GroupedTable } from "./artifact/advanced-data"
+
+import { Button } from "./artifact/controls"
+
+import { DevicePicker } from "./artifact/devices"
+
+function TierNote() {
+  const [tier, setTier] = useState("table")
+  const note = useRef<HTMLParagraphElement>(null)
+  useEffect(() => {
+    const host =
+      note.current?.parentElement?.querySelector<HTMLElement>(".am-records")
+    if (!host) return
+    const sync = () =>
+      setTier(
+        (host.dataset.layout ?? "table") +
+          " · " +
+          Math.round(host.getBoundingClientRect().width) +
+          "px container"
+      )
+    sync()
+    const observer = new ResizeObserver(sync)
+    observer.observe(host)
+    const watcher = new MutationObserver(sync)
+    watcher.observe(host, {
+      attributes: true,
+      attributeFilter: ["data-layout"],
+    })
+    return () => {
+      observer.disconnect()
+      watcher.disconnect()
+    }
+  }, [])
+  return (
+    <p ref={note}>
+      <small role="status">{tier}</small>
+    </p>
+  )
+}
+
+function GroupedEditions() {
+  const [device, setDevice] = useState("Desktop")
+  const [field, setField] = useState<"paper" | "status">("paper")
+  return (
+    <div className="am-stack">
+      <div className="am-data-line">
+        <Button
+          kind="quiet"
+          aria-pressed={field === "paper"}
+          onClick={() => setField("paper")}
+        >
+          By paper
+        </Button>
+        <Button
+          kind="quiet"
+          aria-pressed={field === "status"}
+          onClick={() => setField("status")}
+        >
+          By stage
+        </Button>
+        <DevicePicker value={device} set={setDevice} />
+      </div>
+      <div className="am-stack am-group-preview" data-width={device}>
+        <TierNote />
+        <GroupedTable
+          label="Production totals"
+          rows={editions}
+          columns={columns}
+          rowId={rowId}
+          groupBy={(row) => row[field]}
+          groupSummary={(items) =>
+            items.reduce((sum, row) => sum + row.copies, 0) + " copies"
+          }
+          pageSize={3}
+          pageSizes={[1, 2, 3]}
+        />
+      </div>
+    </div>
+  )
+}
+
+export default function Example() {
+  return (
+    <div className="am">
+      <GroupedEditions />
+    </div>
+  )
+}
+~~~
+
+### Example files
+
+See [usage.ts](../../apps/v4/components/artifact/usage.ts) under “Grouped Table” and the [catalogue](../../apps/v4/components/artifact/catalogue.tsx).
+
+## Variants
+
+Production totals
+
+## States
+
+Initial attributes by example, including nested controls
+
+- **Production totals** · pressed=true, pressed=false, expanded=false, selected, checked=false, expanded=true, disabled
+
+Related selectors include `[data-ready="true"]`, `[data-layout="compact"]`, `[data-width="Mobile"]`, `[data-width="Tablet"]`, `[aria-expanded="true"]`, `[data-depth="0"]`, `[data-checked="false"]`, `[data-depth]`, `:hover`, `[data-state="unchecked"]`, `[data-state="indeterminate"]`, `[data-type="password"]`, `[data-state="on"]`, `[aria-pressed="true"]`, `[data-device="Tablet"]`, `[data-device="Mobile"]`, `[data-device="Desktop"]`, `:active`, `:focus-visible`, `[aria-busy="true"]`, `[data-layout="vertical"]`, `[data-error="true"]`, `[data-open="false"]`, `:disabled`, `[data-device]`.
+
+## Props
+
+**GroupedTable** · [advanced-data.tsx](../../apps/v4/components/artifact/advanced-data.tsx)
+
+~~~tsx
+props: DataTableProps<T> & Required<Pick<DataTableProps<T>, "groupBy">>
+~~~
+
+**Button** · [controls.tsx](../../apps/v4/components/artifact/controls.tsx)
+
+~~~tsx
+{
+  kind = "solid",
+  size,
+  busy,
+  children,
+  className = "",
+  ...props
+}: ComponentProps<"button"> & {
+  kind?: "solid" | "quiet" | "danger" | "icon" | "text"
+  size?: ControlSize
+  busy?: boolean
+}
+~~~
+
+**DevicePicker** · [devices.tsx](../../apps/v4/components/artifact/devices.tsx)
+
+~~~tsx
+{
+  value,
+  set,
+}: {
+  value: string
+  set: (v: string) => void
+}
+~~~
+
+## Usage
+
+### When to use
+
+Choose a grouping key readers recognize and summarize only the filtered rows.
+
+### When not to use
+
+Avoid combining groups with different units into one subtotal.
+
+### Rules
+
+Data display · Use the public configuration above and keep callbacks in the owning view.
+
+### Content
+
+Adapt the example labels and values to the task.
+
+### Anti-slop
+
+Use the shared theme and density. Avoid per-instance decorative borders.
+
+### Limits
+
+Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: fine)`, `(pointer: coarse)`, `(max-width:320px)`, `filters (max-width: 65rem)`, `am-lane (min-width:12rem) and (max-width:16rem)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+
+## Accessibility
+
+Name each group and expose its expanded state. Check that selection survives a change of width.
+
+## Tokens
+
+--acid, --arrival, --card-pad, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --coral, --disabled, --ease, --ease-enter, --ease-exit, --ease-fade, --ease-move, --enter-scale, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --fog, --font-sans, --gap-fields, --gap-label, --gap-related, --gray, --hairline, --hidden, --hover, --icon, --icon-small, --indicator, --ink, --ink-motion, --ink-time, --layer-local, --leading-body, --line, --mark-large, --mark-medium, --menu, --menu-shadow, --mono, --motion, --motion-strength, --numeric, --on-primary, --pad-y, --paper, --popup-width, --press, --pressed, --primary, --red, --rest, --rose, --rule, --secondary, --selected, --sheet-radius, --shift, --space-1, --space-2, --space-3, --space-4, --space-6, --stock, --success, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --tree-indent, --unit, --weight-bold, --weight-medium
+
+Motion · Related transition and animation variables include --arrival, --ease, --ease-enter, --ease-exit, --ease-fade, --ease-move, --fast, --feedback, --float-time, --ink-motion, --ink-time, --menu, --motion, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
+
+## Related
+
+Style sources · advanced-data.css, advanced-forms.css, base.css, catalogue.css, collection-motion.css, control-motion.css, documents.css, editions.css, forms.css, insights.css, interactions.css, layers.css, navigation-motion.css, press.css, print.css, responsive.css, showcase.css, studio.css, surface-motion.css, workspace.css
+
+# Tree Table
+
+## Description
+
+Expand paper series to inspect individual editions. Sort siblings, expand all branches, or search across the hierarchy. Narrow containers show cards.
+
+## Examples
+
+[Live example](http://localhost:4000/artifact#tree-table)
+
+~~~tsx
+"use client"
+
+import "./artifact/artifact.css"
+
+import {
+  columns,
+  rowId,
+  type Edition,
+  editions,
+} from "./artifact/advanced-data-spec"
+
+import { useEffect, useRef, useState } from "react"
+
+import { DataTable, KeyValuePanel, TreeTable } from "./artifact/advanced-data"
+
+import { Button } from "./artifact/controls"
+
+function TierNote() {
+  const [tier, setTier] = useState("table")
+  const note = useRef<HTMLParagraphElement>(null)
+  useEffect(() => {
+    const host =
+      note.current?.parentElement?.querySelector<HTMLElement>(".am-records")
+    if (!host) return
+    const sync = () =>
+      setTier(
+        (host.dataset.layout ?? "table") +
+          " · " +
+          Math.round(host.getBoundingClientRect().width) +
+          "px container"
+      )
+    sync()
+    const observer = new ResizeObserver(sync)
+    observer.observe(host)
+    const watcher = new MutationObserver(sync)
+    watcher.observe(host, {
+      attributes: true,
+      attributeFilter: ["data-layout"],
+    })
+    return () => {
+      observer.disconnect()
+      watcher.disconnect()
+    }
+  }, [])
+  return (
+    <p ref={note}>
+      <small role="status">{tier}</small>
+    </p>
+  )
+}
+
+function RecordsDemo({
+  mode = "auto",
+  tree = false,
+}: {
+  mode?: "auto" | "cards" | "scroll"
+  tree?: boolean
+}) {
+  const [saved, setSaved] = useState<string[]>([])
+  const pinned = saved.length > 0 && (
+    <KeyValuePanel
+      title="Pinned editions"
+      items={saved.map((name) => ({
+        label: name,
+        value: (
+          <Button
+            kind="text"
+            aria-label={"Unpin " + name}
+            onClick={() => setSaved(saved.filter((id) => id !== name))}
+          >
+            Unpin
+          </Button>
+        ),
+      }))}
+    />
+  )
+  const props = {
+    mode,
+    label: "Edition register",
+    columns,
+    rowId,
+    pageSize: 4,
+    pageSizes: [4, 8, 16],
+    bulkActions: (ids: readonly string[], clear: () => void) => (
+      <Button
+        kind="quiet"
+        onClick={() => {
+          setSaved([...new Set([...saved, ...ids])])
+          clear()
+        }}
+      >
+        Pin selected
+      </Button>
+    ),
+    actions: (r: Edition) => (
+      <Button
+        kind="quiet"
+        aria-label={"Pin " + r.name}
+        aria-pressed={saved.includes(r.name)}
+        onClick={() =>
+          setSaved(
+            saved.includes(r.name)
+              ? saved.filter((id) => id !== r.name)
+              : [...saved, r.name]
+          )
+        }
+      >
+        {saved.includes(r.name) ? "Pinned" : "Pin"}
+      </Button>
+    ),
+  }
+  if (tree)
+    return (
+      <div className="am-stack">
+        {pinned}
+        <TreeTable<Edition>
+          {...props}
+          rows={["Linen", "Cotton", "Vellum"].map((paper) => {
+            const parts = editions.filter((e) => e.paper === paper)
+            return {
+              name: paper + " series",
+              place: new Set(parts.map((row) => row.place)).size + " studios",
+              status: "In review",
+              copies: parts.reduce((sum, e) => sum + e.copies, 0),
+              paper,
+              parts,
+            }
+          })}
+          childrenOf={(r) => r.parts}
+        />
+      </div>
+    )
+  return (
+    <div className="am-stack">
+      {pinned}
+      <TierNote />
+      <DataTable
+        {...props}
+        rows={editions}
+        details={(r) => (
+          <p>
+            {r.name} · {r.copies} copies on {r.paper.toLowerCase()} stock,
+            printed in {r.place}.
+          </p>
+        )}
+      />
+    </div>
+  )
+}
+
+export default function Example() {
+  return (
+    <div className="am">
+      <RecordsDemo tree />
+    </div>
+  )
+}
+~~~
+
+### Example files
+
+See [usage.ts](../../apps/v4/components/artifact/usage.ts) under “Tree Table” and the [catalogue](../../apps/v4/components/artifact/catalogue.tsx).
+
+## Variants
+
+Print runs
+
+## States
+
+Initial attributes by example, including nested controls
+
+- **Print runs** · expanded=false, selected, checked=false, pressed=false, disabled
+
+Related selectors include `[data-ready="true"]`, `[data-layout="compact"]`, `[aria-expanded="true"]`, `[data-depth="0"]`, `[data-checked="false"]`, `[data-depth]`, `:hover`, `[data-state="unchecked"]`, `[data-state="indeterminate"]`, `[data-type="password"]`, `[data-state="on"]`, `[aria-pressed="true"]`, `:active`, `:focus-visible`, `[aria-busy="true"]`, `[data-layout="vertical"]`, `[data-error="true"]`, `[data-open="false"]`, `:disabled`, `[data-device]`.
+
+## Props
+
+**DataTable** · [advanced-data.tsx](../../apps/v4/components/artifact/advanced-data.tsx)
+
+~~~tsx
+{
+  rows,
+  columns,
+  label,
+  rowId,
+  pageSize = 10,
+  pageSizes,
+  bulkActions,
+  groupBy,
+  groupSummary,
+  defaultExpanded = [],
+  primary,
+  actions,
+  details,
+  childrenOf,
+  selected,
+  onSelectionChange,
+  mode = "auto",
+  compactBelow: rawCompactBelow = 64,
+}: DataTableProps<T>
+~~~
+
+**KeyValuePanel** · [advanced-data.tsx](../../apps/v4/components/artifact/advanced-data.tsx)
+
+~~~tsx
+{
+  title,
+  items,
+  actions,
+}: {
+  title: string
+  items: readonly Pair[]
+  actions?: ReactNode
+}
+~~~
+
+**TreeTable** · [advanced-data.tsx](../../apps/v4/components/artifact/advanced-data.tsx)
+
+~~~tsx
+props: DataTableProps<T> & Required<Pick<DataTableProps<T>, "childrenOf">>
+~~~
+
+**Button** · [controls.tsx](../../apps/v4/components/artifact/controls.tsx)
+
+~~~tsx
+{
+  kind = "solid",
+  size,
+  busy,
+  children,
+  className = "",
+  ...props
+}: ComponentProps<"button"> & {
+  kind?: "solid" | "quiet" | "danger" | "icon" | "text"
+  size?: ControlSize
+  busy?: boolean
+}
+~~~
+
+## Usage
+
+### When to use
+
+Sort sibling rows within each parent so editions stay attached to the correct series.
+
+### When not to use
+
+Avoid flattening the hierarchy before filtering because matching children can lose their parent context.
+
+### Rules
+
+Data display · Use the public configuration above and keep callbacks in the owning view.
+
+### Content
+
+Adapt the example labels and values to the task.
+
+### Anti-slop
+
+Use the shared theme and density. Avoid per-instance decorative borders.
+
+### Limits
+
+Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: fine)`, `(pointer: coarse)`, `(max-width:320px)`, `am-lane (min-width:12rem) and (max-width:16rem)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+
+## Accessibility
+
+Name each expansion control, expose aria-expanded and retain the parent in filtered results.
+
+## Tokens
+
+--acid, --arrival, --card-pad, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --coral, --disabled, --ease, --ease-enter, --ease-exit, --ease-fade, --ease-move, --enter-scale, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --fog, --font-sans, --gap-fields, --gap-group, --gap-label, --gap-related, --gray, --hairline, --hidden, --hover, --icon, --icon-small, --indicator, --ink, --ink-motion, --ink-time, --layer-local, --leading-body, --line, --mark-large, --mark-medium, --menu, --menu-shadow, --mono, --motion, --motion-strength, --numeric, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rest, --rose, --rule, --secondary, --selected, --sheet-radius, --shift, --space-1, --space-2, --space-3, --space-4, --space-6, --stock, --success, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --tree-indent, --unit, --weight-bold, --weight-medium
+
+Motion · Related transition and animation variables include --arrival, --ease, --ease-enter, --ease-exit, --ease-fade, --ease-move, --fast, --feedback, --float-time, --ink-motion, --ink-time, --menu, --motion, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
+
+## Related
+
+Style sources · advanced-data.css, advanced-forms.css, base.css, catalogue.css, collection-motion.css, control-motion.css, documents.css, editions.css, forms.css, insights.css, interactions.css, layers.css, navigation-motion.css, press.css, print.css, responsive.css, showcase.css, studio.css, surface-motion.css, workspace.css
+
+# Data Table
+
+## Description
+
+Sort, filter and pin selected editions in bulk. Resize headers by dragging a divider or using its arrow keys. Selection and pagination survive layout changes. Below 64em the tablet tier keeps priority columns and moves the rest into expandable details; below 38em records become cards.
+
+## Examples
+
+[Live example](http://localhost:4000/artifact#data-table)
+
+~~~tsx
+"use client"
+
+import "./artifact/artifact.css"
+
+import {
+  columns,
+  rowId,
+  type Edition,
+  editions,
+} from "./artifact/advanced-data-spec"
+
+import { useEffect, useRef, useState } from "react"
+
+import { DataTable, KeyValuePanel, TreeTable } from "./artifact/advanced-data"
+
+import { Button } from "./artifact/controls"
+
+function TierNote() {
+  const [tier, setTier] = useState("table")
+  const note = useRef<HTMLParagraphElement>(null)
+  useEffect(() => {
+    const host =
+      note.current?.parentElement?.querySelector<HTMLElement>(".am-records")
+    if (!host) return
+    const sync = () =>
+      setTier(
+        (host.dataset.layout ?? "table") +
+          " · " +
+          Math.round(host.getBoundingClientRect().width) +
+          "px container"
+      )
+    sync()
+    const observer = new ResizeObserver(sync)
+    observer.observe(host)
+    const watcher = new MutationObserver(sync)
+    watcher.observe(host, {
+      attributes: true,
+      attributeFilter: ["data-layout"],
+    })
+    return () => {
+      observer.disconnect()
+      watcher.disconnect()
+    }
+  }, [])
+  return (
+    <p ref={note}>
+      <small role="status">{tier}</small>
+    </p>
+  )
+}
+
+function RecordsDemo({
+  mode = "auto",
+  tree = false,
+}: {
+  mode?: "auto" | "cards" | "scroll"
+  tree?: boolean
+}) {
+  const [saved, setSaved] = useState<string[]>([])
+  const pinned = saved.length > 0 && (
+    <KeyValuePanel
+      title="Pinned editions"
+      items={saved.map((name) => ({
+        label: name,
+        value: (
+          <Button
+            kind="text"
+            aria-label={"Unpin " + name}
+            onClick={() => setSaved(saved.filter((id) => id !== name))}
+          >
+            Unpin
+          </Button>
+        ),
+      }))}
+    />
+  )
+  const props = {
+    mode,
+    label: "Edition register",
+    columns,
+    rowId,
+    pageSize: 4,
+    pageSizes: [4, 8, 16],
+    bulkActions: (ids: readonly string[], clear: () => void) => (
+      <Button
+        kind="quiet"
+        onClick={() => {
+          setSaved([...new Set([...saved, ...ids])])
+          clear()
+        }}
+      >
+        Pin selected
+      </Button>
+    ),
+    actions: (r: Edition) => (
+      <Button
+        kind="quiet"
+        aria-label={"Pin " + r.name}
+        aria-pressed={saved.includes(r.name)}
+        onClick={() =>
+          setSaved(
+            saved.includes(r.name)
+              ? saved.filter((id) => id !== r.name)
+              : [...saved, r.name]
+          )
+        }
+      >
+        {saved.includes(r.name) ? "Pinned" : "Pin"}
+      </Button>
+    ),
+  }
+  if (tree)
+    return (
+      <div className="am-stack">
+        {pinned}
+        <TreeTable<Edition>
+          {...props}
+          rows={["Linen", "Cotton", "Vellum"].map((paper) => {
+            const parts = editions.filter((e) => e.paper === paper)
+            return {
+              name: paper + " series",
+              place: new Set(parts.map((row) => row.place)).size + " studios",
+              status: "In review",
+              copies: parts.reduce((sum, e) => sum + e.copies, 0),
+              paper,
+              parts,
+            }
+          })}
+          childrenOf={(r) => r.parts}
+        />
+      </div>
+    )
+  return (
+    <div className="am-stack">
+      {pinned}
+      <TierNote />
+      <DataTable
+        {...props}
+        rows={editions}
+        details={(r) => (
+          <p>
+            {r.name} · {r.copies} copies on {r.paper.toLowerCase()} stock,
+            printed in {r.place}.
+          </p>
+        )}
+      />
+    </div>
+  )
+}
+
+export default function Example() {
+  return (
+    <div className="am">
+      <RecordsDemo />
+    </div>
+  )
+}
+~~~
+
+### Example files
+
+See [usage.ts](../../apps/v4/components/artifact/usage.ts) under “Data Table” and the [catalogue](../../apps/v4/components/artifact/catalogue.tsx).
+
+## Variants
+
+Adaptive register · Record cards · Horizontal comparison
+
+## States
+
+Initial attributes by example, including nested controls
+
+- **Adaptive register** · expanded=false, selected, checked=false, pressed=false, disabled
+- **Record cards** · expanded=false, selected, checked=false, pressed=false, disabled
+- **Horizontal comparison** · expanded=false, checked=false, pressed=false, selected, disabled
+
+Related selectors include `[data-ready="true"]`, `[data-layout="compact"]`, `[aria-expanded="true"]`, `[data-depth="0"]`, `[data-checked="false"]`, `[data-depth]`, `:hover`, `[data-state="unchecked"]`, `[data-state="indeterminate"]`, `[data-type="password"]`, `[data-state="on"]`, `[aria-pressed="true"]`, `:active`, `:focus-visible`, `[aria-busy="true"]`, `[data-layout="vertical"]`, `[data-error="true"]`, `[data-open="false"]`, `:disabled`, `[data-device]`.
+
+## Props
+
+**DataTable** · [advanced-data.tsx](../../apps/v4/components/artifact/advanced-data.tsx)
+
+~~~tsx
+{
+  rows,
+  columns,
+  label,
+  rowId,
+  pageSize = 10,
+  pageSizes,
+  bulkActions,
+  groupBy,
+  groupSummary,
+  defaultExpanded = [],
+  primary,
+  actions,
+  details,
+  childrenOf,
+  selected,
+  onSelectionChange,
+  mode = "auto",
+  compactBelow: rawCompactBelow = 64,
+}: DataTableProps<T>
+~~~
+
+**KeyValuePanel** · [advanced-data.tsx](../../apps/v4/components/artifact/advanced-data.tsx)
+
+~~~tsx
+{
+  title,
+  items,
+  actions,
+}: {
+  title: string
+  items: readonly Pair[]
+  actions?: ReactNode
+}
+~~~
+
+**TreeTable** · [advanced-data.tsx](../../apps/v4/components/artifact/advanced-data.tsx)
+
+~~~tsx
+props: DataTableProps<T> & Required<Pick<DataTableProps<T>, "childrenOf">>
+~~~
+
+**Button** · [controls.tsx](../../apps/v4/components/artifact/controls.tsx)
+
+~~~tsx
+{
+  kind = "solid",
+  size,
+  busy,
+  children,
+  className = "",
+  ...props
+}: ComponentProps<"button"> & {
+  kind?: "solid" | "quiet" | "danger" | "icon" | "text"
+  size?: ControlSize
+  busy?: boolean
+}
+~~~
+
+## Usage
+
+### When to use
+
+Prioritize identifying fields and keep row identities stable so selection follows records through sorting and pagination.
+
+### When not to use
+
+Avoid placing the only record identifier in a low-priority column because narrow layouts may move it into details.
+
+### Rules
+
+Data display · Use the public configuration above and keep callbacks in the owning view.
+
+### Content
+
+Adapt the example labels and values to the task.
+
+### Anti-slop
+
+Use the shared theme and density. Avoid per-instance decorative borders.
+
+### Limits
+
+Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: fine)`, `(pointer: coarse)`, `(max-width:320px)`, `am-lane (min-width:12rem) and (max-width:16rem)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+
+## Accessibility
+
+Use stable row IDs and mark a primary column. Check sort announcements and resize the focused divider with arrow keys. Switch widths after selecting a row.
+
+## Tokens
+
+--acid, --arrival, --card-pad, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --coral, --disabled, --ease, --ease-enter, --ease-exit, --ease-fade, --ease-move, --enter-scale, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --fog, --font-sans, --gap-fields, --gap-group, --gap-label, --gap-related, --gray, --hairline, --hidden, --hover, --icon, --icon-small, --indicator, --ink, --ink-motion, --ink-time, --layer-local, --leading-body, --line, --mark-large, --mark-medium, --menu, --menu-shadow, --mono, --motion, --motion-strength, --numeric, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rest, --rose, --rule, --secondary, --selected, --sheet-radius, --shift, --space-1, --space-2, --space-3, --space-4, --space-6, --stock, --success, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --tree-indent, --unit, --weight-bold, --weight-medium
+
+Motion · Related transition and animation variables include --arrival, --ease, --ease-enter, --ease-exit, --ease-fade, --ease-move, --fast, --feedback, --float-time, --ink-motion, --ink-time, --menu, --motion, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
+
+## Related
+
+Style sources · advanced-data.css, advanced-forms.css, base.css, catalogue.css, collection-motion.css, control-motion.css, documents.css, editions.css, forms.css, insights.css, interactions.css, layers.css, navigation-motion.css, press.css, print.css, responsive.css, showcase.css, studio.css, surface-motion.css, workspace.css
+
+# Tree Picker
+
+## Description
+
+Choose folders or individual editions. Search narrows folder selection to matching items and keeps earlier choices.
+
+## Examples
+
+[Live example](http://localhost:4000/artifact#tree-picker)
+
+~~~tsx
+"use client"
+
+import "./artifact/artifact.css"
+
+import { nodes } from "./artifact/advanced-data-spec"
+
+import { useState } from "react"
+
+import { TreePicker } from "./artifact/advanced-data"
+
+function PickEditions() {
+  const [value, select] = useState(["Baltic atlas"])
+  return (
+    <TreePicker
+      label="editions"
+      nodes={nodes}
+      defaultExpanded={["Proof"]}
+      value={value}
+      onChange={select}
+    />
+  )
+}
+
+export default function Example() {
+  return (
+    <div className="am">
+      <PickEditions />
+    </div>
+  )
+}
+~~~
+
+### Example files
+
+See [usage.ts](../../apps/v4/components/artifact/usage.ts) under “Tree Picker” and the [catalogue](../../apps/v4/components/artifact/catalogue.tsx).
+
+## Variants
+
+Edition selection
+
+## States
+
+Initial attributes by example, including nested controls
+
+- **Edition selection** · checked=false, expanded=false, checked=mixed, expanded=true, checked=true, checked
+
+Related selectors include `[data-layout="compact"]`, `[aria-expanded="true"]`, `[aria-checked="true"]`, `:hover`, `[data-state="unchecked"]`, `[data-state="indeterminate"]`, `[data-type="password"]`, `[data-state="on"]`, `[aria-pressed="true"]`, `:active`, `:focus-visible`, `[aria-busy="true"]`, `[data-layout="vertical"]`, `[data-error="true"]`, `[data-open="false"]`, `:disabled`.
+
+## Props
+
+**TreePicker** · [advanced-data.tsx](../../apps/v4/components/artifact/advanced-data.tsx)
+
+~~~tsx
+{
+  nodes,
+  label,
+  value,
+  onChange,
+  defaultExpanded = [],
+}: {
+  nodes: readonly TreeNode[]
+  label: string
+  value: readonly string[]
+  onChange: (ids: string[]) => void
+  defaultExpanded?: readonly string[]
+}
+~~~
+
+## Usage
+
+### When to use
+
+Use unique leaf IDs and show the selected count when folders are closed.
+
+### When not to use
+
+Avoid changing hidden selections when the user selects search results.
+
+### Rules
+
+Forms · Use the public configuration above and keep callbacks in the owning view.
+
+### Content
+
+Adapt the example labels and values to the task.
+
+### Anti-slop
+
+Use the shared theme and density. Avoid per-instance decorative borders.
+
+### Limits
+
+Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: coarse)`, `(max-width:320px)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+
+## Accessibility
+
+Verify mixed checkboxes, branch expansion with Space and selection after clearing a query.
+
+## Tokens
+
+--acid, --arrival, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --coral, --ease-enter, --ease-exit, --ease-fade, --ease-move, --enter-scale, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --font-sans, --gap-fields, --gap-label, --gap-related, --gray, --hairline, --hidden, --hover, --icon-small, --indicator, --ink, --ink-motion, --ink-time, --layer-local, --leading-body, --line, --mark-large, --menu, --motion, --motion-strength, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rest, --rose, --rule, --secondary, --selected, --sheet-radius, --shift, --space-1, --space-2, --space-3, --space-6, --stock, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --tree-indent, --unit, --weight-medium
+
+Motion · Related transition and animation variables include --arrival, --ease-enter, --ease-exit, --ease-fade, --ease-move, --fast, --feedback, --float-time, --ink-motion, --ink-time, --menu, --motion, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
+
+## Related
+
+Style sources · advanced-data.css, advanced-forms.css, base.css, catalogue.css, collection-motion.css, control-motion.css, documents.css, editions.css, forms.css, insights.css, interactions.css, layers.css, navigation-motion.css, press.css, print.css, responsive.css, showcase.css, studio.css, workspace.css
+
+# Blog Grid
+
+## Description
+
+Filter a responsive journal by topic and read articles inline. Supply a link instead for full posts.
+
+## Examples
+
+[Live example](http://localhost:4000/artifact#blog-grid)
+
+~~~tsx
+"use client"
+
+import "./artifact/artifact.css"
+
+import { BlogGrid } from "./artifact/advanced-data"
+
+function Journal() {
+  return (
+    <BlogGrid
+      label="Studio journal"
+      posts={[
+        {
+          id: "type",
+          title: "When to cut a new italic",
+          category: "Type",
+          byline: "Noa Lind · May 12",
+          summary:
+            "A proof in a single weight can hide how much space a slanted letter needs.",
+          cover: <span aria-hidden="true">Aa</span>,
+          body: (
+            <p>
+              Set the same sentence twice, first in roman and then in italic.
+              Compare the spaces around the f and the y before adjusting the
+              width of the whole line.
+            </p>
+          ),
+        },
+        {
+          id: "ink",
+          title: "Two inks, three colors",
+          category: "Process",
+          byline: "Eva Park · May 8",
+          summary:
+            "A second pass through the press can give a small palette an extra color.",
+          cover: <span aria-hidden="true">02</span>,
+          body: (
+            <p>
+              Print a small patch of each ink, then overlap them on the actual
+              paper. Let the sheet dry before comparing it with the intended
+              color in daylight.
+            </p>
+          ),
+        },
+        {
+          id: "space",
+          title: "The quiet side of a page",
+          category: "Type",
+          byline: "Ali Chen · Apr 24",
+          summary:
+            "Finding a comfortable margin starts with the reader’s hand.",
+          cover: <span aria-hidden="true">¶</span>,
+          body: (
+            <p>
+              Fold a test sheet to its final size. Hold it as you would on the
+              train and mark where your thumb rests. Use that mark to set the
+              outside margin.
+            </p>
+          ),
+        },
+      ]}
+    />
+  )
+}
+
+export default function Example() {
+  return (
+    <div className="am">
+      <Journal />
+    </div>
+  )
+}
+~~~
+
+### Example files
+
+See [usage.ts](../../apps/v4/components/artifact/usage.ts) under “Blog Grid” and the [catalogue](../../apps/v4/components/artifact/catalogue.tsx).
+
+## Variants
+
+Studio journal
+
+## States
+
+Initial attributes by example, including nested controls
+
+- **Studio journal** · pressed=true, pressed=false, expanded=false
+
+Related selectors include `[data-layout="compact"]`, `:hover`, `[data-state="on"]`, `[aria-pressed="true"]`, `:active`, `:focus-visible`, `[aria-busy="true"]`, `[data-layout="vertical"]`, `[data-open="false"]`, `:disabled`.
+
+## Props
+
+**BlogGrid** · [advanced-data.tsx](../../apps/v4/components/artifact/advanced-data.tsx)
+
+~~~tsx
+{
+  posts,
+  label,
+}: {
+  posts: readonly BlogPost[]
+  label: string
+}
+~~~
+
+## Usage
+
+### When to use
+
+Use short summaries and descriptive article titles. Supply a body or a destination for each story.
+
+### When not to use
+
+Avoid placing essential text only inside a cover.
+
+### Rules
+
+Blocks · Use the public configuration above and keep callbacks in the owning view.
+
+### Content
+
+Adapt the example labels and values to the task.
+
+### Anti-slop
+
+Use the shared theme and density. Avoid per-instance decorative borders.
+
+### Limits
+
+Related conditions include `(hover: hover) and (pointer: fine)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
+
+## Accessibility
+
+Keep the active topic pressed and give each reading action a unique accessible name.
+
+## Tokens
+
+--accent, --card-pad, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-pad, --control-radius, --ease-enter, --ease-fade, --ease-move, --fast, --feedback, --fog, --font-heading, --gap-fields, --gap-related, --gray, --hairline, --handle-press, --hover, --ink, --ink-motion, --ink-time, --layer-local, --leading-body, --menu, --motion, --motion-strength, --on-accent, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rose, --rule, --secondary, --selected, --sheet-radius, --shift, --space-1, --space-2, --stock, --text-masthead, --text-title, --tracking-body, --tracking-display, --weight-bold, --weight-medium
+
+Motion · Related transition and animation variables include --ease-enter, --ease-fade, --ease-move, --fast, --feedback, --ink-motion, --ink-time, --menu, --motion, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
+
+## Related
+
+Style sources · advanced-data.css, advanced-forms.css, base.css, catalogue.css, collection-motion.css, control-motion.css, documents.css, forms.css, insights.css, interactions.css, layers.css, navigation-motion.css, print.css, showcase.css, studio.css, workspace.css
 
 # Graphic Identity Card
 
@@ -7579,281 +8639,6 @@ Motion · Related transition and animation variables include --arrival, --ease, 
 ## Related
 
 Style sources · base.css, control-motion.css, surface-motion.css, workspace.css
-
-# Data Table
-
-## Description
-
-Sort, filter and pin editions. Resize headers by dragging a divider or using its arrow keys. Selection and pagination survive layout changes. Below 64em the tablet tier keeps priority columns and moves the rest into expandable details; below 38em records become cards.
-
-## Examples
-
-[Live example](http://localhost:4000/artifact#data-table)
-
-~~~tsx
-"use client"
-
-import "./artifact/artifact.css"
-
-import {
-  columns,
-  rowId,
-  type Edition,
-  editions,
-} from "./artifact/advanced-data-spec"
-
-import { useEffect, useRef, useState } from "react"
-
-import { DataTable, KeyValuePanel, TreeTable } from "./artifact/advanced-data"
-
-import { Button } from "./artifact/controls"
-
-function TierNote() {
-  const [tier, setTier] = useState("table")
-  const note = useRef<HTMLParagraphElement>(null)
-  useEffect(() => {
-    const host =
-      note.current?.parentElement?.querySelector<HTMLElement>(".am-records")
-    if (!host) return
-    const sync = () =>
-      setTier(
-        (host.dataset.layout ?? "table") +
-          " · " +
-          Math.round(host.getBoundingClientRect().width) +
-          "px container"
-      )
-    sync()
-    const observer = new ResizeObserver(sync)
-    observer.observe(host)
-    const watcher = new MutationObserver(sync)
-    watcher.observe(host, {
-      attributes: true,
-      attributeFilter: ["data-layout"],
-    })
-    return () => {
-      observer.disconnect()
-      watcher.disconnect()
-    }
-  }, [])
-  return (
-    <p ref={note}>
-      <small role="status">{tier}</small>
-    </p>
-  )
-}
-
-function RecordsDemo({
-  mode = "auto",
-  tree = false,
-}: {
-  mode?: "auto" | "cards" | "scroll"
-  tree?: boolean
-}) {
-  const [saved, setSaved] = useState<string[]>([])
-  const pinned = saved.length > 0 && (
-    <KeyValuePanel
-      title="Pinned editions"
-      items={saved.map((name) => ({
-        label: name,
-        value: (
-          <Button
-            kind="text"
-            aria-label={"Unpin " + name}
-            onClick={() => setSaved(saved.filter((id) => id !== name))}
-          >
-            Unpin
-          </Button>
-        ),
-      }))}
-    />
-  )
-  const props = {
-    mode,
-    label: "Edition register",
-    columns,
-    rowId,
-    pageSize: 4,
-    actions: (r: Edition) => (
-      <Button
-        kind="quiet"
-        aria-label={"Pin " + r.name}
-        aria-pressed={saved.includes(r.name)}
-        onClick={() =>
-          setSaved(
-            saved.includes(r.name)
-              ? saved.filter((id) => id !== r.name)
-              : [...saved, r.name]
-          )
-        }
-      >
-        {saved.includes(r.name) ? "Pinned" : "Pin"}
-      </Button>
-    ),
-  }
-  if (tree)
-    return (
-      <div className="am-stack">
-        {pinned}
-        <TreeTable<Edition>
-          {...props}
-          rows={["Linen", "Cotton", "Vellum"].map((paper) => {
-            const parts = editions.filter((e) => e.paper === paper)
-            return {
-              name: paper + " series",
-              place: new Set(parts.map((row) => row.place)).size + " studios",
-              status: "In review",
-              copies: parts.reduce((sum, e) => sum + e.copies, 0),
-              paper,
-              parts,
-            }
-          })}
-          childrenOf={(r) => r.parts}
-        />
-      </div>
-    )
-  return (
-    <div className="am-stack">
-      {pinned}
-      <TierNote />
-      <DataTable
-        {...props}
-        rows={editions}
-        details={(r) => (
-          <p>
-            {r.name} · {r.copies} copies on {r.paper.toLowerCase()} stock,
-            printed in {r.place}.
-          </p>
-        )}
-      />
-    </div>
-  )
-}
-
-export default function Example() {
-  return (
-    <div className="am">
-      <RecordsDemo />
-    </div>
-  )
-}
-~~~
-
-### Example files
-
-See [usage.ts](../../apps/v4/components/artifact/usage.ts) under “Data Table” and the [catalogue](../../apps/v4/components/artifact/catalogue.tsx).
-
-## Variants
-
-Adaptive register · Record cards · Horizontal comparison
-
-## States
-
-Initial attributes by example, including nested controls
-
-- **Adaptive register** · expanded=false, selected, checked=false, pressed=false, disabled
-- **Record cards** · expanded=false, selected, checked=false, pressed=false, disabled
-- **Horizontal comparison** · expanded=false, checked=false, pressed=false, disabled
-
-Related selectors include `[data-ready="true"]`, `[data-layout="compact"]`, `:hover`, `[data-state="unchecked"]`, `[data-state="indeterminate"]`, `[data-type="password"]`, `[data-state="on"]`, `[aria-pressed="true"]`, `[aria-expanded="true"]`, `:active`, `:focus-visible`, `[aria-busy="true"]`, `[data-layout="vertical"]`, `[data-error="true"]`, `[data-open="false"]`, `:disabled`, `[data-device]`.
-
-## Props
-
-**DataTable** · [advanced-data.tsx](../../apps/v4/components/artifact/advanced-data.tsx)
-
-~~~tsx
-{
-  rows,
-  columns,
-  label,
-  rowId,
-  pageSize = 10,
-  primary,
-  actions,
-  details,
-  childrenOf,
-  selected,
-  onSelectionChange,
-  mode = "auto",
-  compactBelow: rawCompactBelow = 64,
-}: DataTableProps<T>
-~~~
-
-**KeyValuePanel** · [advanced-data.tsx](../../apps/v4/components/artifact/advanced-data.tsx)
-
-~~~tsx
-{
-  title,
-  items,
-  actions,
-}: {
-  title: string
-  items: readonly Pair[]
-  actions?: ReactNode
-}
-~~~
-
-**TreeTable** · [advanced-data.tsx](../../apps/v4/components/artifact/advanced-data.tsx)
-
-~~~tsx
-props: DataTableProps<T> & Required<Pick<DataTableProps<T>, "childrenOf">>
-~~~
-
-**Button** · [controls.tsx](../../apps/v4/components/artifact/controls.tsx)
-
-~~~tsx
-{
-  kind = "solid",
-  size,
-  busy,
-  children,
-  className = "",
-  ...props
-}: ComponentProps<"button"> & {
-  kind?: "solid" | "quiet" | "danger" | "icon" | "text"
-  size?: ControlSize
-  busy?: boolean
-}
-~~~
-
-## Usage
-
-### When to use
-
-Prioritize identifying fields and keep row identities stable so selection follows records through sorting and pagination.
-
-### When not to use
-
-Avoid placing the only record identifier in a low-priority column because narrow layouts may move it into details.
-
-### Rules
-
-Data display · Use the public configuration above and keep callbacks in the owning view.
-
-### Content
-
-Adapt the example labels and values to the task.
-
-### Anti-slop
-
-Use the shared theme and density. Avoid per-instance decorative borders.
-
-### Limits
-
-Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: fine)`, `(pointer: coarse)`, `(max-width:320px)`, `am-lane (min-width:12rem) and (max-width:16rem)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
-
-## Accessibility
-
-Use stable row IDs and mark a primary column. Check sort announcements and resize the focused divider with arrow keys. Switch widths after selecting a row.
-
-## Tokens
-
---acid, --arrival, --card-pad, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --coral, --disabled, --ease, --ease-enter, --ease-exit, --ease-fade, --enter-scale, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --fog, --font-sans, --gap-fields, --gap-group, --gap-label, --gap-related, --gray, --hairline, --hidden, --hover, --indicator, --ink, --ink-motion, --ink-time, --layer-local, --leading-body, --line, --mark-large, --mark-medium, --menu, --menu-shadow, --mono, --motion, --motion-strength, --numeric, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rest, --rose, --rule, --secondary, --selected, --sheet-radius, --shift, --space-1, --space-2, --space-3, --space-4, --space-6, --success, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-bold, --weight-medium
-
-Motion · Related transition and animation variables include --arrival, --ease, --ease-enter, --ease-exit, --ease-fade, --fast, --feedback, --float-time, --ink-motion, --ink-time, --menu, --motion, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
-
-## Related
-
-Style sources · advanced-data.css, advanced-forms.css, base.css, catalogue.css, collection-motion.css, control-motion.css, documents.css, editions.css, forms.css, insights.css, interactions.css, layers.css, navigation-motion.css, press.css, print.css, responsive.css, showcase.css, studio.css, surface-motion.css, workspace.css
 
 # Date Reel
 
@@ -22302,279 +23087,6 @@ Motion · Related transition and animation variables include --ease, --ease-ente
 ## Related
 
 Style sources · base.css, documents.css
-
-# Tree Table
-
-## Description
-
-Expand paper series to inspect individual editions. Sort siblings and search across the hierarchy.
-
-## Examples
-
-[Live example](http://localhost:4000/artifact#tree-table)
-
-~~~tsx
-"use client"
-
-import "./artifact/artifact.css"
-
-import {
-  columns,
-  rowId,
-  type Edition,
-  editions,
-} from "./artifact/advanced-data-spec"
-
-import { useEffect, useRef, useState } from "react"
-
-import { DataTable, KeyValuePanel, TreeTable } from "./artifact/advanced-data"
-
-import { Button } from "./artifact/controls"
-
-function TierNote() {
-  const [tier, setTier] = useState("table")
-  const note = useRef<HTMLParagraphElement>(null)
-  useEffect(() => {
-    const host =
-      note.current?.parentElement?.querySelector<HTMLElement>(".am-records")
-    if (!host) return
-    const sync = () =>
-      setTier(
-        (host.dataset.layout ?? "table") +
-          " · " +
-          Math.round(host.getBoundingClientRect().width) +
-          "px container"
-      )
-    sync()
-    const observer = new ResizeObserver(sync)
-    observer.observe(host)
-    const watcher = new MutationObserver(sync)
-    watcher.observe(host, {
-      attributes: true,
-      attributeFilter: ["data-layout"],
-    })
-    return () => {
-      observer.disconnect()
-      watcher.disconnect()
-    }
-  }, [])
-  return (
-    <p ref={note}>
-      <small role="status">{tier}</small>
-    </p>
-  )
-}
-
-function RecordsDemo({
-  mode = "auto",
-  tree = false,
-}: {
-  mode?: "auto" | "cards" | "scroll"
-  tree?: boolean
-}) {
-  const [saved, setSaved] = useState<string[]>([])
-  const pinned = saved.length > 0 && (
-    <KeyValuePanel
-      title="Pinned editions"
-      items={saved.map((name) => ({
-        label: name,
-        value: (
-          <Button
-            kind="text"
-            aria-label={"Unpin " + name}
-            onClick={() => setSaved(saved.filter((id) => id !== name))}
-          >
-            Unpin
-          </Button>
-        ),
-      }))}
-    />
-  )
-  const props = {
-    mode,
-    label: "Edition register",
-    columns,
-    rowId,
-    pageSize: 4,
-    actions: (r: Edition) => (
-      <Button
-        kind="quiet"
-        aria-label={"Pin " + r.name}
-        aria-pressed={saved.includes(r.name)}
-        onClick={() =>
-          setSaved(
-            saved.includes(r.name)
-              ? saved.filter((id) => id !== r.name)
-              : [...saved, r.name]
-          )
-        }
-      >
-        {saved.includes(r.name) ? "Pinned" : "Pin"}
-      </Button>
-    ),
-  }
-  if (tree)
-    return (
-      <div className="am-stack">
-        {pinned}
-        <TreeTable<Edition>
-          {...props}
-          rows={["Linen", "Cotton", "Vellum"].map((paper) => {
-            const parts = editions.filter((e) => e.paper === paper)
-            return {
-              name: paper + " series",
-              place: new Set(parts.map((row) => row.place)).size + " studios",
-              status: "In review",
-              copies: parts.reduce((sum, e) => sum + e.copies, 0),
-              paper,
-              parts,
-            }
-          })}
-          childrenOf={(r) => r.parts}
-        />
-      </div>
-    )
-  return (
-    <div className="am-stack">
-      {pinned}
-      <TierNote />
-      <DataTable
-        {...props}
-        rows={editions}
-        details={(r) => (
-          <p>
-            {r.name} · {r.copies} copies on {r.paper.toLowerCase()} stock,
-            printed in {r.place}.
-          </p>
-        )}
-      />
-    </div>
-  )
-}
-
-export default function Example() {
-  return (
-    <div className="am">
-      <RecordsDemo tree />
-    </div>
-  )
-}
-~~~
-
-### Example files
-
-See [usage.ts](../../apps/v4/components/artifact/usage.ts) under “Tree Table” and the [catalogue](../../apps/v4/components/artifact/catalogue.tsx).
-
-## Variants
-
-Print runs
-
-## States
-
-Initial attributes by example, including nested controls
-
-- **Print runs** · expanded=false, selected, checked=false, pressed=false, disabled
-
-Related selectors include `[data-ready="true"]`, `[data-layout="compact"]`, `:hover`, `[data-state="unchecked"]`, `[data-state="indeterminate"]`, `[data-type="password"]`, `[data-state="on"]`, `[aria-pressed="true"]`, `[aria-expanded="true"]`, `:active`, `:focus-visible`, `[aria-busy="true"]`, `[data-layout="vertical"]`, `[data-error="true"]`, `[data-open="false"]`, `:disabled`, `[data-device]`.
-
-## Props
-
-**DataTable** · [advanced-data.tsx](../../apps/v4/components/artifact/advanced-data.tsx)
-
-~~~tsx
-{
-  rows,
-  columns,
-  label,
-  rowId,
-  pageSize = 10,
-  primary,
-  actions,
-  details,
-  childrenOf,
-  selected,
-  onSelectionChange,
-  mode = "auto",
-  compactBelow: rawCompactBelow = 64,
-}: DataTableProps<T>
-~~~
-
-**KeyValuePanel** · [advanced-data.tsx](../../apps/v4/components/artifact/advanced-data.tsx)
-
-~~~tsx
-{
-  title,
-  items,
-  actions,
-}: {
-  title: string
-  items: readonly Pair[]
-  actions?: ReactNode
-}
-~~~
-
-**TreeTable** · [advanced-data.tsx](../../apps/v4/components/artifact/advanced-data.tsx)
-
-~~~tsx
-props: DataTableProps<T> & Required<Pick<DataTableProps<T>, "childrenOf">>
-~~~
-
-**Button** · [controls.tsx](../../apps/v4/components/artifact/controls.tsx)
-
-~~~tsx
-{
-  kind = "solid",
-  size,
-  busy,
-  children,
-  className = "",
-  ...props
-}: ComponentProps<"button"> & {
-  kind?: "solid" | "quiet" | "danger" | "icon" | "text"
-  size?: ControlSize
-  busy?: boolean
-}
-~~~
-
-## Usage
-
-### When to use
-
-Sort sibling rows within each parent so editions stay attached to the correct series.
-
-### When not to use
-
-Avoid flattening the hierarchy before filtering because matching children can lose their parent context.
-
-### Rules
-
-Data display · Use the public configuration above and keep callbacks in the owning view.
-
-### Content
-
-Adapt the example labels and values to the task.
-
-### Anti-slop
-
-Use the shared theme and density. Avoid per-instance decorative borders.
-
-### Limits
-
-Related conditions include `(hover: hover) and (pointer: fine)`, `(pointer: fine)`, `(pointer: coarse)`, `(max-width:320px)`, `am-lane (min-width:12rem) and (max-width:16rem)`. See [responsive rules](../../apps/v4/components/artifact/responsive.css).
-
-## Accessibility
-
-Name each expansion control, expose aria-expanded and retain the parent in filtered results.
-
-## Tokens
-
---acid, --arrival, --card-pad, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --coral, --disabled, --ease, --ease-enter, --ease-exit, --ease-fade, --enter-scale, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --fog, --font-sans, --gap-fields, --gap-group, --gap-label, --gap-related, --gray, --hairline, --hidden, --hover, --indicator, --ink, --ink-motion, --ink-time, --layer-local, --leading-body, --line, --mark-large, --mark-medium, --menu, --menu-shadow, --mono, --motion, --motion-strength, --numeric, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rest, --rose, --rule, --secondary, --selected, --sheet-radius, --shift, --space-1, --space-2, --space-3, --space-4, --space-6, --success, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-bold, --weight-medium
-
-Motion · Related transition and animation variables include --arrival, --ease, --ease-enter, --ease-exit, --ease-fade, --fast, --feedback, --float-time, --ink-motion, --ink-time, --menu, --motion, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
-
-## Related
-
-Style sources · advanced-data.css, advanced-forms.css, base.css, catalogue.css, collection-motion.css, control-motion.css, documents.css, editions.css, forms.css, insights.css, interactions.css, layers.css, navigation-motion.css, press.css, print.css, responsive.css, showcase.css, studio.css, surface-motion.css, workspace.css
 
 # Tree View
 

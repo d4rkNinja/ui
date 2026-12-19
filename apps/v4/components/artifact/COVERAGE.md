@@ -76,6 +76,9 @@ Visual review includes both appearances with screenshot regression checks at 375
 
 Each link includes a responsive preview, usage and accessibility notes.
 
+- [Grouped Table](http://localhost:4000/artifact#grouped-table)
+- [Tree Picker](http://localhost:4000/artifact#tree-picker)
+- [Blog Grid](http://localhost:4000/artifact#blog-grid)
 - [Data Table](http://localhost:4000/artifact#data-table)
 - [Tree Table](http://localhost:4000/artifact#tree-table)
 - [Tree View](http://localhost:4000/artifact#tree-view)

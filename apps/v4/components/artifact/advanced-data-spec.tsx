@@ -4,10 +4,12 @@ import { useEffect, useRef, useState } from "react"
 
 import {
   ActivityFeed,
+  BlogGrid,
   ComparisonTable,
   DataTable,
   DescriptionList,
   FilterBuilder,
+  GroupedTable,
   Heatmap,
   KeyValuePanel,
   matchesFilter,
@@ -17,6 +19,7 @@ import {
   SearchToolbar,
   Sparkline,
   Timeline,
+  TreePicker,
   TreeTable,
   TreeView,
   VirtualizedList,
@@ -25,6 +28,7 @@ import {
   type TreeNode,
 } from "./advanced-data"
 import { Button } from "./controls"
+import { DevicePicker } from "./devices"
 import type { Spec } from "./spec"
 
 export type Edition = {
@@ -195,6 +199,18 @@ export function RecordsDemo({
     columns,
     rowId,
     pageSize: 4,
+    pageSizes: [4, 8, 16],
+    bulkActions: (ids: readonly string[], clear: () => void) => (
+      <Button
+        kind="quiet"
+        onClick={() => {
+          setSaved([...new Set([...saved, ...ids])])
+          clear()
+        }}
+      >
+        Pin selected
+      </Button>
+    ),
     actions: (r: Edition) => (
       <Button
         kind="quiet"
@@ -380,11 +396,144 @@ function InspectorDemo() {
     </div>
   )
 }
+
+function GroupedEditions() {
+  const [device, setDevice] = useState("Desktop")
+  const [field, setField] = useState<"paper" | "status">("paper")
+  return (
+    <div className="am-stack">
+      <div className="am-data-line">
+        <Button
+          kind="quiet"
+          aria-pressed={field === "paper"}
+          onClick={() => setField("paper")}
+        >
+          By paper
+        </Button>
+        <Button
+          kind="quiet"
+          aria-pressed={field === "status"}
+          onClick={() => setField("status")}
+        >
+          By stage
+        </Button>
+        <DevicePicker value={device} set={setDevice} />
+      </div>
+      <div className="am-stack am-group-preview" data-width={device}>
+        <TierNote />
+        <GroupedTable
+          label="Production totals"
+          rows={editions}
+          columns={columns}
+          rowId={rowId}
+          groupBy={(row) => row[field]}
+          groupSummary={(items) =>
+            items.reduce((sum, row) => sum + row.copies, 0) + " copies"
+          }
+          pageSize={3}
+          pageSizes={[1, 2, 3]}
+        />
+      </div>
+    </div>
+  )
+}
+
+function PickEditions() {
+  const [value, select] = useState(["Baltic atlas"])
+  return (
+    <TreePicker
+      label="editions"
+      nodes={nodes}
+      defaultExpanded={["Proof"]}
+      value={value}
+      onChange={select}
+    />
+  )
+}
+
+function Journal() {
+  return (
+    <BlogGrid
+      label="Studio journal"
+      posts={[
+        {
+          id: "type",
+          title: "When to cut a new italic",
+          category: "Type",
+          byline: "Noa Lind · May 12",
+          summary:
+            "A proof in a single weight can hide how much space a slanted letter needs.",
+          cover: <span aria-hidden="true">Aa</span>,
+          body: (
+            <p>
+              Set the same sentence twice, first in roman and then in italic.
+              Compare the spaces around the f and the y before adjusting the
+              width of the whole line.
+            </p>
+          ),
+        },
+        {
+          id: "ink",
+          title: "Two inks, three colors",
+          category: "Process",
+          byline: "Eva Park · May 8",
+          summary:
+            "A second pass through the press can give a small palette an extra color.",
+          cover: <span aria-hidden="true">02</span>,
+          body: (
+            <p>
+              Print a small patch of each ink, then overlap them on the actual
+              paper. Let the sheet dry before comparing it with the intended
+              color in daylight.
+            </p>
+          ),
+        },
+        {
+          id: "space",
+          title: "The quiet side of a page",
+          category: "Type",
+          byline: "Ali Chen · Apr 24",
+          summary:
+            "Finding a comfortable margin starts with the reader’s hand.",
+          cover: <span aria-hidden="true">¶</span>,
+          body: (
+            <p>
+              Fold a test sheet to its final size. Hold it as you would on the
+              train and mark where your thumb rests. Use that mark to set the
+              outside margin.
+            </p>
+          ),
+        },
+      ]}
+    />
+  )
+}
+
 export const advancedDataSpecs = {
+  "Grouped Table": {
+    category: "Data display",
+    summary:
+      "Compare filtered subtotals by paper or stage. Collapse whole groups and switch preview widths without losing your selections.",
+    surface: "plain",
+    variants: { "Production totals": <GroupedEditions /> },
+  },
+  "Tree Picker": {
+    category: "Forms",
+    summary:
+      "Choose folders or individual editions. Search narrows folder selection to matching items and keeps earlier choices.",
+    variants: { "Edition selection": <PickEditions /> },
+  },
+  "Blog Grid": {
+    category: "Blocks",
+    summary:
+      "Filter a responsive journal by topic and read articles inline. Supply a link instead for full posts.",
+    surface: "plain",
+    variants: { "Studio journal": <Journal /> },
+  },
   "Data Table": {
     category: "Data display",
     summary:
-      "Sort, filter and pin editions. Resize headers by dragging a divider or using its arrow keys. Selection and pagination survive layout changes. Below 64em the tablet tier keeps priority columns and moves the rest into expandable details; below 38em records become cards.",
+      "Sort, filter and pin selected editions in bulk. Resize headers by dragging a divider or using its arrow keys. Selection and pagination survive layout changes. Below 64em the tablet tier keeps priority columns and moves the rest into expandable details; below 38em records become cards.",
     surface: "plain",
     variants: {
       "Adaptive register": <RecordsDemo />,
@@ -395,7 +544,7 @@ export const advancedDataSpecs = {
   "Tree Table": {
     category: "Data display",
     summary:
-      "Expand paper series to inspect individual editions. Sort siblings and search across the hierarchy.",
+      "Expand paper series to inspect individual editions. Sort siblings, expand all branches, or search across the hierarchy. Narrow containers show cards.",
     surface: "plain",
     variants: { "Print runs": <RecordsDemo tree /> },
   },

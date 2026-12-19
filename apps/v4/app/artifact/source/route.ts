@@ -14,6 +14,7 @@ const modules = [
   "motion.ts",
   "metrics.ts",
   "controls.tsx",
+  "devices.tsx",
   "cards.tsx",
   "graphics.tsx",
   "data.tsx",

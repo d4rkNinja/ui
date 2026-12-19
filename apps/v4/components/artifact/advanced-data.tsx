@@ -15,6 +15,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Columns3,
+  Folder,
+  FolderOpen,
   Plus,
   Search,
   X,
@@ -198,6 +200,12 @@ export type DataTableProps<T> = {
   rowId: (row: T) => string
   primary?: string
   pageSize?: number
+  pageSizes?: readonly number[]
+  bulkActions?: (ids: readonly string[], clear: () => void) => ReactNode
+  /** Group filtered root records before paging. Each page contains whole groups. */
+  groupBy?: (row: T) => string
+  groupSummary?: (rows: readonly T[]) => ReactNode
+  defaultExpanded?: readonly string[]
   mode?: "auto" | "scroll" | "cards"
   /** Container width in em below which the tablet (compact) tier engages. Defaults to 64. */
   compactBelow?: number
@@ -233,6 +241,11 @@ export function DataTable<T>({
   label,
   rowId,
   pageSize = 10,
+  pageSizes,
+  bulkActions,
+  groupBy,
+  groupSummary,
+  defaultExpanded = [],
   primary,
   actions,
   details,
@@ -245,7 +258,7 @@ export function DataTable<T>({
   const { ref, width, em } = useMeasure()
   const captureRows = useReorderMotion(
     ref,
-    ":scope > .am-record-window > table > tbody > tr[data-motion-id]"
+    ":scope > .am-record-window > table > tbody > tr[data-motion-id], :scope > .am-record-window > .am-data-cards > [data-motion-id]"
   )
   const [query, search] = useState("")
   const [rules, filter] = useState<FilterRule[]>([])
@@ -253,7 +266,9 @@ export function DataTable<T>({
   const [hidden, hide] = useState<string[]>([])
   const [config, configure] = useState(false)
   const [local, select] = useState<string[]>([])
-  const [open, expand] = useState<string[]>([])
+  const [open, expand] = useState<string[]>(() => [...defaultExpanded])
+  const [folded, fold] = useState<string[]>([])
+  const [perPage, setPerPage] = useState<number>()
   const [closedMatches, collapseMatch] = useState<string[]>([])
   const [widths, resize] = useState<Record<string, number>>({})
   const [page, go] = useState(0)
@@ -347,8 +362,24 @@ export function DataTable<T>({
     return build(rows)
   }, [rows, columns, rowId, query, rules, childrenOf, hidden, sort])
   if (!key) return <p role="status">No columns configured</p>
-  const limit = Math.max(1, Math.floor(pageSize))
-  const count = Math.max(1, Math.ceil(records.length / limit))
+  const sizes = [...new Set([pageSize, ...(pageSizes ?? [])])].filter(
+    (n) => Number.isInteger(n) && n > 0
+  )
+  const limit =
+    perPage && sizes.includes(perPage)
+      ? perPage
+      : Math.max(1, Math.floor(pageSize) || 1)
+  const groups = new Map<string, Branch<T>[]>()
+  if (groupBy)
+    for (const node of records) {
+      const key = groupBy(node.row)
+      if (!groups.has(key)) groups.set(key, [])
+      groups.get(key)!.push(node)
+    }
+  const count = Math.max(
+    1,
+    Math.ceil((groupBy ? groups.size : records.length) / limit)
+  )
   const current = Math.min(page, count - 1)
   const totalWidth = shown.reduce((n, c) => n + columnSize(c), overhead)
   const searching = !!query.trim() || rules.some((r) => !!r.value.trim())
@@ -362,7 +393,63 @@ export function DataTable<T>({
         visit(node.children, depth + 1)
     }
   }
-  visit(records.slice(current * limit, (current + 1) * limit), 0)
+  const start = current * limit
+  const sections = groupBy
+    ? [...groups].slice(start, start + limit).map(([name, items]) => {
+        const at = displayed.length
+        if (!folded.includes(name)) visit(items, 0)
+        return { name, items, rows: displayed.slice(at) }
+      })
+    : []
+  if (!groupBy) visit(records.slice(start, start + limit), 0)
+  const branches: string[] = []
+  function collect(nodes: Branch<T>[]) {
+    for (const node of nodes)
+      if (node.children.length) {
+        branches.push(node.id)
+        collect(node.children)
+      }
+  }
+  if (childrenOf) collect(records)
+  const expandedAll = branches.every((id) => isOpen(id, true))
+  function content() {
+    if (!groupBy) return displayed.map(record)
+    return sections.map(({ name, items, rows }) => {
+      const heading = (
+        <button
+          type="button"
+          className="am-section-toggle"
+          aria-expanded={!folded.includes(name)}
+          onClick={(e) => {
+            if (e.detail) captureRows()
+            fold(toggle(folded, name))
+          }}
+        >
+          <ChevronRight />
+          <strong>{name}</strong>
+          <small>{items.length}</small>
+          <span>{groupSummary?.(items.map((item) => item.row))}</span>
+        </button>
+      )
+      return (
+        <Fragment key={name}>
+          {cards ? (
+            <div
+              className="am-section-heading"
+              data-motion-id={"group:" + name}
+            >
+              {heading}
+            </div>
+          ) : (
+            <tr data-motion-id={"group:" + name}>
+              <th colSpan={shown.length + 1 + Number(!!actions)}>{heading}</th>
+            </tr>
+          )}
+          {rows.map(record)}
+        </Fragment>
+      )
+    })
+  }
   const ids = displayed.map((n) => n.id)
   const checked = ids.filter((id) => selection.includes(id)).length
   const all = (
@@ -460,11 +547,12 @@ export function DataTable<T>({
         kind="icon"
         aria-label={"Details for " + name}
         aria-expanded={expanded}
-        onClick={() =>
-          searching && children.length
-            ? collapseMatch(toggle(closedMatches, id))
-            : expand(toggle(open, id))
-        }
+        onClick={(e) => {
+          if (e.detail) captureRows()
+          if (searching && children.length)
+            collapseMatch(toggle(closedMatches, id))
+          else expand(toggle(open, id))
+        }}
       >
         <ChevronRight />
       </Button>
@@ -485,6 +573,12 @@ export function DataTable<T>({
         }}
       >
         {disclosure}
+        {children.length > 0 &&
+          (expanded ? (
+            <FolderOpen aria-hidden="true" />
+          ) : (
+            <Folder aria-hidden="true" />
+          ))}
         <strong>{cell(key)}</strong>
         {children.length > 0 && <small>({children.length})</small>}
       </div>
@@ -492,6 +586,8 @@ export function DataTable<T>({
     if (cards)
       return (
         <article
+          data-depth={childrenOf ? depth : undefined}
+          data-motion-id={"row:" + id}
           key={id}
           aria-label={name}
           data-checked={selection.includes(id)}
@@ -507,7 +603,11 @@ export function DataTable<T>({
       )
     return (
       <Fragment key={id}>
-        <tr data-motion-id={id} data-checked={selection.includes(id)}>
+        <tr
+          data-depth={childrenOf ? depth : undefined}
+          data-motion-id={"row:" + id}
+          data-checked={selection.includes(id)}
+        >
           <td>{check}</td>
           <th scope="row">{title}</th>
           {shown.slice(1).map((c) => (
@@ -535,12 +635,14 @@ export function DataTable<T>({
         fields={columns}
         query={query}
         onQueryChange={(q) => {
+          fold([])
           search(q)
           collapseMatch([])
           go(0)
         }}
         rules={rules}
         onRulesChange={(r) => {
+          fold([])
           filter(r)
           collapseMatch([])
           go(0)
@@ -550,7 +652,10 @@ export function DataTable<T>({
           <NativeSelect
             label="Sort by"
             value={sorted?.id ?? ""}
-            onChange={(e) => changeSort(e.target.value)}
+            onChange={(e) => {
+              if (!e.target.matches(":focus-visible")) captureRows()
+              changeSort(e.target.value)
+            }}
           >
             <option value="">Original</option>
             {visible.map((c) => (
@@ -564,7 +669,10 @@ export function DataTable<T>({
           <Button
             kind="icon"
             aria-label="Reverse sort"
-            onClick={() => changeSort(sorted.id)}
+            onClick={(e) => {
+              if (e.detail) captureRows()
+              changeSort(sorted.id)
+            }}
           >
             {sort.desc ? <ArrowDown /> : <ArrowUp />}
           </Button>
@@ -577,7 +685,33 @@ export function DataTable<T>({
         >
           <Columns3 />
         </Button>
+        {branches.length > 0 && (
+          <Button
+            kind="quiet"
+            onClick={(e) => {
+              if (e.detail) captureRows()
+              if (searching) collapseMatch(expandedAll ? branches : [])
+              else
+                expand(
+                  expandedAll
+                    ? open.filter((id) => !branches.includes(id))
+                    : [...new Set([...open, ...branches])]
+                )
+            }}
+          >
+            {expandedAll ? "Collapse all" : "Expand all"}
+          </Button>
+        )}
       </SearchToolbar>
+      {selection.length > 0 && (
+        <div className="am-data-line am-selection-bar">
+          <small>{selection.length} selected</small>
+          {bulkActions?.(selection, () => update([]))}
+          <Button kind="text" onClick={() => update([])}>
+            Clear selection
+          </Button>
+        </div>
+      )}
       {config && (
         <div className="am-data-line am-column-settings">
           {columns.map((c) => (
@@ -611,7 +745,7 @@ export function DataTable<T>({
               {all}
               <small>Select visible</small>
             </label>
-            <div className="am-data-cards">{displayed.map(record)}</div>
+            <div className="am-data-cards">{content()}</div>
           </>
         ) : (
           <table
@@ -647,10 +781,10 @@ export function DataTable<T>({
                 {actions && <th>Actions</th>}
               </tr>
             </thead>
-            <tbody>{displayed.map(record)}</tbody>
+            <tbody>{content()}</tbody>
           </table>
         )}
-        {!displayed.length &&
+        {!records.length &&
           (query || rules.length ? (
             <EmptyState
               kind="search"
@@ -685,6 +819,22 @@ export function DataTable<T>({
           {records.length} records / {selection.length} selected
         </small>
         <div className="am-data-line">
+          {sizes.length > 1 && (
+            <NativeSelect
+              label={groupBy ? "Groups per page" : "Rows per page"}
+              value={limit}
+              onChange={(e) => {
+                setPerPage(Number(e.target.value))
+                go(0)
+              }}
+            >
+              {sizes.map((n) => (
+                <option key={n} value={n}>
+                  {n}
+                </option>
+              ))}
+            </NativeSelect>
+          )}
           <Button
             kind="icon"
             aria-label="Previous page"
@@ -708,6 +858,12 @@ export function DataTable<T>({
       </div>
     </div>
   )
+}
+
+export function GroupedTable<T>(
+  props: DataTableProps<T> & Required<Pick<DataTableProps<T>, "groupBy">>
+) {
+  return <DataTable {...props} />
 }
 
 export function TreeTable<T>(
@@ -1294,5 +1450,213 @@ export function Heatmap({
         ))}
       </div>
     </div>
+  )
+}
+
+/** Controlled leaf selection. Searching narrows branch actions to matching leaves. */
+export function TreePicker({
+  nodes,
+  label,
+  value,
+  onChange,
+  defaultExpanded = [],
+}: {
+  nodes: readonly TreeNode[]
+  label: string
+  value: readonly string[]
+  onChange: (ids: string[]) => void
+  defaultExpanded?: readonly string[]
+}) {
+  const [open, setOpen] = useState<readonly string[]>(defaultExpanded)
+  const [closed, setClosed] = useState<string[]>([])
+  const [query, search] = useState("")
+  const prefix = useId()
+  const term = query.trim().toLowerCase()
+  const chosen = new Set(value)
+  type Item = { node: TreeNode; children: Item[]; ids: string[] }
+  function build(nodes: readonly TreeNode[], include = false): Item[] {
+    const items: Item[] = []
+    for (const node of nodes) {
+      const hit = include || node.label.toLowerCase().includes(term)
+      const children = build(node.children ?? [], hit)
+      if (!hit && !children.length) continue
+      items.push({
+        node,
+        children,
+        ids: children.length ? children.flatMap((c) => c.ids) : [node.id],
+      })
+    }
+    return items
+  }
+  function list(items: Item[]): ReactNode {
+    return (
+      <ul>
+        {items.map(({ node, children, ids }) => {
+          const count = ids.filter((id) => chosen.has(id)).length
+          const expanded = term
+            ? !closed.includes(node.id)
+            : open.includes(node.id)
+          return (
+            <li key={node.id}>
+              <div className="am-branch">
+                <Tick
+                  id={prefix + encodeURIComponent(node.id)}
+                  aria-label={"Select " + node.label}
+                  checked={
+                    count === ids.length
+                      ? true
+                      : count
+                        ? "indeterminate"
+                        : false
+                  }
+                  onCheckedChange={(yes) => {
+                    const next = new Set(value)
+                    for (const id of ids)
+                      if (yes) next.add(id)
+                      else next.delete(id)
+                    onChange([...next])
+                  }}
+                />
+                {children.length ? (
+                  <button
+                    type="button"
+                    className="am-section-toggle"
+                    aria-expanded={expanded}
+                    onClick={() =>
+                      term
+                        ? setClosed(toggle(closed, node.id))
+                        : setOpen(toggle(open, node.id))
+                    }
+                  >
+                    <ChevronRight />
+                    <strong>{node.label}</strong>
+                    <small>
+                      {count} / {ids.length}
+                    </small>
+                  </button>
+                ) : (
+                  <label htmlFor={prefix + encodeURIComponent(node.id)}>
+                    {node.label}
+                  </label>
+                )}
+              </div>
+              {children.length > 0 && expanded && list(children)}
+            </li>
+          )
+        })}
+      </ul>
+    )
+  }
+  const items = build(nodes)
+  return (
+    <div role="group" aria-label={label} className="am-tree-picker am-stack">
+      <Entry
+        label={"Search " + label}
+        type="search"
+        value={query}
+        leading={<Search />}
+        onChange={(e) => {
+          search(e.target.value)
+          setClosed([])
+        }}
+      />
+      {items.length ? list(items) : <p role="status">No matching items</p>}
+      <div className="am-data-line">
+        <small role="status">{chosen.size} selected</small>
+        <Button
+          kind="text"
+          disabled={!chosen.size}
+          onClick={() => onChange([])}
+        >
+          Clear selection
+        </Button>
+      </div>
+    </div>
+  )
+}
+
+export type BlogPost = {
+  id: string
+  title: string
+  category: string
+  byline: string
+  summary: string
+  cover?: ReactNode
+} & ({ href: string; body?: never } | { body: ReactNode; href?: never })
+
+export function BlogGrid({
+  posts,
+  label,
+}: {
+  posts: readonly BlogPost[]
+  label: string
+}) {
+  const [category, choose] = useState<string>()
+  const [reading, read] = useState<string>()
+  const ref = useRef<HTMLDivElement>(null)
+  const capture = useReorderMotion(ref, ":scope > article")
+  const categories = [...new Set(posts.map((post) => post.category))]
+  const active =
+    category && categories.includes(category) ? category : undefined
+  const shown = posts.filter(
+    (post) => active === undefined || post.category === active
+  )
+  return (
+    <section className="am-stack" aria-label={label}>
+      <div className="am-data-line" role="group" aria-label="Filter articles">
+        {[undefined, ...categories].map((tag) => (
+          <Button
+            key={tag === undefined ? "all" : "tag:" + tag}
+            kind={active === tag ? "solid" : "quiet"}
+            aria-pressed={active === tag}
+            onClick={(e) => {
+              if (tag === active) return
+              if (e.detail) capture()
+              choose(tag)
+              read(undefined)
+            }}
+          >
+            {tag ?? "All posts"}
+          </Button>
+        ))}
+      </div>
+      <div className="am-blog-grid" ref={ref}>
+        {shown.map((post) => (
+          <article data-motion-id={post.id} key={post.id}>
+            {post.cover && <div className="am-post-cover">{post.cover}</div>}
+            <div className="am-stack">
+              <small>
+                {post.category} · {post.byline}
+              </small>
+              <h3>{post.title}</h3>
+              <p>{post.summary}</p>
+              {reading === post.id && (
+                <div className="am-post-body">{post.body}</div>
+              )}
+              {post.href !== undefined ? (
+                <a href={post.href} aria-label={"Read article " + post.title}>
+                  Read article
+                </a>
+              ) : (
+                <Button
+                  kind="text"
+                  aria-label={
+                    (reading === post.id ? "Show less of " : "Read article ") +
+                    post.title
+                  }
+                  aria-expanded={reading === post.id}
+                  onClick={() =>
+                    read(reading === post.id ? undefined : post.id)
+                  }
+                >
+                  {reading === post.id ? "Show less" : "Read article"}
+                </Button>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+      {!shown.length && <p role="status">No articles yet</p>}
+    </section>
   )
 }

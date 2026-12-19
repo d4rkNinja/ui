@@ -75,7 +75,7 @@ const usage = source("usage.ts")
 const allNames = Array.from(usage.matchAll(/^  (?:"([^"]+)"|(\w+)):/gm), (m) =>
   (m[1] ?? m[2]).replaceAll(" ", "")
 )
-assert.equal(new Set(allNames).size, 169)
+assert.equal(new Set(allNames).size, 172)
 for (const name of allNames)
   assert.ok(entry.exports.includes(name), "Missing export " + name)
 console.log(allNames.length, "public components and CSS tokens verified")

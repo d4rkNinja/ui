@@ -173,6 +173,18 @@ const guidance = {
     "Choose minWidth using the longest expected total and its label so the grid can reflow before text clips.",
     "Avoid fixing the column count from viewport width because a sidebar can reduce the actual space available.",
   ],
+  "Grouped Table": [
+    "Choose a grouping key readers recognize and summarize only the filtered rows.",
+    "Avoid combining groups with different units into one subtotal.",
+  ],
+  "Tree Picker": [
+    "Use unique leaf IDs and show the selected count when folders are closed.",
+    "Avoid changing hidden selections when the user selects search results.",
+  ],
+  "Blog Grid": [
+    "Use short summaries and descriptive article titles. Supply a body or a destination for each story.",
+    "Avoid placing essential text only inside a cover.",
+  ],
   "Data Table": [
     "Prioritize identifying fields and keep row identities stable so selection follows records through sorting and pagination.",
     "Avoid placing the only record identifier in a low-priority column because narrow layouts may move it into details.",
@@ -714,6 +726,12 @@ const notes = {
     "Provide an untimed alternative. Test Enter twice to confirm and Escape to cancel. For irreversible actions, add an explicit confirmation step.",
   "Image Compare":
     "Give both layers accessible names and label the slider with the property being compared.",
+  "Grouped Table":
+    "Name each group and expose its expanded state. Check that selection survives a change of width.",
+  "Tree Picker":
+    "Verify mixed checkboxes, branch expansion with Space and selection after clearing a query.",
+  "Blog Grid":
+    "Keep the active topic pressed and give each reading action a unique accessible name.",
   "Data Table":
     "Use stable row IDs and mark a primary column. Check sort announcements and resize the focused divider with arrow keys. Switch widths after selecting a row.",
   "Tree Table":

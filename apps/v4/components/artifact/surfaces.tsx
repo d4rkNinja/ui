@@ -222,6 +222,7 @@ export function Palette({
   open: boolean
   setOpen: (v: boolean) => void
 }) {
+  const invoker = useRef<HTMLElement | null>(null)
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       {trigger && <Dialog.Trigger asChild>{trigger}</Dialog.Trigger>}
@@ -233,6 +234,17 @@ export function Palette({
         />
         <Dialog.Content
           className="am am-panel am-palette"
+          onOpenAutoFocus={() => {
+            const active = document.activeElement
+            invoker.current = active instanceof HTMLElement ? active : null
+          }}
+          onCloseAutoFocus={(event) => {
+            // Shortcut palettes have no Dialog.Trigger for Radix to restore.
+            if (!trigger && invoker.current?.isConnected) {
+              event.preventDefault()
+              invoker.current.focus({ preventScroll: true })
+            }
+          }}
           data-shortcut={shortcut || undefined}
           aria-describedby={undefined}
         >

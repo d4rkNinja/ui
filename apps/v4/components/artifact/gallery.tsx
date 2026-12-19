@@ -1023,7 +1023,7 @@ export function Gallery() {
   return (
     <main className="am am-gallery" data-dark={dark}>
       <style>{themeCSS(editor.theme)}</style>
-      <header>
+      <header className="am-topbar">
         <div className="am-wrap am-row">
           <div className="am-flex">
             <a className="am-brand" href="/">
@@ -1041,7 +1041,7 @@ export function Gallery() {
               </svg>
               Pixelcn
             </a>
-            <nav>
+            <nav aria-label="Library navigation">
               {[
                 ["components", "Components"],
                 ["blocks", "Blocks"],
@@ -1121,13 +1121,6 @@ export function Gallery() {
             data-index={!guide && !composed && !proofs}
           >
             <div>
-              <small className="am-edition">
-                {detail
-                  ? detail.category +
-                    " / " +
-                    String(detail.number).padStart(2, "0")
-                  : "Pixelcn / Library"}
-              </small>
               <h1>
                 {guide
                   ? "Foundations"
@@ -1140,20 +1133,23 @@ export function Gallery() {
                           ? groups[group]
                           : "Component library"))}
               </h1>
+              <p>
+                {detail
+                  ? detail.summary
+                  : guide
+                    ? "Explore type, color, motion and control sizes."
+                    : composed
+                      ? "Open an example to explore how components work together."
+                      : proofs
+                        ? "Compare every variant and open a component for its code."
+                        : "Try a live example, then select its name for variants and code."}
+              </p>
             </div>
-            <div className="am-imprint">
-              <a className="am-pressmark" href="#studio">
-                <div className="am-row">
-                  <small>{library.length} components</small>
-                  <b>P / 01</b>
-                </div>
-                <div className="am-hatch" />
-                <div className="am-row">
-                  <small>Creator Studio ↗</small>
-                  <small>2026</small>
-                </div>
+            {detail && (
+              <a className="am-btn solid" href={"#studio/" + detail.id}>
+                Open in Studio <ArrowUpRight aria-hidden />
               </a>
-            </div>
+            )}
           </div>
           {proofs ? (
             <Proofs key={route} id={route} />
@@ -1190,7 +1186,9 @@ export function Gallery() {
                       onClick={() => selectCategory(index)}
                     >
                       <ActionText>{name}</ActionText>
-                      {!index && <sup>{examples.length}</sup>}
+                      {!index && (
+                        <span className="am-count">{examples.length}</span>
+                      )}
                     </button>
                   ))}
                 </nav>
@@ -1249,7 +1247,6 @@ export function Gallery() {
                       </div>
                       {!composed ? (
                         <a className="am-caption" href={"#" + slug(name)}>
-                          <small>{String(i + 1).padStart(3, "0")} /</small>
                           {name}
                           <ArrowUpRight />
                         </a>
@@ -1286,7 +1283,7 @@ export function Gallery() {
         actions={actions}
       />
       <footer className="am-wrap am-row am-publishing">
-        <small>Pixelcn / System 01</small>
+        <span>Pixelcn</span>
         <a href="/artifact/source">Source ↗</a>
         <a href="/docs/installation">Docs ↗</a>
         <a href="/classic">shadcn/ui ↗</a>

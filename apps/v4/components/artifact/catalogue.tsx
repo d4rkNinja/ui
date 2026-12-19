@@ -42,6 +42,9 @@ const specs: Record<string, Spec> = {
   ...plateSpecs,
 }
 const featured: string[] = [
+  "Button",
+  "Input",
+  "Dropdown Menu",
   "Graphic Identity Card",
   "Technical Information Card",
   "Specimen Card",
@@ -54,8 +57,6 @@ const featured: string[] = [
   "Slider",
   "Card",
   "Chart",
-  "Button",
-  "Input",
   "Calendar",
 ]
 export const catalogue = [
@@ -105,7 +106,7 @@ export function Proofs({ id }: { id: string }) {
   const next = catalogue[entries[0].number % catalogue.length]
   return (
     <div className="am-stack" data-detail={!all || undefined}>
-      <nav className="am-row am-back">
+      <nav className="am-row am-back" aria-label="Browse components">
         {!all && ["Blocks", "Screens"].includes(entries[0].category) ? (
           <a href={"#" + entries[0].category.toLowerCase() + "/" + id}>
             ← {entries[0].category}
@@ -124,7 +125,7 @@ export function Proofs({ id }: { id: string }) {
               </a>
             </h2>
           )}
-          <p>{c.summary}</p>
+          {all && <p>{c.summary}</p>}
           {!all && (
             <div className="am-row am-guide-tools">
               <DevicePicker value={device} set={resize} />
@@ -146,7 +147,7 @@ export function Proofs({ id }: { id: string }) {
             data-device={all ? undefined : device}
             data-size={size}
           >
-            {c.variants.map(([label, body], i) => (
+            {c.variants.map(([label, body]) => (
               <section
                 key={label}
                 data-kind={c.category}
@@ -159,10 +160,7 @@ export function Proofs({ id }: { id: string }) {
                 >
                   {body}
                 </div>
-                <div className="am-caption">
-                  <small>{String(i + 1).padStart(2, "0")}</small>
-                  {label}
-                </div>
+                <div className="am-caption">{label}</div>
               </section>
             ))}
           </div>

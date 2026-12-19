@@ -60,7 +60,7 @@
   .am
     :is(
       .am-hero h1,
-      .am-hero .am-pressmark,
+      .am-hero p,
       .am-studio > aside h1,
       .am-workbench > .am-row,
       .am-setting,
@@ -78,9 +78,6 @@
     transition:
       opacity var(--menu) var(--ease-fade),
       transform var(--motion) var(--ease-enter);
-  }
-  .am-hero .am-pressmark {
-    transform-origin: right;
   }
   .am .am-setting:nth-child(2n) {
     transition-delay: calc(var(--stagger) / 2);
@@ -162,6 +159,7 @@
     .am
       :is(
         .am-hero h1,
+        .am-hero p,
         .am-studio > aside h1,
         .am-workbench > .am-row,
         .am-setting,
@@ -178,7 +176,6 @@
       opacity: var(--disabled);
       transform: translateY(calc(var(--shift) * var(--motion-strength)));
     }
-    .am .am-hero .am-pressmark,
     .am .am-af-tag {
       opacity: var(--hidden);
       transform: scale(var(--compact-scale));
@@ -211,19 +208,8 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  .am .am-filter nav button:after {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    bottom: 0;
-    height: var(--rule);
-    background: var(--coral);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform var(--fast) var(--ease-enter);
-  }
-  .am .am-filter nav button:hover:after {
-    transform: scaleX(1);
+  .am .am-filter nav button:not([aria-pressed="true"]):hover {
+    background-color: var(--hover);
   }
   .am .am-af-swatch:enabled:hover:not(:active) {
     transform: translateY(calc(-1 * var(--rule) * var(--motion-strength)));

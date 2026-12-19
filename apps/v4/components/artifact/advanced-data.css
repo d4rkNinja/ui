@@ -335,10 +335,6 @@
   min-height: var(--control-height);
   padding-inline: var(--card-pad);
 }
-.am-records .am-entry[data-type="search"] > span:not(.am-row) {
-  background: var(--fog);
-  border-radius: var(--control-radius);
-}
 .am-data-cards article {
   min-width: 0;
   align-content: start;

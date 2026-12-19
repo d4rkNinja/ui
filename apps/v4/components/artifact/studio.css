@@ -2,7 +2,6 @@
   display: grid;
   grid-template-columns: calc(78 * var(--unit)) minmax(0, 1fr);
   min-height: calc(100dvh - var(--nav-height) - var(--space-4));
-  border-bottom: var(--hairline) solid var(--line);
 }
 .am-studio > aside {
   display: flex;
@@ -16,7 +15,6 @@
   position: sticky;
   top: 0;
   background: var(--paper);
-  border-right: var(--hairline) solid var(--line);
 }
 .am-studio > aside h1 {
   font-size: var(--text-heading);
@@ -32,14 +30,20 @@
 }
 .am-studio > aside textarea {
   font: var(--text-caption) / var(--leading-body) var(--mono);
-  background: var(--fog);
+  background: var(--field-fill);
+  border-radius: var(--control-radius);
   padding: var(--space-2);
 }
 .am-studio > aside a,
 .am-import,
 .am-studio > aside .am-line button {
-  text-decoration: underline;
-  text-underline-offset: var(--space-1);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-related);
+  min-height: var(--control-height);
+  padding-inline: var(--control-pad);
+  border-radius: var(--control-radius);
+  background: var(--field-fill);
   cursor: pointer;
 }
 .am-import:focus-within {
@@ -57,8 +61,8 @@
   padding-inline: var(--space-2);
   border-radius: var(--control-radius);
   min-height: var(--control-height);
-  background: var(--fog);
-  border: var(--hairline) solid var(--line);
+  background: var(--field-fill);
+  border: 0;
   min-width: 0;
   max-width: 100%;
   font-size: var(--text-small);
@@ -68,7 +72,6 @@
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: var(--gap-label);
   padding-block: var(--space-2);
-  border-block: var(--hairline) solid var(--line);
 }
 .am-tabs-studio button:nth-child(n + 4) {
   grid-column: span 3;
@@ -114,6 +117,7 @@
 .am-setting button {
   display: grid;
   place-items: center;
+  border-radius: var(--control-radius);
   min-width: var(--space-6);
   min-height: var(--space-6);
   color: var(--gray);
@@ -132,12 +136,6 @@
   min-width: 0;
   padding: var(--space-5);
   background-color: var(--fog);
-  background-image: radial-gradient(
-    color-mix(in srgb, var(--line) calc(var(--pattern) * 60%), transparent)
-      var(--hairline),
-    transparent var(--hairline)
-  );
-  background-size: calc(2 * var(--pitch)) calc(2 * var(--pitch));
 }
 .am-workbench > .am-row,
 .am-guide-tools {
@@ -155,13 +153,11 @@
   border-radius: var(--sheet-radius);
   background: var(--paper);
   padding: var(--card-pad);
-  border: var(--hairline) solid var(--line);
   box-shadow: var(--shadow);
 }
 .am-preview-label {
   padding-bottom: var(--space-3);
   margin-bottom: var(--space-3);
-  border-bottom: var(--hairline) solid var(--line);
   color: var(--gray);
 }
 .am-preview > .am-cell {
@@ -235,7 +231,6 @@
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: var(--gap-fields);
   padding-block: var(--space-3);
-  border-block-start: var(--hairline) solid var(--line);
   margin-top: var(--space-3);
 }
 .am-reference > div {
@@ -261,23 +256,6 @@
 .am-reference .am-row {
   flex-wrap: wrap;
 }
-.am-pressmark {
-  display: grid;
-  gap: var(--gap-related);
-  max-width: calc(64 * var(--unit));
-  margin-inline-start: auto;
-}
-.am-pressmark .am-row {
-  align-items: baseline;
-}
-.am-pressmark b {
-  white-space: nowrap;
-  font: var(--weight-bold) var(--text-heading) / 1 var(--mono);
-  border-bottom: var(--space-1) solid var(--coral);
-}
-.am-pressmark .am-hatch {
-  height: var(--space-3);
-}
 @media (max-width: 800px) {
   .am-studio {
     grid-template-columns: 100%;
@@ -285,8 +263,6 @@
   .am-studio > aside {
     position: static;
     max-height: 38dvh;
-    border-inline: 0;
-    border-bottom: var(--hairline) solid var(--line);
   }
   .am-reference {
     grid-template-columns: 100%;
@@ -294,15 +270,6 @@
   .am-workbench,
   .am-preview {
     padding: var(--space-2);
-  }
-  .am-pressmark .am-row small {
-    display: none;
-  }
-  .am-pressmark .am-row {
-    justify-content: flex-end;
-  }
-  .am-pressmark b {
-    font-size: var(--text-lead);
   }
   .am-proof
     .am-grid[data-device="Tablet"]
@@ -324,7 +291,6 @@
 .am-publishing {
   margin-top: var(--space-3);
   padding-block: var(--space-3);
-  border-top: var(--hairline) solid var(--line);
   flex-wrap: wrap;
   font-size: var(--text-small);
 }
@@ -355,7 +321,6 @@
   flex-direction: column;
   gap: var(--gap-label);
   padding-block: var(--space-2);
-  border-block: var(--hairline) solid var(--line);
 }
 .am-density-presets .am-line {
   gap: var(--gap-label);
@@ -374,7 +339,6 @@
   flex-direction: column;
   gap: var(--gap-label);
   padding-block: var(--space-2);
-  border-block: var(--hairline) solid var(--line);
 }
 .am-install pre {
   font: var(--text-caption) / var(--leading-body) var(--mono);

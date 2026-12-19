@@ -38,7 +38,6 @@
   background: transparent;
 }
 .am-message-scroll header {
-  border-bottom: var(--rule) solid;
   padding-bottom: var(--space-1);
 }
 .am-message-scroll .am-feed {
@@ -62,7 +61,7 @@
   padding: var(--space-1);
   background: var(--ink);
   color: var(--paper);
-  border-inline-start: var(--space-1) solid var(--coral);
+  border-radius: var(--control-radius);
   margin: 0;
 }
 .am-message .am-bubble .am-attachment small:before {
@@ -125,7 +124,7 @@
   overflow-wrap: anywhere;
 }
 .am-navigation li > button {
-  border-top: var(--hairline) solid var(--line);
+  border-radius: var(--control-radius);
   letter-spacing: var(--tracking-body);
 }
 .am-navigation li > button small {
@@ -133,7 +132,7 @@
   margin-inline-start: auto;
   background: var(--paper);
   padding: var(--space-1) var(--space-2);
-  border-inline-end: var(--rule) solid var(--ink);
+  border-radius: var(--control-radius);
 }
 .am-navigation li > button svg {
   order: 2;
@@ -145,9 +144,8 @@
     background: var(--hover);
   }
 }
-.am-navigation li > button[data-state="open"],
-.am-navigation li > button[data-state="open"] small {
-  border-color: var(--orange);
+.am-navigation li > button[data-state="open"] {
+  background: var(--selected);
 }
 .am-navigation li > button[data-state="open"] svg {
   rotate: 180deg;
@@ -164,7 +162,6 @@
 }
 .am-dir-preview {
   padding-inline-start: var(--space-3);
-  border-inline-start: var(--rule) solid var(--orange);
 }
 .am-dir-preview h3 {
   text-align: start;
@@ -213,9 +210,7 @@
 .am .am-key {
   display: inline-grid;
   place-items: center;
-  background: var(--paper);
-  border: var(--hairline) solid var(--line);
-  border-bottom: var(--rule) solid var(--ink);
+  background: var(--field-fill);
   border-radius: var(--control-radius);
   font: var(--weight-medium) var(--control-font) / var(--leading-tight)
     var(--mono);
@@ -228,8 +223,6 @@
 .am .am-key[data-variant="ink"] {
   background: var(--ink);
   color: var(--paper);
-  border-color: var(--ink);
-  border-bottom-color: var(--coral);
 }
 .am button:enabled:active:not(:focus-visible) .am-key {
   translate: 0 var(--hairline);
@@ -237,7 +230,6 @@
 .am-key-demo {
   min-height: var(--control-height);
   justify-content: space-between;
-  border-bottom: var(--hairline) solid var(--line);
   padding-block: var(--space-2);
 }
 @media (hover: hover) and (pointer: fine) {

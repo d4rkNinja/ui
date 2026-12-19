@@ -8,6 +8,8 @@ Pixelcn is a React component library built on [shadcn/ui](https://github.com/sha
 
 ## Explore the library
 
+Start with [Button](https://d4rkninja.github.io/ui/artifact/#button), [Input](https://d4rkninja.github.io/ui/artifact/#input) and [Dropdown Menu](https://d4rkninja.github.io/ui/artifact/#dropdown-menu). See the [design system](docs/system/README.md) for implementation guidance.
+
 Compact is the default density. To give controls more room, choose Balanced or Comfortable under Dimensions in Creator Studio.
 
 Open the [component library](https://d4rkninja.github.io/ui/artifact/#components). Filter by category or press Ctrl K or ⌘ K to search. Select a caption to see variants and example code.

@@ -37,6 +37,19 @@
   color: var(--ink);
 }
 @media (prefers-reduced-motion: no-preference) {
+  .am
+    :is(
+      .am-filter nav button,
+      .am-gallery > header nav button,
+      .am-tabs-studio button,
+      .am-density-presets button,
+      .am-studio aside :is(input[type="text"], select, textarea, .am-import),
+      .am-px-tools select,
+      .am-guide-tools select,
+      .am-option
+    ):not(:focus-visible) {
+    transition: var(--ink-motion);
+  }
   .am-report-grid:before {
     transition: opacity var(--float-time) var(--ease-fade);
   }
@@ -186,16 +199,6 @@
   .am .am-lever:not(:focus-visible) > span {
     transition: translate var(--panel-time) var(--ease-edge);
   }
-  /* The marker grows in place. The text, focus ring and validation message
-     are never delayed by a transition. */
-  .am-entry > span:not(.am-row):after {
-    transition:
-      transform var(--motion) var(--ease-enter),
-      background-color var(--menu) var(--ease-fade);
-  }
-  .am-entry > span:not(.am-row):focus-within:after {
-    transform: scaleY(var(--marker-grow));
-  }
   .am
     :is(
       .am-label small,
@@ -213,7 +216,6 @@
       .am-form header > small
     ) {
     transition:
-      border-bottom-color var(--menu) var(--ease-fade),
       background-color var(--menu) var(--ease-fade),
       color var(--menu) var(--ease-fade);
   }
@@ -227,13 +229,13 @@
   }
   /* Confirm the completed code once. Typing and caret movement stay immediate. */
   .am-otp[data-complete="true"] span {
-    transition: border-bottom-color var(--menu) var(--ease-fade);
+    transition: var(--ink-motion);
   }
   .am-otp[data-complete="true"] span:nth-last-child(-n + 3) {
     transition-delay: var(--stagger);
   }
   .am-native-select select:open {
-    border-color: var(--focus);
+    background-color: var(--field-focus);
   }
   /* Keep touch pickers and listboxes native. The browser may flip the
      picker above its anchor, so contract only along the shared width. */
@@ -242,15 +244,13 @@
       (transition-behavior: allow-discrete) {
       .am-native-select select:not([multiple], [size]) {
         appearance: base-select;
-        background: transparent;
-        border-radius: 0;
         &::picker(select) {
           appearance: base-select;
           background: var(--paper);
           color: var(--ink);
-          border: var(--hairline) solid var(--line);
+          border: 0;
           border-radius: var(--sheet-radius);
-          box-shadow: var(--shadow);
+          box-shadow: var(--menu-shadow);
           padding: var(--space-1);
           opacity: var(--hidden);
           transform: scaleX(var(--compact-scale));

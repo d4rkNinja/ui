@@ -28,7 +28,9 @@
   --presence-buffer: calc(1s / 60);
   /* Layer travel needs a longer visible middle than a button press. */
   --rest: 1;
-  --marker-grow: 3.8;
+  --field-fill: color-mix(in srgb, var(--ink) 8%, transparent);
+  --field-hover: color-mix(in srgb, var(--ink) 12%, transparent);
+  --field-focus: var(--paper);
   --handle-press: 1.05;
   --compact-scale: 0.97;
   --enter-scale: var(--compact-scale);
@@ -107,32 +109,33 @@
 .am-veil,
 :where(:root:has(.am-gallery)) {
   --primary: #13161a;
-  --secondary: #e5e8ea;
+  --secondary: #dfeae4;
   --accent: #bdff62;
-  --paper: #ffffff;
-  --ink: #12151a;
-  --fog: #f4f4f5;
-  --stock: #e9ebed;
-  --border: #d4d7da;
+  --paper: #fffef9;
+  --ink: #142825;
+  --fog: #f3f4ee;
+  --stock: #e9ede6;
+  --border: #cdd6cf;
   --green: #136148;
   --red: #a92839;
   --warning: #824400;
-  --focus: #364bbb;
+  --focus: #096f64;
   --on-primary: #ffffff;
   --on-accent: #000000;
   --coral: #bdff62;
   --orange: #bdff62;
-  --line: #d4d7da;
-  --quiet: #d4d7da;
-  --lilac: #e5e8ea;
+  --line: #cdd6cf;
+  --quiet: #cdd6cf;
+  --lilac: #dfeae4;
   --rose: color-mix(in srgb, var(--coral) 8%, var(--fog));
   --mint: color-mix(in srgb, var(--green) 9%, var(--fog));
   --olive: var(--stock);
   --acid: color-mix(in srgb, var(--coral) 26%, white);
-  --gray: color-mix(in srgb, var(--ink) 70%, var(--paper));
+  --gray: color-mix(in srgb, var(--ink) 76%, var(--paper));
   --hairline: 1px;
-  --sheet-radius: 10px;
-  --control-radius: 3.6px;
+  --sheet-radius: 14px;
+  --control-radius: 7px;
+  --menu-shadow: 0 var(--space-2) var(--space-6) var(--shade);
   --shadow: none;
   --pattern: 0.95;
   --density: 24;
@@ -144,11 +147,11 @@
   --text-regular: 13px;
   --text-small: 12px;
   --text-caption: 11px;
-  --text-micro: 10px;
+  --text-micro: 11px;
   --weight-normal: 400;
   --weight-medium: 500;
   --weight-bold: 600;
-  --tracking-body: -0.02em;
+  --tracking-body: -0.01em;
   --leading-body: 1.4;
   --number-font: var(--font-sans);
   --numeric: tabular-nums;
@@ -222,18 +225,18 @@
 :root:has(.am[data-dark="true"]) .am-veil,
 :root:has(.am-gallery[data-dark="true"]) {
   --primary: #bdff62;
-  --secondary: #33383d;
-  --paper: #121416;
-  --ink: #f3f5f6;
-  --fog: #1e2124;
-  --stock: #292d30;
-  --border: #42474e;
+  --secondary: #304640;
+  --paper: #101c1b;
+  --ink: #f4f6ed;
+  --fog: #192927;
+  --stock: #223632;
+  --border: #3a504b;
   --green: #90eabe;
   --red: #ff909e;
   --warning: #ffca74;
-  --focus: #a7baff;
+  --focus: #7dddc6;
   --on-primary: #000000;
-  --line: #42474e;
-  --quiet: #42474e;
-  --lilac: #33383d;
+  --line: #3a504b;
+  --quiet: #3a504b;
+  --lilac: #304640;
 }

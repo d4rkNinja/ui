@@ -153,19 +153,10 @@
     max-width: none;
     font-size: clamp(var(--text-heading), 6vw, var(--text-title));
   }
-  .am-hero[data-index="false"] .am-imprint {
-    display: none;
-  }
   .am-hero h1 {
     font-size: clamp(var(--text-heading), 6vw, var(--text-title));
     max-width: 12em;
     line-height: var(--leading-tight);
-  }
-  .am-imprint {
-    position: absolute;
-    right: 0;
-    bottom: 23%;
-    width: 35%;
   }
   .am-filter {
     margin-bottom: var(--space-3);
@@ -200,14 +191,23 @@
     justify-content: center;
     min-width: var(--control-height);
   }
-  .am-gallery .am-imprint {
-    width: min(38%, calc(34 * var(--unit)));
-  }
   .am-gallery .am-cell:not(.full):not([data-plate]) {
     padding: var(--space-3);
   }
   .am-gallery .am-px-frame {
     max-height: calc(110 * var(--unit));
+  }
+}
+@media (max-width: 700px) {
+  .am-gallery > .am-topbar .am-wrap nav button {
+    padding-inline: var(--space-1);
+    min-height: var(--control-large);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .am-gallery .am-hero {
+    padding-block: var(--space-5) var(--space-3);
+    gap: var(--gap-fields);
   }
 }
 /* Small phones: page inset, hero and board padding tighten; nav wraps as a row. */

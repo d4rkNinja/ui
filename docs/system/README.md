@@ -1,0 +1,55 @@
+# Pixelcn design system
+
+Start with the [component reference](catalogue.md), [brand kit](brand/README.md), [motion guide](../../apps/v4/components/artifact/MOTION.md) or [review record](review.md). The library opens with Button, Input and Dropdown Menu. Try these controls in the same form before choosing another pattern.
+
+## Building a screen
+
+Import the client components from [the public entry point](../../apps/v4/components/artifact/index.ts). Keep a single theme per document so menus rendered into the document body inherit the active appearance. Apply the project’s Tailwind preflight before the component styles.
+
+~~~tsx
+import { Button, Input } from "@/components/artifact"
+
+export function EditionSearch({ dark }: { dark: boolean }) {
+  return (
+    <div className="am" data-dark={dark}>
+      <form className="am-line" role="search">
+        <Input label="Edition" name="q" type="search" />
+        <Button type="submit">Search</Button>
+      </form>
+    </div>
+  )
+}
+~~~
+
+The form uses browser GET submission to the current route. In an application, connect its submit action to the existing search handler. For a vertical form, switch the wrapper to `.am-stack`. Apply `data-size` on a group or pass `size` on one control. Compact controls are 26, 30 and 44 CSS pixels high. Coarse pointers use the large height.
+
+## Theme ownership
+
+[theme.ts](../../apps/v4/components/artifact/theme.ts) owns default values, presets, export formats and conversions. [tokens.css](../../apps/v4/components/artifact/tokens.css) holds shared component roles above a generated section. Change the theme source and run `node sync-theme.mjs` from that directory. Existing Studio settings can override defaults.
+
+| Decision | Primitive or source | Use in components |
+| --- | --- | --- |
+| Neutral surfaces | Warm paper, deep green-gray night | Pair `--ink` with `--paper`, `--fog` or `--stock`. Use `--gray` for supporting copy. |
+| Emphasis | Graphite and lime | Always pair `--primary` with `--on-primary` and `--accent` with `--on-accent`. |
+| Status | Green, red, focus pigment | Use `--success`, `--error` and `--focus` with a label or message. Keep the focus ring visible. |
+| Spacing | Quarter-rem unit and Studio density | Use `--gap-label` within a field, `--gap-fields` between fields and `--gap-group` between groups. |
+| Shape | 14px sheet and half-radius controls by default | Bind to `--sheet-radius` and `--control-radius`. Group by spacing and tone. Reserve rules for meaningful boundaries. |
+| Entry and selection | Ink mixed into the current surface | Use `--field-fill`, `--field-hover` and `--field-focus`. A field with an error still needs its message. |
+| Depth | Theme elevation and `--menu-shadow` | Keep local controls below veil, panel, popover and toast layers. Use the corresponding `--layer-*` tokens. |
+| Icons | Lucide with `--stroke` | Size controls with `--control-icon`. Hide decorative icons from assistive technology and name icon-only controls. |
+
+## Interaction reference
+
+| Action | Default feedback | Keep immediate |
+| --- | --- | --- |
+| Press a button | `--press` 120ms, label feedback inside a stable target | Focus, disabled and busy state |
+| Enter a field | `--menu` 160ms for label and surface changes | Caret, typing, error description and focus ring |
+| Open a menu | Shared popup arrival, `--panel-time` 200ms | Keyboard selection and return path |
+| Change navigation | `--ink-motion` uses a 140ms fade | Current item semantics |
+| Reveal a section | First exposure only | Content with reduced motion |
+
+Use the shared reduced-motion path. Keep exported theme timing and portal behavior together. Check the live examples in Foundations when changing the presets.
+
+## Updating the reference
+
+Edit the relevant component and its example in the matching spec. From `apps/v4/components/artifact`, run `node usage.mjs` after changing example code, then `node --import tsx generate-reference.mjs`. Edit [guidance.mjs](../../apps/v4/components/artifact/guidance.mjs) to update both the live reference and generated usage guidance. The generator reads the catalogue, server-rendered examples, import signatures and CSS classes. Run `node --import tsx catalogue-test.mjs` to check all initial renders and the primary control contracts without a browser. Related selectors are an index for investigation. They can include shared rules or omit dynamically assembled names. Check inherited styles and nested controls in the linked source. Run `node theme-test.mjs`, `node build.mjs` and `pnpm exec tsc -p tsconfig.artifact.json --noEmit` before publishing.

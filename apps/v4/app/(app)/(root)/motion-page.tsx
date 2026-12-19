@@ -222,7 +222,6 @@ function MicroDemos() {
   return (
     <div className="mp-micro-grid">
       <div className="mp-micro" data-reveal="media">
-        <p className="mp-index">001/</p>
         <div className="mp-frame">
           <button
             type="button"
@@ -237,7 +236,6 @@ function MicroDemos() {
         <p>Hold the button to see it shrink by 2%. Release it to update the count.</p>
       </div>
       <div className="mp-micro" data-reveal="media">
-        <p className="mp-index">002/</p>
         <div className="mp-frame">
           <Segmented options={["Day", "Week", "Month"]} label="Selection demo" />
           <div className="mp-switch-row">
@@ -258,7 +256,6 @@ function MicroDemos() {
         <p>Indicators slide to the new selection in 120 to 200ms.</p>
       </div>
       <div className="mp-micro" data-reveal="media">
-        <p className="mp-index">003/</p>
         <div className="mp-frame">
           <button
             type="button"
@@ -278,7 +275,6 @@ function MicroDemos() {
         <p>Open the details and close them again halfway through.</p>
       </div>
       <div className="mp-micro" data-reveal="media">
-        <p className="mp-index">004/</p>
         <div className="mp-frame">
           <label className="mp-slider-label" htmlFor="micro-slider">
             Volume <output htmlFor="micro-slider">{value}%</output>
@@ -322,7 +318,7 @@ const FAQS: Array<[string, string]> = [
 ]
 
 const modes = ["Peaks", "Fold", "Orbit"] as const
-const initialField: FieldSettings = { mode: "Peaks", waves: 32, rise: 57, phase: 78 }
+const initialField: FieldSettings = { mode: "Peaks", waves: 14, rise: 57, phase: 78 }
 
 function ComponentShelf({ dark }: { dark: boolean }) {
   const [ink, setInk] = React.useState(64)
@@ -336,7 +332,7 @@ function ComponentShelf({ dark }: { dark: boolean }) {
     { name: "Switch", href: "/artifact#switch", content:
       <label className="am-row">Live proof <Lever checked={proof} onCheckedChange={setProof} /></label> },
     { name: "Segmented measurement", href: "/artifact#segmented-measurement", content:
-      <SegmentedMeasurement label={proof ? stock + " / Ink" : "Proof off"} value={proof ? ink : 0} unit="%" /> },
+      <SegmentedMeasurement segments={8} label={proof ? stock + " / Ink" : "Proof off"} value={proof ? ink : 0} unit="%" /> },
   ]
   return (
     <section className="am mp-shelf" data-dark={dark} aria-labelledby="shelf-title">
@@ -344,11 +340,12 @@ function ComponentShelf({ dark }: { dark: boolean }) {
         <h2 id="shelf-title">Print controls</h2>
         <a href="/artifact#components">All components <ArrowUpRight /></a>
       </div>
+      <p className="mp-shelf-intro">Change the ink density or paper finish to see the proof update.</p>
       <div className="mp-samples">
         {samples.map(({ name, href, content }) => (
           <div key={name}>
-            <div className="am-cell">{content}</div>
             <a className="am-caption" href={href}>{name} <ArrowUpRight /></a>
+            <div className="am-cell">{content}</div>
           </div>
         ))}
       </div>
@@ -391,9 +388,14 @@ function pagePalette(theme: Theme, dark: boolean) {
   const v = variables(theme, dark)
   return {
     ...Object.fromEntries(Object.entries(spacingTokens(theme)).map(([key, value]) => ["--" + key, value])),
+    "--text-label": v["text-caption"],
+    "--button-time": v.press,
+    "--hover-time": v["ink-time"],
+    "--menu-time": v["float-time"],
     "--text-body": v["text-body"],
     "--text-small": v["text-small"],
     "--text-h3": v["text-lead"],
+    "--reading-size": v["text-lead"],
     "--text-h2": v["text-title"],
     "--text-h1": v["text-large"],
     "--page-control": v["control-medium"],
@@ -404,7 +406,6 @@ function pagePalette(theme: Theme, dark: boolean) {
     "--color-surface-alt": v.stock,
     "--color-text": v.ink,
     "--color-text-muted": v.gray,
-    "--color-divider": v.line,
     "--color-accent": v.accent,
     "--color-on-accent": v["on-accent"],
     "--color-accent-text": v.primary,
@@ -464,8 +465,9 @@ export default function MotionPage() {
       <section style={stage} className="mp-hero" id="hero_motion_stage" aria-labelledby="hero-heading">
         <InkRings />
         <div className="mp-hero-copy">
-          <p className="mp-byline" data-hero-el>React / TypeScript / Tailwind CSS</p>
-          <h1 id="hero-heading" data-hero-el>React components<br />with motion built in.</h1>
+          <p className="mp-byline" data-hero-el>TypeScript and Tailwind CSS</p>
+          <h1 id="hero-heading" data-hero-el>Components with<br />motion built in.</h1>
+          <p className="mp-hero-intro" data-hero-el>Try the controls, adjust the theme and download the source for your React app.</p>
           <div className="mp-hero-actions" data-hero-el>
             <a className="mp-btn-primary mp-press" href="/artifact#components">Browse components <ArrowRight /></a>
             <a className="mp-btn-secondary mp-press" href="/artifact#studio">Creator Studio</a>
@@ -473,6 +475,14 @@ export default function MotionPage() {
         </div>
       </section>
       <ComponentShelf dark={dark} />
+      <section className="mp-section" id="micro_interactions" aria-labelledby="micro-heading">
+        <h2 id="micro-heading" className="mp-split-heading" data-reveal="rise">Control feedback</h2>
+        <p className="mp-body" data-reveal="rise">
+          Switch views, expand a section, or drag the slider. Each control responds while you interact with it.
+        </p>
+        <MicroDemos />
+      </section>
+
       <section className="mp-section mp-study" aria-labelledby="study-heading">
         <div data-reveal="rise">
           <h2 id="study-heading">Contour field</h2>
@@ -554,8 +564,8 @@ export default function MotionPage() {
               <MenuDemo />
             </div>
             <p className="mp-pill">Menus and popovers</p>
-            <h3>Menus grow from the button that opened them</h3>
-            <p>Dropdown, context, navigation, menubar, select, combobox, popover, hover card, and tooltip presets included.</p>
+            <h3>Sort a collection</h3>
+            <p>Pick a sort order. The menu opens from the button and returns focus when it closes.</p>
             <a href="#trigger_origin_rule" className="mp-text-link">See origin rules →</a>
           </article>
           <article className="mp-card" data-reveal="media">
@@ -563,8 +573,8 @@ export default function MotionPage() {
               <SheetDemo />
             </div>
             <p className="mp-pill">Dialogs and sheets</p>
-            <h3>Panels settle with their backdrop</h3>
-            <p>Dialog, alert dialog, drawer, sheet, command palette, and calendar overlays arrive as one unit.</p>
+            <h3>Filter editions</h3>
+            <p>Open the filter sheet and toggle archived editions. Press Escape to close it.</p>
             <a href="#lifecycle_accessibility" className="mp-text-link">Open the dialog demo →</a>
           </article>
           <article className="mp-card" data-reveal="media">
@@ -572,7 +582,7 @@ export default function MotionPage() {
               <ToastDemo />
             </div>
             <p className="mp-pill">Toasts and notifications</p>
-            <h3>Notifications stack and dismiss cleanly</h3>
+            <h3>Stack notifications</h3>
             <p>Sonner and toast entries enter in sequence and leave without disturbing the stack.</p>
             <a href="#micro_interactions" className="mp-text-link">See micro-interactions →</a>
           </article>
@@ -602,14 +612,6 @@ export default function MotionPage() {
             <div><h3>Context and submenus</h3><p>Menus open at the pointer or the parent edge.</p></div>
           </div>
         </div>
-      </section>
-
-      <section className="mp-section" id="micro_interactions" aria-labelledby="micro-heading">
-        <h2 id="micro-heading" className="mp-split-heading" data-reveal="rise">Control feedback</h2>
-        <p className="mp-body" data-reveal="rise">
-          Switch views, expand a section, or drag the slider. Each control responds while you interact with it.
-        </p>
-        <MicroDemos />
       </section>
 
       <section className="mp-section" id="lifecycle_accessibility" aria-labelledby="lifecycle-heading">

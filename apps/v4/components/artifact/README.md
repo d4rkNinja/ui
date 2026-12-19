@@ -1,5 +1,7 @@
 # Artifact Modernism
 
+[System guide](../../../../docs/system/README.md) · [Component reference](../../../../docs/system/catalogue.md) · [Brand and typography](../../../../docs/system/brand/README.md)
+
 Browse [154 components](http://localhost:4000/artifact#components), [303 live variants](http://localhost:4000/artifact#proofs), [41 compositions](http://localhost:4000/artifact#compositions) or the [sizing examples](http://localhost:4000/artifact#foundations). Select a caption to open its component page. Ctrl/⌘ K searches the current collection. The [coverage checklist](./COVERAGE.md) links each component to its interactive examples.
 
 See the [motion guide](./MOTION.md) for shared presets, interaction decisions and profiling instructions. Try the [live examples](http://localhost:4000/artifact#foundations) with and without reduced motion.
@@ -51,19 +53,19 @@ The `Scale` component selects its track from the value array and step. Two value
 
 ## Visual consistency audit
 
-Use the opening three figures for scale and contrast, the actions for press feedback and the calendar for selection. Sheets use a 10px corner, small controls generally use 3.6px, and ink markings can have square ends. Circles have a specific job, such as marking a date or showing a point on a scale. The Foundations view reads its pigment samples from the active theme.
+Use the opening three figures for scale and contrast, the actions for press feedback and the calendar for selection. Sheets use a 14px corner, small controls generally use 7px, and ink markings can have square ends. Circles have a specific job, such as marking a date or showing a point on a scale. The Foundations view reads its pigment samples from the active theme.
 
 This table follows the Compositions view.
 
 | Figures                                 | Design decision                                                                                                                      |
 | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | 01–03 · Signal, collection, traffic     | Retain the measured scale, illustrated cover and plotted data. Keep the large pigment field on the illustrated cover.                |
-| 04–06 · Actions, fields, calendar       | Keep the black primary action and marked dates. Use divided tools, a short directional press and plain writing paper.                |
+| 04–06 · Actions, fields, calendar       | Keep the black primary action and marked dates. Group tools with spacing and use soft fields with visible focus.                |
 | 07–09 · Ink directory, selection, range | Put pigments beside their ink names. Keep search rectangular and reserve the range strip for the selected interval.                  |
 | 10–12 · Tabs, ledger, identity          | Use narrow selection rules, tabular numbers and a monochrome access mark with a separate serial.                                     |
 | 13–15 · Overlays, alerts, progress      | Use neutral sheets with contrasting headers. A symbol, text label and narrow edge distinguish each alert.                            |
 | 16–18 · Command, menus, contributor     | Pair shortcut notation with the command title. Use indexed options and repeat the contributor's mark in the hover card.              |
-| 19–21 · Form, verification, stamps      | Separate form sections with rules. Use an active digit baseline, aligned stamps and individual engraved marks.                       |
+| 19–21 · Form, verification, stamps      | Group fields with spacing. Use a filled active digit cell, aligned stamps and individual engraved marks.                       |
 | 22–24 · Chapters, sidebar, breadcrumbs  | Use numbered entries, a narrow active rail and stepped hierarchy respectively.                                                       |
 | 25–27 · Plates, panels, print queue     | Use one paper color across slides, a perforated divider for resizing and one rectangular impression per printed plate.               |
 | 28–30 · Feature, editorial, empty state | Use a reversed optical print, a small yellow volume label and an empty register with a zero count.                                   |

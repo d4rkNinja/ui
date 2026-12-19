@@ -225,7 +225,7 @@
   margin-inline-start: auto;
 }
 
-/* Embedded controls share their field's hit area and bottom rule. */
+/* Embedded controls share their field's hit area. */
 .am .am-entry > span:not(.am-row):has(.am-af-number, .am-af-color),
 .am .am-af > .am-entry > span:not(.am-row):has(.am-btn.icon, .am-swap) {
   padding-block: 0;

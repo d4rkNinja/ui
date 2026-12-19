@@ -23,7 +23,6 @@
 .am-ws-split {
   border-radius: var(--sheet-radius);
   background: var(--fog);
-  border: var(--hairline) solid var(--line);
 }
 .am-ws-shell {
   container: am-workspace / inline-size;
@@ -62,10 +61,6 @@
 .am-ws-inbox > header,
 .am-ws-board header {
   padding: var(--space-2) var(--space-3);
-  border-block-end: var(--hairline) solid var(--line);
-}
-.am-ws-shell > footer {
-  border-block-start: var(--hairline) solid var(--line);
 }
 .am-ws-rail {
   container: am-rail / inline-size;
@@ -139,8 +134,7 @@
 .am-ws-dock {
   width: fit-content;
   margin-inline: auto;
-  border: var(--hairline) solid var(--line);
-  box-shadow: var(--shadow);
+  box-shadow: var(--menu-shadow);
 }
 .am-ws-actions {
   position: sticky;
@@ -386,7 +380,6 @@
 .am-ws-card > small:last-child {
   color: var(--gray);
   grid-column: 1/-1;
-  border-top: var(--hairline) solid var(--line);
   margin-top: var(--space-3);
   padding-top: var(--space-2);
 }

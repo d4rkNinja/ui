@@ -6,8 +6,6 @@
 }
 .am-cell.plain {
   background: transparent;
-  border-block: var(--hairline) solid var(--line);
-  border-radius: 0;
 }
 .am-proof .am-grid {
   align-items: start;
@@ -62,7 +60,6 @@
 }
 .am-back,
 .am-sizing form {
-  border-block-start: var(--rule) solid;
   padding-block: var(--space-2);
 }
 .am-sizing {
@@ -164,7 +161,7 @@
 .am-motion-examples {
   margin-top: var(--space-5);
   padding-top: var(--space-3);
-  border-top: var(--rule) solid;
+
 }
 .am-motion-examples > p,
 .am-motion-examples .am-caption + p {
@@ -177,7 +174,8 @@
 }
 
 /* Keep gallery spacing independent of the theme preview. */
-.am-gallery > header .am-wrap {
+.am-gallery > .am-topbar .am-wrap {
+  border: 0;
   min-height: var(--nav-height);
   padding-block: var(--space-1);
 }
@@ -189,38 +187,93 @@
   width: var(--space-6);
   height: var(--space-6);
 }
-.am-gallery > header nav {
-  gap: var(--gap-group);
-  margin-inline-start: var(--space-5);
+.am-gallery > .am-topbar .am-wrap nav {
+  gap: var(--space-1);
+  border: 0;
   flex-wrap: wrap;
 }
+.am-gallery > .am-topbar .am-wrap nav button,
+.am-gallery > .am-topbar .am-search {
+  min-height: var(--control-height);
+  padding-inline: var(--pad-x);
+  border-radius: var(--control-radius);
+}
+.am-gallery > .am-topbar nav [data-route="studio"]::before {
+  content: none;
+}
+.am-gallery > .am-topbar .am-wrap nav button[aria-current="true"] {
+  background: var(--fog);
+  color: var(--ink);
+  box-shadow: none;
+}
+.am-gallery > .am-topbar .am-search {
+  background: var(--fog);
+  color: var(--gray);
+}
+.am-gallery > .am-topbar .icon {
+  margin: 0;
+  border: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .am-gallery > .am-topbar .am-wrap nav button:not([aria-current="true"]):hover,
+  .am-gallery > .am-topbar .am-search:hover {
+    background: var(--hover);
+    color: var(--ink);
+  }
+}
 .am-gallery .am-hero {
-  padding-block: var(--space-5) var(--space-3);
+  padding-block: var(--space-8) var(--space-5);
   gap: var(--gap-group);
   align-items: center;
 }
 .am-gallery .am-hero h1 {
-  font-size: clamp(var(--text-title), 3vw, var(--text-masthead));
+  font-size: clamp(var(--text-display), 3vw, var(--text-masthead));
   font-weight: var(--weight-bold);
-  margin-block-start: var(--space-2);
+  margin: 0;
+  max-width: none;
 }
-.am-gallery .am-imprint {
-  width: min(30%, calc(48 * var(--unit)));
+.am-gallery .am-hero p {
+  margin-top: var(--space-2);
+  color: var(--gray);
+  font-size: var(--text-lead);
+  max-width: 64ch;
+}
+.am-gallery .am-back {
+  flex-wrap: wrap;
+  color: var(--gray);
+}
+.am-gallery .am-proof .am-reference {
+  border: 0;
+  gap: var(--gap-group);
+  margin-top: var(--space-5);
 }
 .am-gallery .am-filter {
   margin-bottom: var(--space-3);
 }
 .am-gallery .am-filter nav {
-  gap: var(--space-5);
+  gap: var(--gap-related);
+  padding-block: var(--space-1);
 }
 .am-gallery .am-filter nav button {
-  padding-block: var(--space-3);
+  min-height: var(--control-height);
+  padding: var(--pad-y) var(--pad-x);
+  border-radius: var(--control-radius);
 }
 .am-gallery .am-filter button[aria-pressed="true"]:not(.am-btn) {
-  box-shadow: inset 0 calc(-1 * var(--rule)) var(--ink);
+  background-color: var(--ink);
+  color: var(--paper);
+}
+.am-gallery .am-filter .am-count {
+  margin-inline-start: var(--space-2);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-caption);
+}
+.am-gallery .am-filter .icon:not([aria-pressed="true"]) {
+  color: var(--gray);
+  opacity: 1;
 }
 .am-gallery .am-grid {
-  gap: var(--gap-group) var(--layout-gap);
+  gap: var(--space-6) var(--layout-gap);
 }
 .am-gallery .am-grid > section {
   gap: 0;
@@ -263,8 +316,14 @@
   min-height: 0;
 }
 .am-gallery .am-publishing {
-  margin-top: var(--space-4);
+  margin-top: var(--space-6);
   padding-block: var(--space-2);
+  border: 0;
+  color: var(--gray);
+}
+.am-gallery .am-publishing > span {
+  margin-inline-end: auto;
+  font-weight: var(--weight-bold);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -285,11 +344,6 @@
    no surface of its own. Leave full-width composition plates alone. */
 .am-gallery .am-grid > section[data-component] > .am-cell:has(> .am-slip) {
   background-color: var(--fog);
-  background-image: radial-gradient(
-    color-mix(in srgb, var(--line) 65%, transparent) var(--hairline),
-    transparent var(--hairline)
-  );
-  background-size: var(--space-4) var(--space-4);
   padding: var(--card-pad);
   border-radius: var(--sheet-radius);
 }
@@ -300,8 +354,12 @@
 .am-gallery [data-component] > .am-caption {
   font-weight: var(--weight-bold);
 }
-.am-gallery [data-component] > .am-caption small {
-  font-size: var(--text-caption);
+.am-gallery .am-grid > section[data-component] > .am-cell:not(.full) {
+  min-height: var(--space-35);
+  border-radius: var(--sheet-radius);
+}
+.am-gallery .am-grid > section[data-component] > .am-cell.plain {
+  background: var(--fog);
 }
 .am-gallery .am-grid > section[data-component] > .am-cell {
   outline: var(--hairline) solid transparent;
@@ -349,6 +407,6 @@
     transition: none;
   }
   .am-gallery > header nav button:not(:focus-visible) {
-    transition: color var(--fast) var(--ease-fade);
+    transition: var(--ink-motion);
   }
 }

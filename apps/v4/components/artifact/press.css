@@ -77,6 +77,12 @@
   height: 100%;
   object-fit: cover;
 }
+.am :where(:has(> .am-pr-order)) {
+  position: relative;
+}
+.am-pr-order + .am-sr {
+  inset: 0;
+}
 .am-pr-order {
   display: grid;
   list-style: none;

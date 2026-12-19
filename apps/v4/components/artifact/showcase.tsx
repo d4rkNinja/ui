@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useLayoutEffect, useRef, useState } from "react"
 import { ArrowUpRight, Code2, RotateCcw } from "lucide-react"
 
 import { catalogue } from "./catalogue"
@@ -22,9 +22,30 @@ export function PreviewIndex({
   active: string
   choose: (name: string) => void
 }) {
+  const index = useRef<HTMLElement>(null)
+  useLayoutEffect(() => {
+    const nav = index.current
+    const current = nav?.querySelector('[aria-current="true"]')
+    if (!nav || !current) return
+
+    const revealSelection = () => {
+      if (nav.scrollWidth <= nav.clientWidth) return
+      const bounds = nav.getBoundingClientRect()
+      const item = current.getBoundingClientRect()
+      if (item.left < bounds.left) nav.scrollLeft += item.left - bounds.left
+      else if (item.right > bounds.right)
+        nav.scrollLeft += item.right - bounds.right
+    }
+
+    revealSelection()
+    const observer = new ResizeObserver(revealSelection)
+    observer.observe(nav)
+    observer.observe(current)
+    return () => observer.disconnect()
+  }, [kind, active])
   const examples = catalogue.filter((c) => c.category === kind)
   return (
-    <nav aria-label={kind + " index"} className="am-px-index">
+    <nav ref={index} aria-label={kind + " index"} className="am-px-index">
       {examples.map((c, i) => (
         <button
           type="button"
@@ -59,20 +80,16 @@ export function Showcase({
   if (!item) return null
   return (
     <div className="am-wrap am-px-page">
-      <div className="am-row am-px-heading">
+      <div className="am-row am-hero" data-index="false">
         <div>
-          <small className="am-edition">
-            Pixelcn / {String(group.length).padStart(2, "0")} live previews
-          </small>
           <h1>{kind}</h1>
+          <p>{group.length} live previews</p>
         </div>
-        <a className="am-pressmark" href={"#studio/" + item.id}>
-          <div className="am-row">
-            <small>Preview / {kind}</small>
-            <b>P / {kind === "Blocks" ? "02" : "03"}</b>
-          </div>
-          <div className="am-hatch" />
-        </a>
+        <div className="am-px-tools">
+          <a className="am-btn solid" href={"#studio/" + item.id}>
+            Open in Studio <ArrowUpRight aria-hidden />
+          </a>
+        </div>
       </div>
       <div className="am-px-layout">
         <PreviewIndex
@@ -112,10 +129,6 @@ export function Showcase({
               <a className="am-btn quiet" href={"#" + item.id}>
                 <Code2 />
                 Usage
-              </a>
-              <a className="am-btn solid" href={"#studio/" + item.id}>
-                Creator Studio
-                <ArrowUpRight />
               </a>
             </div>
           </div>

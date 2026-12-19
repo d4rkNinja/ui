@@ -728,9 +728,13 @@ export function Studio({
             </div>
           ) : (
             <div className="am-studio-grid">
-              {catalogue.slice(0, 3).map((c) => (
-                <div key={c.id} className="am-cell">
-                  {c.body}
+              {[
+                "Graphic Identity Card",
+                "Technical Information Card",
+                "Specimen Card",
+              ].map((name) => (
+                <div key={name} className="am-cell">
+                  {catalogue.find((c) => c.name === name)?.body}
                 </div>
               ))}
               <FieldMark />

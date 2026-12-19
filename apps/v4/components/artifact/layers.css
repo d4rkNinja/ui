@@ -42,7 +42,7 @@
   inline-size: var(--control-height);
 }
 .am .am-sidebar button[aria-current="true"] {
-  box-shadow: inset var(--rule) 0 var(--primary);
+  border-radius: var(--control-radius);
   background: var(--selected);
   color: var(--ink);
 }
@@ -66,9 +66,6 @@
   content: "";
   display: block;
   block-size: var(--space-3);
-}
-.am-fold {
-  border-block: var(--hairline) solid var(--line);
 }
 .am-fold button {
   width: 100%;
@@ -355,7 +352,6 @@
   flex: none;
 }
 .am-tray > header {
-  border-bottom: var(--rule) solid;
   padding-bottom: var(--space-3);
 }
 .am.am-tray h2 {
@@ -381,7 +377,6 @@
   font-size: var(--text-regular);
 }
 .am-tray-body label.am-row {
-  border-top: var(--hairline) solid var(--line);
   padding-block-start: var(--space-3);
 }
 .am .am-tray-body [role="radiogroup"] {
@@ -396,11 +391,10 @@
   padding-inline: var(--space-2);
   min-height: var(--control-large);
   background: var(--paper);
-  border-bottom: var(--rule) solid var(--line);
+  border-radius: var(--control-radius);
   font-size: var(--text-regular);
 }
 .am-tray-body [role="radiogroup"] label:has([aria-checked="true"]) {
-  border-color: var(--ink);
   background: var(--selected);
 }
 .am-tray > footer {

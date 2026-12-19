@@ -485,7 +485,7 @@ export const formSpecs = {
     category: "Forms",
     surface: "plain",
     summary:
-      "A ruled legend binds a set of related options to its shared instructions. Disable the entire fieldset for a locked record.",
+      "A legend binds a set of related options to its shared instructions. Disable the entire fieldset for a locked record.",
     variants: {
       Options: (
         <Field legend="Sheet size" help="A3 sheets require a wide press.">
@@ -513,7 +513,7 @@ export const formSpecs = {
     category: "Forms",
     surface: "stock",
     summary:
-      "The baseline indicates focus. Use the eye to reveal the access key. Locked values remain selectable.",
+      "A ring indicates focus. Use the eye to reveal the access key. Locked values remain selectable.",
     variants: {
       Contact: (
         <div className="am-stack">
@@ -567,7 +567,7 @@ export const formSpecs = {
   "Input Group": {
     category: "Forms",
     summary:
-      "Combine a prefix, input and reset action on one baseline. The currency example keeps its unit fixed.",
+      "Combine a prefix, input and reset action in one field. The currency example keeps its unit fixed.",
     variants: {
       Identifier: <Share />,
       Price: (
@@ -783,7 +783,7 @@ export const formSpecs = {
     category: "Forms",
     surface: "stock",
     summary:
-      "Write on unruled paper. The counter tracks the character limit while the binding edge marks focus.",
+      "The counter tracks the character limit. A focus ring shows which note you are editing.",
     variants: {
       Notes: (
         <Textarea

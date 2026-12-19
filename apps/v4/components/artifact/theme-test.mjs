@@ -5,6 +5,7 @@ import { compile } from "tailwindcss"
 import {
   defaults,
   formats,
+  luminance,
   options,
   parseTheme,
   presets,
@@ -13,6 +14,27 @@ import {
   themeCSS,
   variables,
 } from "./theme.ts"
+
+// Check text against the actual default surfaces exported by Creator Studio.
+for (const dark of [false, true]) {
+  const colors = variables(defaults, dark)
+  const contrast = (a, b) => {
+    const x = luminance(colors[a]) + 0.05
+    const y = luminance(colors[b]) + 0.05
+    return Math.max(x, y) / Math.min(x, y)
+  }
+  for (const background of ["paper", "fog", "stock"]) {
+    for (const text of ["ink", "red", "green", "warning", "focus"]) {
+      assert.ok(
+        contrast(text, background) >= 4.5,
+        [dark ? "dark" : "light", text, background].join(" ")
+      )
+    }
+  }
+  for (const fill of ["accent", "primary"]) {
+    assert.ok(contrast("on-" + fill, fill) >= 4.5, fill)
+  }
+}
 
 for (const gap of [4, 8, 12]) {
   for (const layout of [12, 16, 20, 24, 28]) {

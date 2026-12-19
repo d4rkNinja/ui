@@ -147,6 +147,7 @@
   background: transparent;
   color: inherit;
   padding: var(--space-2);
+  border-radius: var(--control-radius);
 }
 .am-dp-icon {
   display: inline-flex;

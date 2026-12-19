@@ -97,6 +97,7 @@
   place-items: center;
   width: calc(var(--control-height) - var(--space-2));
   height: calc(var(--control-height) - var(--space-2));
+  border-radius: var(--control-radius);
 }
 .am .am-af-tags svg.lucide {
   width: var(--control-icon);
@@ -165,13 +166,12 @@
 .am-af-steps li {
   flex: 1 1 6em;
   overflow-wrap: anywhere;
-  border-block-start: var(--rule) solid var(--line);
 }
-.am-af-steps li[data-done="true"] {
-  border-color: var(--primary);
+.am-af-steps li[data-done="true"] > * {
+  background: var(--field-fill);
 }
-.am-af-steps li[aria-current] {
-  border-color: var(--coral);
+.am-af-steps li[aria-current] > * {
+  background: var(--selected);
   font-weight: var(--weight-bold);
 }
 .am-af-steps li > * {
@@ -181,6 +181,8 @@
   inline-size: 100%;
   min-block-size: var(--control-height);
   text-align: start;
+  border-radius: var(--control-radius);
+  padding-inline: var(--space-2);
 }
 @media (prefers-reduced-motion: no-preference) {
   .am-af-steps button,

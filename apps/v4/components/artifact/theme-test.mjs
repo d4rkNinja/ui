@@ -63,6 +63,27 @@ assert.deepEqual(
   [8, 12, 4, 20]
 )
 
+// Zero must reach the standalone library and every Studio export. Odd
+// values preserve half-pixel control corners without rounding up.
+for (const radius of [0, 1, defaults.radius, 21, ranges.radius[1]]) {
+  const theme = parseTheme({ ...defaults, radius })
+  const files = formats(theme)
+  const tokens = JSON.parse(files["Design tokens"])
+  const shadcn = JSON.parse(files.shadcn)
+  const sheet = radius + "px"
+  const control = radius / 2 + "px"
+  for (const mode of ["light", "dark"]) {
+    assert.equal(tokens[mode]["sheet-radius"], sheet)
+    assert.equal(tokens[mode]["control-radius"], control)
+    assert.equal(shadcn.cssVars[mode].radius, control)
+  }
+  for (const css of [files["CSS variables"], files["Tailwind v4"]]) {
+    const declarations = css.replaceAll(/\s/g, "")
+    assert.ok(declarations.includes("--sheet-radius:" + sheet))
+    assert.ok(declarations.includes("--control-radius:" + control))
+  }
+}
+
 for (const t of Object.values(presets)) {
   const files = formats(t)
   assert.deepEqual(parseTheme(JSON.parse(files["Theme preset"])), t)

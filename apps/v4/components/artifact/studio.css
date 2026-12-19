@@ -107,12 +107,19 @@
   cursor: pointer;
   flex: none;
 }
+.am-setting input[type="color"] {
+  border-radius: var(--control-radius);
+}
 .am-setting input::-webkit-color-swatch-wrapper {
   padding: 0;
 }
+.am-setting input::-moz-color-swatch {
+  border: var(--hairline) solid var(--line);
+  border-radius: inherit;
+}
 .am-setting input::-webkit-color-swatch {
   border: var(--hairline) solid var(--line);
-  border-radius: var(--control-radius);
+  border-radius: inherit;
 }
 .am-setting button {
   display: grid;
@@ -133,6 +140,7 @@
   text-align: end;
 }
 .am-workbench {
+  border-radius: var(--sheet-radius);
   min-width: 0;
   padding: var(--space-5);
   background-color: var(--fog);
@@ -341,6 +349,7 @@
   padding-block: var(--space-2);
 }
 .am-install pre {
+  border-radius: var(--sheet-radius);
   font: var(--text-caption) / var(--leading-body) var(--mono);
   background: var(--fog);
   padding: var(--space-2);

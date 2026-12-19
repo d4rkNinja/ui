@@ -440,7 +440,7 @@ Associate each field with a visible label. Link validation feedback with aria-de
 
 ## Tokens
 
---arrival, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --ease-enter, --ease-fade, --enter-scale, --error, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --font-sans, --gap-fields, --gap-label, --hairline, --hidden, --leading-body, --line, --menu, --pad-y, --paper, --red, --rule, --shift, --space-1, --space-2, --space-3, --space-6, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-medium
+--arrival, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --ease-enter, --ease-fade, --enter-scale, --error, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --font-sans, --gap-fields, --gap-label, --hairline, --hidden, --leading-body, --line, --menu, --pad-y, --paper, --red, --rule, --sheet-radius, --shift, --space-1, --space-2, --space-3, --space-6, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-medium
 
 Motion · Related transition and animation variables include --arrival, --ease-enter, --ease-fade, --float-time, --menu. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -2413,7 +2413,7 @@ Give each navigation landmark a distinct name. Mark the current destination and 
 
 ## Tokens
 
---acid, --arrival, --control-font, --control-gap, --control-height, --ease-enter, --ease-exit, --ease-fade, --float-time, --gap-group, --gray, --hidden, --ink-motion, --leading-body, --menu, --motion, --panel-time, --print-ink, --rest, --shift, --space-1, --space-3, --space-4, --space-6, --space-8, --text-body, --text-heading, --tracking-body, --tracking-tight, --weight-medium
+--acid, --arrival, --control-font, --control-gap, --control-height, --control-radius, --ease-enter, --ease-exit, --ease-fade, --float-time, --gap-group, --gray, --hidden, --ink-motion, --leading-body, --menu, --motion, --panel-time, --print-ink, --rest, --shift, --space-1, --space-3, --space-4, --space-6, --space-8, --text-body, --text-heading, --tracking-body, --tracking-tight, --weight-medium
 
 Motion · Related transition and animation variables include --arrival, --ease-enter, --ease-exit, --ease-fade, --float-time, --ink-motion, --menu, --motion, --panel-time. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -3673,7 +3673,7 @@ Preserve reading order as records wrap. Label units, group related values and pr
 
 ## Tokens
 
---control-font, --control-gap, --control-height, --control-icon, --control-pad, --control-radius, --ease, --ease-enter, --ease-exit, --ease-fade, --fast, --float-time, --fog, --gap-label, --hairline, --hover, --ink, --layer-local, --leading-body, --lilac, --menu, --motion, --motion-strength, --pad-y, --panel-time, --paper, --pattern, --press, --pressed, --slow, --space-1, --space-2, --stock, --tracking-body
+--control-font, --control-gap, --control-height, --control-icon, --control-pad, --control-radius, --ease, --ease-enter, --ease-exit, --ease-fade, --fast, --float-time, --fog, --gap-label, --hairline, --hover, --ink, --layer-local, --leading-body, --lilac, --menu, --motion, --motion-strength, --pad-y, --panel-time, --paper, --pattern, --press, --pressed, --sheet-radius, --slow, --space-1, --space-2, --stock, --tracking-body
 
 Motion · Related transition and animation variables include --ease, --ease-enter, --ease-exit, --ease-fade, --fast, --float-time, --menu, --motion, --panel-time, --press, --slow. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -4768,7 +4768,7 @@ Check keyboard operation, the reduced-motion setting and clear text equivalents 
 
 ## Tokens
 
---arrival, --control-height, --control-radius, --coral, --disabled, --ease, --ease-enter, --fast, --gap-related, --gray, --hairline, --ink, --line, --menu, --motion, --numeric, --paper, --primary, --rule, --shift, --space-1, --space-2, --space-3, --space-4, --space-6, --text-small, --weight-bold
+--arrival, --control-height, --control-radius, --coral, --disabled, --ease, --ease-enter, --fast, --gap-related, --gray, --hairline, --ink, --line, --menu, --motion, --numeric, --paper, --primary, --rule, --shift, --space-2, --space-3, --space-4, --space-6, --text-small, --weight-bold
 
 Motion · Related transition and animation variables include --arrival, --ease, --ease-enter, --fast, --menu, --motion. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -4915,7 +4915,7 @@ Preserve reading order as records wrap. Label units, group related values and pr
 
 ## Tokens
 
---bubble-rule, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-pad, --control-radius, --ease-enter, --ease-fade, --fast, --feedback, --float-time, --gray, --green, --hairline, --hover, --ink, --ink-motion, --layer-local, --leading-body, --line, --menu, --mint, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rose, --rule, --secondary, --selected, --space-1, --space-2, --space-3, --space-4, --space-5, --stock, --tracking-body, --weight-medium
+--bubble-rule, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-pad, --control-radius, --ease-enter, --ease-fade, --fast, --feedback, --float-time, --gray, --green, --hairline, --hover, --ink, --ink-motion, --layer-local, --leading-body, --line, --menu, --mint, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rose, --rule, --secondary, --selected, --sheet-radius, --space-1, --space-2, --space-3, --space-4, --space-5, --stock, --tracking-body, --weight-medium
 
 Motion · Related transition and animation variables include --ease-enter, --ease-fade, --fast, --feedback, --float-time, --ink-motion, --menu, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -5176,7 +5176,7 @@ Preserve reading order as records wrap. Label units, group related values and pr
 
 ## Tokens
 
---arrival, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-pad, --control-radius, --disabled, --ease, --ease-enter, --ease-fade, --fast, --feedback, --float-time, --fog, --gap-fields, --gap-group, --gap-label, --gap-related, --grow-delay, --hairline, --hidden, --hover, --ink, --ink-motion, --layer-local, --leading-body, --lilac, --menu, --motion, --motion-strength, --on-primary, --pad-y, --paper, --pattern, --presence-buffer, --press, --pressed, --primary, --red, --rose, --rule, --secondary, --selected, --shift, --slow, --space-1, --space-2, --space-3, --space-4, --space-5, --space-6, --stock, --text-lead, --text-title, --tracking-body, --tracking-tight, --weight-medium
+--arrival, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-pad, --control-radius, --disabled, --ease, --ease-enter, --ease-fade, --fast, --feedback, --float-time, --fog, --gap-fields, --gap-group, --gap-label, --gap-related, --grow-delay, --hairline, --hidden, --hover, --ink, --ink-motion, --layer-local, --leading-body, --lilac, --menu, --motion, --motion-strength, --on-primary, --pad-y, --paper, --pattern, --presence-buffer, --press, --pressed, --primary, --red, --rose, --rule, --secondary, --selected, --sheet-radius, --shift, --slow, --space-1, --space-2, --space-3, --space-4, --space-5, --space-6, --stock, --text-lead, --text-title, --tracking-body, --tracking-tight, --weight-medium
 
 Motion · Related transition and animation variables include --arrival, --ease, --ease-enter, --ease-fade, --fast, --feedback, --float-time, --grow-delay, --ink-motion, --menu, --motion, --presence-buffer, --press, --slow. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -5448,7 +5448,7 @@ Associate each field with a visible label. Link validation feedback with aria-de
 
 ## Tokens
 
---acid, --arrival, --control-height, --control-icon, --coral, --ease-enter, --ease-exit, --ease-fade, --enter-scale, --float-time, --focus, --font-sans, --gap-fields, --gap-group, --gray, --hairline, --hidden, --indicator, --ink, --leading-body, --mark-large, --menu, --press, --pressed, --rest, --rule, --space-1, --space-2, --space-3, --text-small, --tracking-body, --weight-medium
+--acid, --arrival, --control-height, --control-icon, --control-radius, --coral, --ease-enter, --ease-exit, --ease-fade, --enter-scale, --float-time, --focus, --font-sans, --gap-fields, --gap-group, --gray, --hairline, --hidden, --indicator, --ink, --leading-body, --mark-large, --menu, --press, --pressed, --rest, --rule, --space-1, --space-2, --space-3, --text-small, --tracking-body, --weight-medium
 
 Motion · Related transition and animation variables include --arrival, --ease-enter, --ease-exit, --ease-fade, --float-time, --menu, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -5652,7 +5652,7 @@ Give each navigation landmark a distinct name. Mark the current destination and 
 
 ## Tokens
 
---arrival, --control-font, --control-gap, --control-height, --ease-enter, --ease-exit, --ease-fade, --float-time, --gray, --hidden, --leading-body, --menu, --motion, --panel-time, --rest, --shift, --space-1, --space-3, --space-4, --text-body, --tracking-body, --weight-medium
+--arrival, --control-font, --control-gap, --control-height, --control-radius, --ease-enter, --ease-exit, --ease-fade, --float-time, --gray, --hidden, --leading-body, --menu, --motion, --panel-time, --rest, --shift, --space-1, --space-3, --space-4, --text-body, --tracking-body, --weight-medium
 
 Motion · Related transition and animation variables include --arrival, --ease-enter, --ease-exit, --ease-fade, --float-time, --menu, --motion, --panel-time. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -5752,7 +5752,7 @@ Include the hexadecimal value in text and check foreground contrast on the chose
 
 ## Tokens
 
---arrival, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --disabled, --ease-enter, --ease-fade, --error, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --font-sans, --gap-fields, --gap-label, --gray, --hairline, --leading-body, --line, --menu, --motion, --motion-strength, --pad-y, --paper, --pressed, --red, --rule, --shift, --space-1, --space-2, --space-3, --space-6, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-medium
+--arrival, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --disabled, --ease-enter, --ease-fade, --error, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --font-sans, --gap-fields, --gap-label, --gray, --hairline, --leading-body, --line, --menu, --motion, --motion-strength, --pad-y, --paper, --pressed, --red, --rule, --sheet-radius, --shift, --space-1, --space-2, --space-3, --space-6, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-medium
 
 Motion · Related transition and animation variables include --arrival, --ease-enter, --ease-fade, --float-time, --menu, --motion. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -6293,7 +6293,7 @@ Preserve reading order as records wrap. Label units, group related values and pr
 
 ## Tokens
 
---acid, --arrival, --card-pad, --control-gap, --control-height, --control-icon, --coral, --ease-enter, --ease-exit, --ease-fade, --enter-scale, --float-time, --focus, --fog, --gap-label, --gap-related, --gray, --hairline, --hidden, --indicator, --ink, --layer-local, --line, --mark-large, --mark-medium, --menu, --mono, --numeric, --press, --pressed, --rest, --rule, --sheet-radius, --space-1, --space-2, --space-3, --success, --text-caption, --text-small, --tracking-mono
+--acid, --arrival, --card-pad, --control-gap, --control-height, --control-icon, --control-radius, --coral, --ease-enter, --ease-exit, --ease-fade, --enter-scale, --float-time, --focus, --fog, --gap-label, --gap-related, --gray, --hairline, --hidden, --indicator, --ink, --layer-local, --line, --mark-large, --mark-medium, --menu, --mono, --numeric, --press, --pressed, --rest, --rule, --sheet-radius, --space-1, --space-2, --space-3, --success, --text-caption, --text-small, --tracking-mono
 
 Motion · Related transition and animation variables include --arrival, --ease-enter, --ease-exit, --ease-fade, --float-time, --menu, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -7199,7 +7199,7 @@ Associate each field with a visible label. Link validation feedback with aria-de
 
 ## Tokens
 
---arrival, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --disabled, --ease-enter, --ease-fade, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --font-sans, --gap-fields, --gap-label, --gray, --hairline, --hover, --ink, --ink-motion, --layer-local, --leading-body, --line, --menu, --motion, --motion-strength, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rose, --rule, --secondary, --selected, --shift, --space-1, --space-2, --space-3, --space-6, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-medium
+--arrival, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --disabled, --ease-enter, --ease-fade, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --font-sans, --gap-fields, --gap-label, --gray, --hairline, --hover, --ink, --ink-motion, --layer-local, --leading-body, --line, --menu, --motion, --motion-strength, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rose, --rule, --secondary, --selected, --sheet-radius, --shift, --space-1, --space-2, --space-3, --space-6, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-medium
 
 Motion · Related transition and animation variables include --arrival, --ease-enter, --ease-fade, --fast, --feedback, --float-time, --ink-motion, --menu, --motion, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -8132,7 +8132,7 @@ Associate each field with a visible label. Link validation feedback with aria-de
 
 ## Tokens
 
---arrival, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --disabled, --ease-enter, --ease-fade, --error, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --font-sans, --gap-fields, --gap-label, --gray, --hairline, --leading-body, --line, --menu, --motion, --motion-strength, --pad-y, --paper, --red, --rule, --shift, --space-1, --space-2, --space-3, --space-6, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-medium
+--arrival, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --disabled, --ease-enter, --ease-fade, --error, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --font-sans, --gap-fields, --gap-label, --gray, --hairline, --leading-body, --line, --menu, --motion, --motion-strength, --pad-y, --paper, --red, --rule, --sheet-radius, --shift, --space-1, --space-2, --space-3, --space-6, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-medium
 
 Motion · Related transition and animation variables include --arrival, --ease-enter, --ease-fade, --float-time, --menu, --motion. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -8205,7 +8205,7 @@ Initial attributes by example, including nested controls
 
 - **Parcel** · pressed=false, current=step, pressed=true, live=polite
 
-Related selectors include `[data-layout="compact"]`, `:hover`, `[data-state="on"]`, `[aria-pressed="true"]`, `:active`, `:focus-visible`, `[aria-busy="true"]`, `[data-past="true"]`, `[aria-current="step"]`, `[data-layout="vertical"]`, `[data-open="false"]`, `:disabled`.
+Related selectors include `[data-layout="compact"]`, `:hover`, `[data-state="on"]`, `[aria-pressed="true"]`, `:active`, `:focus-visible`, `[aria-busy="true"]`, `[aria-current="step"]`, `[data-past="true"]`, `[data-layout="vertical"]`, `[data-open="false"]`, `:disabled`.
 
 ## Props
 
@@ -8272,7 +8272,7 @@ Check keyboard operation, the reduced-motion setting and clear text equivalents 
 
 ## Tokens
 
---arrival, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-pad, --control-radius, --coral, --disabled, --ease, --ease-enter, --ease-fade, --fast, --feedback, --gap-label, --gap-related, --hairline, --hover, --ink, --ink-motion, --ink-time, --layer-local, --leading-body, --line, --menu, --mono, --motion-strength, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rose, --rule, --secondary, --selected, --shift, --space-1, --space-2, --space-6, --text-caption, --text-small, --tracking-body, --weight-bold, --weight-medium
+--accent, --arrival, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-pad, --control-radius, --disabled, --ease, --ease-enter, --ease-fade, --fast, --feedback, --gap-label, --gap-related, --hairline, --hover, --ink, --ink-motion, --ink-time, --layer-local, --leading-body, --line, --menu, --mono, --motion-strength, --on-accent, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rose, --rule, --secondary, --selected, --shift, --space-1, --space-2, --space-6, --text-caption, --text-small, --tracking-body, --weight-bold, --weight-medium
 
 Motion · Related transition and animation variables include --arrival, --ease, --ease-enter, --ease-fade, --fast, --feedback, --ink-motion, --ink-time, --menu, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -8887,7 +8887,7 @@ Keep record identifiers in text. Describe meaningful graphics and hide duplicate
 
 ## Tokens
 
---ink, --pattern
+--ink, --pattern, --sheet-radius
 
 Motion · No direct timing variables indexed. Check nested controls and script-driven feedback. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -9048,7 +9048,7 @@ Give each navigation landmark a distinct name. Mark the current destination and 
 
 ## Tokens
 
---control-gap, --control-height, --control-large, --control-pad, --control-radius, --ease-enter, --error, --fog, --gap-label, --gap-related, --gray, --hairline, --hover, --info, --ink-motion, --line, --menu-shadow, --nav-height, --on-primary, --paper, --press, --pressed, --primary, --sheet-radius, --space-1, --space-12, --space-2, --space-3, --success, --text-caption, --text-small, --warning
+--control-gap, --control-height, --control-large, --control-pad, --control-radius, --ease-enter, --error, --fog, --gap-label, --gap-related, --gray, --hover, --info, --ink-motion, --menu-shadow, --nav-height, --on-primary, --paper, --press, --pressed, --primary, --sheet-radius, --space-1, --space-12, --space-2, --space-3, --success, --text-caption, --text-small, --warning
 
 Motion · Related transition and animation variables include --control-pad, --ease-enter, --ink-motion, --press, --space-1. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -10042,7 +10042,7 @@ Use distinct labels when repeating this block. Keep validation and completion fe
 
 ## Tokens
 
---arrival, --card-pad, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-pad, --control-radius, --disabled, --ease-enter, --ease-fade, --fast, --feedback, --gap-label, --hairline, --hover, --ink, --ink-motion, --layer-local, --leading-body, --line, --menu, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rose, --rule, --secondary, --selected, --shadow, --space-1, --space-2, --text-heading, --text-large, --tracking-body, --tracking-tight, --weight-medium
+--arrival, --card-pad, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-pad, --control-radius, --disabled, --ease-enter, --ease-fade, --fast, --feedback, --gap-label, --hairline, --hover, --ink, --ink-motion, --layer-local, --leading-body, --line, --menu, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rose, --rule, --secondary, --selected, --shadow, --sheet-radius, --space-1, --space-2, --text-heading, --text-large, --tracking-body, --tracking-tight, --weight-medium
 
 Motion · Related transition and animation variables include --arrival, --ease-enter, --ease-fade, --fast, --feedback, --ink-motion, --menu, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -10734,7 +10734,7 @@ Associate each field with a visible label. Link validation feedback with aria-de
 
 ## Tokens
 
---acid, --arrival, --control-gap, --control-height, --control-icon, --coral, --ease-enter, --ease-exit, --ease-fade, --enter-scale, --float-time, --focus, --fog, --font-sans, --gap-fields, --gap-group, --gap-label, --gap-related, --gray, --grow-delay, --hairline, --hidden, --indicator, --ink, --leading-body, --mark-large, --menu, --orange, --presence-buffer, --press, --pressed, --rest, --rule, --shift, --space-1, --space-2, --space-3, --space-4, --space-5, --space-6, --text-small, --tracking-body, --weight-medium
+--acid, --arrival, --control-gap, --control-height, --control-icon, --control-radius, --coral, --ease-enter, --ease-exit, --ease-fade, --enter-scale, --float-time, --focus, --fog, --font-sans, --gap-fields, --gap-group, --gap-label, --gap-related, --gray, --grow-delay, --hairline, --hidden, --indicator, --ink, --leading-body, --mark-large, --menu, --orange, --presence-buffer, --press, --pressed, --rest, --rule, --shift, --space-1, --space-2, --space-3, --space-4, --space-5, --space-6, --text-small, --tracking-body, --weight-medium
 
 Motion · Related transition and animation variables include --arrival, --ease-enter, --ease-exit, --ease-fade, --float-time, --grow-delay, --menu, --presence-buffer, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -11815,7 +11815,7 @@ Keep record identifiers in text. Describe meaningful graphics and hide duplicate
 
 ## Tokens
 
---ink, --pattern
+--ink, --pattern, --sheet-radius
 
 Motion · No direct timing variables indexed. Check nested controls and script-driven feedback. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -11904,7 +11904,7 @@ Supply a concise alt value or use empty alt text when adjacent content already n
 
 ## Tokens
 
---control-height, --ink, --pattern
+--control-height, --ink, --pattern, --sheet-radius
 
 Motion · No direct timing variables indexed. Check nested controls and script-driven feedback. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -14018,7 +14018,7 @@ Preserve reading order as records wrap. Label units, group related values and pr
 
 ## Tokens
 
---arrival, --bubble-rule, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --control-small, --ease-enter, --ease-exit, --ease-fade, --enter-scale, --fast, --feedback, --field-fill, --float-time, --gap-fields, --gap-label, --gap-related, --gray, --green, --hairline, --hidden, --hover, --indicator-motion, --ink, --ink-motion, --layer-local, --leading-body, --lilac, --line, --menu, --mint, --motion, --olive, --on-primary, --orange, --pad-y, --panel-time, --paper, --press, --pressed, --primary, --red, --rest, --rose, --rule, --secondary, --selected, --shift, --space-1, --space-14, --space-2, --space-3, --space-4, --space-5, --stagger, --stock, --text-small, --tracking-body, --unit, --weight-medium
+--arrival, --bubble-rule, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --control-small, --ease-enter, --ease-exit, --ease-fade, --enter-scale, --fast, --feedback, --field-fill, --float-time, --gap-fields, --gap-label, --gap-related, --gray, --green, --hairline, --hidden, --hover, --indicator-motion, --ink, --ink-motion, --layer-local, --leading-body, --lilac, --line, --menu, --mint, --motion, --olive, --on-primary, --orange, --pad-y, --panel-time, --paper, --press, --pressed, --primary, --red, --rest, --rose, --rule, --secondary, --selected, --sheet-radius, --shift, --space-1, --space-14, --space-2, --space-3, --space-4, --space-5, --stagger, --stock, --text-small, --tracking-body, --unit, --weight-medium
 
 Motion · Related transition and animation variables include --arrival, --ease-enter, --ease-exit, --ease-fade, --fast, --feedback, --float-time, --indicator-motion, --ink-motion, --menu, --motion, --panel-time, --press, --stagger. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -14145,7 +14145,7 @@ Preserve reading order as records wrap. Label units, group related values and pr
 
 ## Tokens
 
---arrival, --bubble-rule, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --control-small, --ease-enter, --ease-fade, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --fog, --font-sans, --gap-fields, --gap-group, --gap-label, --gap-related, --gray, --green, --grow-delay, --hairline, --hidden, --hover, --indicator-motion, --ink, --ink-motion, --layer-local, --leading-body, --lilac, --line, --menu, --mint, --olive, --on-primary, --orange, --pad-y, --paper, --presence-buffer, --press, --pressed, --primary, --red, --rose, --rule, --secondary, --selected, --shift, --space-1, --space-14, --space-2, --space-3, --space-4, --space-5, --space-6, --stagger, --stock, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-medium
+--arrival, --bubble-rule, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --control-small, --ease-enter, --ease-fade, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --fog, --font-sans, --gap-fields, --gap-group, --gap-label, --gap-related, --gray, --green, --grow-delay, --hairline, --hidden, --hover, --indicator-motion, --ink, --ink-motion, --layer-local, --leading-body, --lilac, --line, --menu, --mint, --olive, --on-primary, --orange, --pad-y, --paper, --presence-buffer, --press, --pressed, --primary, --red, --rose, --rule, --secondary, --selected, --sheet-radius, --shift, --space-1, --space-14, --space-2, --space-3, --space-4, --space-5, --space-6, --stagger, --stock, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-medium
 
 Motion · Related transition and animation variables include --arrival, --ease-enter, --ease-fade, --fast, --feedback, --float-time, --grow-delay, --indicator-motion, --ink-motion, --menu, --presence-buffer, --press, --stagger. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -14595,7 +14595,7 @@ Give each navigation landmark a distinct name. Mark the current destination and 
 
 ## Tokens
 
---control-gap, --control-height, --control-large, --control-pad, --control-radius, --ease-enter, --error, --fog, --gap-label, --gap-related, --gray, --hairline, --hover, --info, --ink-motion, --line, --menu-shadow, --nav-height, --on-primary, --paper, --press, --pressed, --primary, --sheet-radius, --space-1, --space-12, --space-2, --space-3, --success, --text-caption, --text-small, --warning
+--control-gap, --control-height, --control-large, --control-pad, --control-radius, --ease-enter, --error, --fog, --gap-label, --gap-related, --gray, --hover, --info, --ink-motion, --menu-shadow, --nav-height, --on-primary, --paper, --press, --pressed, --primary, --sheet-radius, --space-1, --space-12, --space-2, --space-3, --success, --text-caption, --text-small, --warning
 
 Motion · Related transition and animation variables include --control-pad, --ease-enter, --ink-motion, --press, --space-1. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -14909,7 +14909,7 @@ Associate each field with a visible label. Link validation feedback with aria-de
 
 ## Tokens
 
---arrival, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --coral, --disabled, --ease, --ease-enter, --ease-fade, --enter-scale, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --font-sans, --gap-fields, --gap-label, --gray, --hairline, --hidden, --hover, --ink, --ink-motion, --ink-time, --layer-local, --leading-body, --line, --menu, --motion, --motion-strength, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rose, --rule, --secondary, --selected, --shift, --space-1, --space-2, --space-3, --space-6, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-bold, --weight-medium
+--arrival, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --disabled, --ease, --ease-enter, --ease-fade, --enter-scale, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --font-sans, --gap-fields, --gap-label, --gray, --hairline, --hidden, --hover, --ink, --ink-motion, --ink-time, --layer-local, --leading-body, --line, --menu, --motion, --motion-strength, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rose, --rule, --secondary, --selected, --sheet-radius, --shift, --space-1, --space-2, --space-3, --space-6, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-bold, --weight-medium
 
 Motion · Related transition and animation variables include --arrival, --ease, --ease-enter, --ease-fade, --fast, --feedback, --float-time, --ink-motion, --ink-time, --menu, --motion, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -15391,7 +15391,7 @@ Associate each field with a visible label. Link validation feedback with aria-de
 
 ## Tokens
 
---arrival, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --ease-enter, --ease-fade, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --font-sans, --gap-fields, --gap-label, --hairline, --hover, --ink, --ink-motion, --layer-local, --leading-body, --line, --menu, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rose, --rule, --secondary, --selected, --space-1, --space-2, --space-3, --space-6, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-medium
+--arrival, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --ease-enter, --ease-fade, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --font-sans, --gap-fields, --gap-label, --hairline, --hover, --ink, --ink-motion, --layer-local, --leading-body, --line, --menu, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rose, --rule, --secondary, --selected, --sheet-radius, --space-1, --space-2, --space-3, --space-6, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-medium
 
 Motion · Related transition and animation variables include --arrival, --ease-enter, --ease-fade, --fast, --feedback, --float-time, --ink-motion, --menu, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -15897,7 +15897,7 @@ Label the reveal action and preserve focus and autocomplete behavior when visibi
 
 ## Tokens
 
---arrival, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --disabled, --ease-enter, --ease-fade, --enter-scale, --error, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --font-sans, --gap-fields, --gap-label, --gray, --hairline, --hidden, --leading-body, --line, --menu, --motion, --motion-strength, --pad-y, --paper, --red, --rule, --shift, --space-1, --space-2, --space-3, --space-6, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-medium
+--arrival, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --disabled, --ease-enter, --ease-fade, --enter-scale, --error, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --font-sans, --gap-fields, --gap-label, --gray, --hairline, --hidden, --leading-body, --line, --menu, --motion, --motion-strength, --pad-y, --paper, --red, --rule, --sheet-radius, --shift, --space-1, --space-2, --space-3, --space-6, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-medium
 
 Motion · Related transition and animation variables include --arrival, --ease-enter, --ease-fade, --float-time, --menu, --motion. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -18231,7 +18231,7 @@ Give each navigation landmark a distinct name. Mark the current destination and 
 
 ## Tokens
 
---control-gap, --control-height, --control-large, --control-pad, --control-radius, --ease-enter, --error, --fog, --gap-label, --gap-related, --gray, --hairline, --hover, --info, --ink-motion, --line, --menu-shadow, --nav-height, --on-primary, --paper, --press, --pressed, --primary, --sheet-radius, --space-1, --space-12, --space-2, --space-3, --success, --text-caption, --text-small, --warning
+--control-gap, --control-height, --control-large, --control-pad, --control-radius, --ease-enter, --error, --fog, --gap-label, --gap-related, --gray, --hover, --info, --ink-motion, --menu-shadow, --nav-height, --on-primary, --paper, --press, --pressed, --primary, --sheet-radius, --space-1, --space-12, --space-2, --space-3, --success, --text-caption, --text-small, --warning
 
 Motion · Related transition and animation variables include --control-pad, --ease-enter, --ink-motion, --press, --space-1. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -18516,7 +18516,7 @@ Preserve reading order as records wrap. Label units, group related values and pr
 
 ## Tokens
 
---arrival, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --ease-enter, --ease-fade, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --font-sans, --gap-fields, --gap-label, --gap-related, --gray, --hairline, --hover, --ink, --ink-motion, --layer-local, --leading-body, --line, --menu, --mono, --numeric, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rose, --rule, --secondary, --selected, --space-1, --space-2, --space-3, --space-6, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-medium
+--arrival, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --ease-enter, --ease-fade, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --font-sans, --gap-fields, --gap-label, --gap-related, --gray, --hairline, --hover, --ink, --ink-motion, --layer-local, --leading-body, --line, --menu, --mono, --numeric, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rose, --rule, --secondary, --selected, --sheet-radius, --space-1, --space-2, --space-3, --space-6, --text-caption, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-medium
 
 Motion · Related transition and animation variables include --arrival, --ease-enter, --ease-fade, --fast, --feedback, --float-time, --ink-motion, --menu, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -19546,7 +19546,7 @@ Announce updates with a polite live region. Avoid stealing focus for background 
 
 ## Tokens
 
---compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-pad, --control-radius, --cycle, --ease-enter, --ease-fade, --ease-move, --fast, --feedback, --hairline, --hover, --ink, --ink-motion, --layer-local, --leading-body, --menu, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rose, --rule, --secondary, --selected, --space-1, --space-2, --text-lead, --tracking-body, --unit, --weight-medium
+--compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-pad, --control-radius, --cycle, --ease-enter, --ease-fade, --ease-move, --fast, --feedback, --hairline, --hover, --ink, --ink-motion, --layer-local, --leading-body, --menu, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rose, --rule, --secondary, --selected, --sheet-radius, --space-1, --space-2, --text-lead, --tracking-body, --unit, --weight-medium
 
 Motion · Related transition and animation variables include --cycle, --ease-enter, --ease-fade, --ease-move, --fast, --feedback, --ink-motion, --menu, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -20550,7 +20550,7 @@ Associate each field with a visible label. Link validation feedback with aria-de
 
 ## Tokens
 
---compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-pad, --control-radius, --coral, --ease, --ease-enter, --ease-fade, --fast, --feedback, --gap-label, --gray, --hairline, --hover, --ink, --ink-motion, --ink-time, --layer-local, --leading-body, --line, --menu, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rose, --rule, --secondary, --selected, --space-1, --space-2, --tracking-body, --weight-bold, --weight-medium
+--compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-pad, --control-radius, --ease, --ease-enter, --ease-fade, --fast, --feedback, --field-fill, --gap-label, --gray, --hairline, --hover, --ink, --ink-motion, --ink-time, --layer-local, --leading-body, --menu, --on-primary, --pad-y, --paper, --press, --pressed, --primary, --red, --rose, --rule, --secondary, --selected, --space-1, --space-2, --tracking-body, --weight-bold, --weight-medium
 
 Motion · Related transition and animation variables include --ease, --ease-enter, --ease-fade, --fast, --feedback, --ink-motion, --ink-time, --menu, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -21112,7 +21112,7 @@ Preserve reading order as records wrap. Label units, group related values and pr
 
 ## Tokens
 
---acid, --arrival, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --coral, --ease-enter, --ease-exit, --ease-fade, --enter-scale, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --fog, --font-sans, --gap-fields, --gap-group, --gap-label, --gap-related, --gray, --grow-delay, --hairline, --hidden, --hover, --indicator, --ink, --ink-motion, --layer-local, --leading-body, --lilac, --line, --mark-large, --menu, --mono, --motion, --on-primary, --pad-y, --panel-time, --paper, --presence-buffer, --press, --pressed, --primary, --red, --rest, --rose, --rule, --secondary, --selected, --shift, --space-1, --space-2, --space-3, --space-4, --space-5, --space-6, --space-8, --text-body, --text-caption, --text-regular, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-medium
+--acid, --arrival, --compact-scale, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --coral, --ease-enter, --ease-exit, --ease-fade, --enter-scale, --error, --fast, --feedback, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --fog, --font-sans, --gap-fields, --gap-group, --gap-label, --gap-related, --gray, --grow-delay, --hairline, --hidden, --hover, --indicator, --ink, --ink-motion, --layer-local, --leading-body, --lilac, --line, --mark-large, --menu, --mono, --motion, --on-primary, --pad-y, --panel-time, --paper, --presence-buffer, --press, --pressed, --primary, --red, --rest, --rose, --rule, --secondary, --selected, --sheet-radius, --shift, --space-1, --space-2, --space-3, --space-4, --space-5, --space-6, --space-8, --text-body, --text-caption, --text-regular, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-medium
 
 Motion · Related transition and animation variables include --arrival, --ease-enter, --ease-exit, --ease-fade, --fast, --feedback, --float-time, --grow-delay, --ink-motion, --menu, --motion, --panel-time, --presence-buffer, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -21215,7 +21215,7 @@ Give each navigation landmark a distinct name. Mark the current destination and 
 
 ## Tokens
 
---arrival, --control-font, --control-gap, --control-height, --coral, --ease-enter, --gap-group, --gap-label, --gap-section, --gray, --hairline, --ink, --ink-motion, --leading-body, --panel-time, --press, --pressed, --rule, --space-1, --space-4, --space-6, --text-body, --text-heading, --tracking-body, --tracking-tight, --weight-medium
+--arrival, --control-font, --control-gap, --control-height, --control-radius, --coral, --ease-enter, --gap-group, --gap-label, --gap-section, --gray, --hairline, --ink, --ink-motion, --leading-body, --panel-time, --press, --pressed, --rule, --space-1, --space-4, --space-6, --text-body, --text-heading, --tracking-body, --tracking-tight, --weight-medium
 
 Motion · Related transition and animation variables include --arrival, --ease-enter, --ink-motion, --panel-time, --press. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -21410,7 +21410,7 @@ Associate each field with a visible label. Link validation feedback with aria-de
 
 ## Tokens
 
---arrival, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --ease-enter, --ease-fade, --error, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --font-sans, --gap-fields, --gap-label, --hairline, --leading-body, --line, --menu, --mono, --number-font, --numeric, --pad-y, --paper, --red, --rule, --space-1, --space-2, --space-3, --space-6, --text-caption, --text-micro, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-medium, --weight-normal
+--arrival, --control-font, --control-gap, --control-height, --control-icon, --control-large, --control-pad, --control-radius, --ease-enter, --ease-fade, --error, --field-fill, --field-focus, --field-hover, --field-width, --float-time, --focus, --font-sans, --gap-fields, --gap-label, --hairline, --leading-body, --line, --menu, --mono, --number-font, --numeric, --pad-y, --paper, --red, --rule, --sheet-radius, --space-1, --space-2, --space-3, --space-6, --text-caption, --text-micro, --text-small, --touch-input-size, --tracking-body, --tracking-mono, --unit, --weight-medium, --weight-normal
 
 Motion · Related transition and animation variables include --arrival, --ease-enter, --ease-fade, --float-time, --menu. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -22295,7 +22295,7 @@ Preserve reading order as records wrap. Label units, group related values and pr
 
 ## Tokens
 
---coral, --ease, --ease-enter, --ease-exit, --ease-fade, --fast, --float-time, --focus, --fog, --gap-related, --handle-press, --hidden, --ink, --line, --mark-large, --mark-medium, --menu, --mono, --motion, --panel-time, --quiet, --rest, --rule, --space-1, --space-2, --space-3, --space-4, --space-5, --text-caption, --text-regular
+--control-radius, --coral, --ease, --ease-enter, --ease-exit, --ease-fade, --fast, --float-time, --focus, --fog, --gap-related, --handle-press, --hidden, --ink, --line, --mark-large, --mark-medium, --menu, --mono, --motion, --panel-time, --quiet, --rest, --rule, --space-1, --space-2, --space-3, --space-4, --space-5, --text-caption, --text-regular
 
 Motion · Related transition and animation variables include --ease, --ease-enter, --ease-exit, --ease-fade, --fast, --float-time, --menu, --motion, --panel-time. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -22712,7 +22712,7 @@ Test arrow navigation, Home and End, and verify that collapsing a branch leaves 
 
 ## Tokens
 
---arrival, --card-pad, --control-gap, --control-height, --control-icon, --control-radius, --ease-fade, --fog, --gap-related, --gray, --hairline, --hover, --indicator-motion, --line, --menu, --mono, --numeric, --primary, --rule, --selected, --sheet-radius, --space-1, --space-2, --text-caption, --text-small, --tracking-mono
+--arrival, --card-pad, --control-gap, --control-height, --control-icon, --control-radius, --ease-fade, --fog, --gap-related, --gray, --hairline, --hover, --indicator-motion, --line, --menu, --mono, --numeric, --rule, --selected, --sheet-radius, --space-1, --space-2, --text-caption, --text-small, --tracking-mono
 
 Motion · Related transition and animation variables include --arrival, --ease-fade, --indicator-motion, --menu. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 
@@ -22921,7 +22921,7 @@ Expose total size and position even when only a window of records is mounted.
 
 ## Tokens
 
---arrival, --control-height, --ease-fade, --hairline, --hover, --line, --menu, --numeric, --space-2, --text-small
+--arrival, --control-height, --control-radius, --ease-fade, --hover, --menu, --numeric, --space-2, --text-small
 
 Motion · Related transition and animation variables include --arrival, --ease-fade, --menu. See [reduced motion and timing](../../apps/v4/components/artifact/MOTION.md).
 

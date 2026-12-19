@@ -111,6 +111,7 @@
     background-color: var(--fog);
   }
   .am-segment-face {
+    border-radius: inherit;
     position: absolute;
     inset: 0;
     padding-inline: var(--control-gap);

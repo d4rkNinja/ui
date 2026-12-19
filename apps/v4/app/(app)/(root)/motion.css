@@ -179,7 +179,7 @@
 }
 .motion-page .mp-hero-copy {
   padding: var(--space-12);
-  background: linear-gradient(90deg, var(--hero-ground)ef, var(--hero-ground)88 38%, transparent 75%);
+  background: var(--hero-shade);
 }
 .motion-page .mp-byline {
   font: 500 var(--text-body) var(--font-primary);
@@ -236,7 +236,7 @@
   border-radius: var(--sheet-radius);
   padding: var(--card-pad);
 }
-.motion-page .mp-samples .am-track { height: var(--space-1); border-radius: var(--radius-pill); background: var(--line); }
+.motion-page .mp-samples .am-track { height: var(--space-1); border-radius: var(--radius-1); background: var(--line); }
 .motion-page .mp-samples .am-track > span { position: absolute; height: 100%; background: var(--ink); border-radius: inherit; }
 .motion-page .mp-samples .am-ticks { display: none; }
 .motion-page .mp-samples .am-thumb { clip-path: none; background: var(--ink); width: var(--icon); height: var(--icon); border-radius: var(--radius-round); }
@@ -386,7 +386,7 @@ body:has(.motion-page .rm-instant) :is(.am-veil, .am-panel, .am-panel *) { anima
   min-width: var(--home-menu-width);
   padding: var(--space-2);
   box-shadow: var(--menu-shadow);
-  border-radius: var(--radius-2);
+  border-radius: var(--radius-3);
   background-color: var(--color-canvas);
   color: var(--color-text);
   transform-origin: top left;
@@ -455,7 +455,7 @@ body:has(.motion-page .rm-instant) :is(.am-veil, .am-panel, .am-panel *) { anima
 .motion-page .mp-card p { color: var(--color-text-muted); }
 .motion-page .mp-pill {
   align-self: flex-start;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-1);
   padding: var(--space-1) var(--space-3);
   font-size: var(--text-small);
   font-weight: 500;
@@ -469,7 +469,7 @@ body:has(.motion-page .rm-instant) :is(.am-veil, .am-panel, .am-panel *) { anima
 .motion-page .mp-chip {
   min-height: var(--home-touch);
   padding: 0 var(--space-4);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-1);
   background-color: var(--control-tint);
   color: var(--color-text);
   font-family: var(--font-primary);
@@ -527,7 +527,7 @@ body:has(.motion-page .rm-instant) :is(.am-veil, .am-panel, .am-panel *) { anima
   height: var(--home-badge);
   display: grid;
   place-items: center;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-1);
   background-color: var(--color-surface-alt);
   color: var(--color-accent-text);
 }
@@ -543,7 +543,7 @@ body:has(.motion-page .rm-instant) :is(.am-veil, .am-panel, .am-panel *) { anima
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   width: 100%;
-  border-radius: var(--radius-2);
+  border-radius: var(--radius-3);
   background-color: var(--control-tint);
   padding: var(--space-1);
 }
@@ -558,6 +558,7 @@ body:has(.motion-page .rm-instant) :is(.am-veil, .am-panel, .am-panel *) { anima
   transition: transform var(--home-indicator) var(--ease-brand);
 }
 .motion-page .mp-seg button {
+  border-radius: var(--radius-1);
   position: relative;
   z-index: 1;
   min-height: var(--home-touch);
@@ -578,7 +579,7 @@ body:has(.motion-page .rm-instant) :is(.am-veil, .am-panel, .am-panel *) { anima
   padding: 0 var(--space-1);
   display: inline-flex;
   align-items: center;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-1);
   background-color: var(--control-tint);
   cursor: pointer;
   transition: var(--control-transition);
@@ -586,7 +587,7 @@ body:has(.motion-page .rm-instant) :is(.am-veil, .am-panel, .am-panel *) { anima
 .motion-page .mp-switch .mp-thumb {
   width: var(--home-thumb);
   height: var(--home-thumb);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-round);
   background-color: var(--color-text-muted);
   transition-property: transform, background-color;
   transition-duration: var(--home-indicator), var(--hover-time);
@@ -606,11 +607,11 @@ body:has(.motion-page .rm-instant) :is(.am-veil, .am-panel, .am-panel *) { anima
 .motion-page .mp-slider-label { display: flex; justify-content: space-between; width: 100%; font-weight: 500; }
 .motion-page .mp-slider-label output { font-family: var(--font-secondary); color: var(--color-text-muted); }
 .motion-page .mp-frame input[type="range"] { width: 100%; min-height: var(--home-touch); accent-color: var(--color-accent); }
-.motion-page .mp-progress { width: 100%; height: var(--space-2); border-radius: var(--radius-pill); background-color: var(--color-surface-alt); overflow: hidden; }
+.motion-page .mp-progress { width: 100%; height: var(--space-2); border-radius: var(--radius-1); background-color: var(--color-surface-alt); overflow: hidden; }
 .motion-page .mp-progress span {
   display: block;
   height: 100%;
-  border-radius: var(--radius-pill);
+  border-radius: inherit;
   background-color: var(--color-accent);
   transform-origin: left;
   transition: transform var(--button-time) var(--ease-brand);

@@ -34,6 +34,7 @@
 }
 .am-ws-content {
   flex: 1;
+  border-radius: var(--sheet-radius);
   background: var(--paper);
   padding: var(--inset-nested);
 }
@@ -181,8 +182,7 @@
   }
   .am-ws-shell > .am-ws-mobile {
     display: flex;
-    border-radius: 0;
-    border-top: var(--hairline) solid var(--line);
+    border-radius: inherit;
   }
 }
 .am-ws-status {

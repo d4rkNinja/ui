@@ -63,10 +63,10 @@
   gap: var(--gap-related);
   margin-block-start: var(--space-2);
 }
-.am-record-window [data-checked="true"],
+.am-record-window article[data-checked="true"],
+.am-record-window tr[data-checked="true"] > *,
 .am-data-tree [aria-selected="true"] {
   background: var(--selected);
-  box-shadow: inset var(--rule) 0 var(--primary);
 }
 .am-record-window table,
 .am-data-compare table {
@@ -81,6 +81,16 @@
   vertical-align: middle;
   padding: var(--space-2) var(--space-2);
   border-block-end: var(--hairline) solid var(--line);
+}
+.am-record-window tr > :first-child,
+.am-data-compare thead th:first-child {
+  border-start-start-radius: var(--control-radius);
+  border-end-start-radius: var(--control-radius);
+}
+.am-record-window tr > :last-child,
+.am-data-compare thead th:last-child {
+  border-start-end-radius: var(--control-radius);
+  border-end-end-radius: var(--control-radius);
 }
 .am-record-window thead th,
 .am-data-compare thead th {
@@ -98,6 +108,7 @@
   min-height: var(--control-height);
   width: 100%;
   padding-inline-end: var(--space-2);
+  border-radius: var(--control-radius);
 }
 .am-record-window thead [role="separator"] {
   position: absolute;
@@ -107,6 +118,7 @@
   width: var(--space-4);
   background: linear-gradient(var(--line), var(--line)) center / var(--hairline)
     100% no-repeat;
+  border-radius: var(--control-radius);
 }
 .am .am-record-window th[scope="row"] {
   font: inherit;
@@ -175,7 +187,7 @@
   padding-inline: var(--space-2);
   height: var(--control-height);
   box-sizing: border-box;
-  border-bottom: var(--hairline) solid var(--line);
+  border-radius: var(--control-radius);
 }
 .am-data-tree,
 .am-event-log,
@@ -210,7 +222,7 @@
 @media (hover: hover) and (pointer: fine) {
   .am-record-window thead [role="separator"]:hover,
   .am-data-tree li:not([aria-selected="true"]):hover,
-  .am-record-window tr:not([data-checked="true"]):hover,
+  .am-record-window tbody tr:not([data-checked="true"]):hover > *,
   .am-data-list [role="listitem"]:hover {
     background: var(--hover);
   }
@@ -378,10 +390,17 @@
 .am-records[data-layout="compact"] .am-record-window thead th {
   padding-block: var(--space-1);
 }
-.am-records[data-layout="compact"] .am-record-window thead th > button:not(.am-tick) {
+.am-records[data-layout="compact"]
+  .am-record-window
+  thead
+  th
+  > button:not(.am-tick) {
   min-height: auto;
   padding-block: var(--space-1);
 }
-.am-records[data-layout="compact"] .am-record-window td:last-child .am-btn.quiet {
+.am-records[data-layout="compact"]
+  .am-record-window
+  td:last-child
+  .am-btn.quiet {
   white-space: nowrap;
 }

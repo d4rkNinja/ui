@@ -273,6 +273,7 @@
   cursor: grab;
   user-select: none;
   overflow-wrap: anywhere;
+  border-radius: inherit;
 }
 .am-ix-swipe > .am-row .am-stack {
   gap: var(--gap-label);
@@ -320,7 +321,7 @@
   height: var(--space-1);
   background: var(--line);
   overflow: hidden;
-  border-radius: var(--space-1);
+  border-radius: var(--control-radius);
 }
 .am-ix-list i:after {
   display: block;
@@ -340,6 +341,7 @@
   gap: var(--gap-related);
   min-height: var(--control-height);
   font-size: var(--text-small);
+  border-radius: var(--control-radius);
 }
 .am-ix-list button > span {
   display: grid;
@@ -521,6 +523,9 @@
 }
 
 /* Reserve two lines so the action stays put as messages roll. */
-.am-proof .am-grid[data-device] [data-component="empty-state"] .am-ix-roll:is(p) {
+.am-proof
+  .am-grid[data-device]
+  [data-component="empty-state"]
+  .am-ix-roll:is(p) {
   min-block-size: 2lh;
 }

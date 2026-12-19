@@ -38,6 +38,10 @@ The form uses browser GET submission to the current route. In an application, co
 | Depth | Theme elevation and `--menu-shadow` | Keep local controls below veil, panel, popover and toast layers. Use the corresponding `--layer-*` tokens. |
 | Icons | Lucide with `--stroke` | Size controls with `--control-icon`. Hide decorative icons from assistive technology and name icon-only controls. |
 
+## Corners
+
+Set Corners in Creator Studio to change both themes. A sheet uses the full setting and a control uses half. Setting it to zero squares both. Keep filled hover and selected states on the same silhouette as the resting control. Animated fills inherit the parent radius. Round only exposed corners on joined table rows and edge-mounted sheets. Preserve circles that convey function or data, including radio indicators, slider handles, chart points and clock faces.
+
 ## Interaction reference
 
 | Action | Default feedback | Keep immediate |

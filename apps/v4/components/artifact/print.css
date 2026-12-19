@@ -312,11 +312,13 @@
   width: var(--space-2);
 }
 .am-screen-image {
+  border-radius: var(--sheet-radius);
   display: block;
   position: relative;
   max-width: 100%;
 }
 .am-screen-image canvas {
+  border-radius: inherit;
   width: 100%;
   background: var(--ink);
   mask-size: 100% 100%;

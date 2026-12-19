@@ -131,7 +131,7 @@
   background: var(--paper);
   padding: var(--card-pad);
   color: var(--ink);
-  border-radius: var(--control-radius);
+  border-radius: var(--sheet-radius);
   box-shadow: var(--shadow);
 }
 .am-pr-proof .am-row {
@@ -157,6 +157,7 @@
   background: var(--paper);
   font-size: var(--text-small);
   min-width: 0;
+  border-radius: var(--sheet-radius);
 }
 .am-pr-top {
   padding-block: var(--space-2) var(--space-4);

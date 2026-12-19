@@ -4,9 +4,7 @@
   --menu-shadow: 0 var(--space-2) var(--space-6) color-mix(in srgb, var(--color-text) 12%, transparent);
   --control-transition: scale var(--button-time) var(--ease-brand), background-color var(--hover-time) var(--ease-brand), color var(--hover-time) var(--ease-brand);
   --color-accent-hover: color-mix(in srgb, var(--color-accent) 85%, var(--hero-on-media));
-  --radius-2: var(--radius-3);
   --radius-round: 50%;
-  --radius-pill: 999px;
   --space-section: var(--space-10);
   --space-gutter: var(--space-8);
   --space-column: var(--space-10);

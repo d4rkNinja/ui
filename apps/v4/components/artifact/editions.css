@@ -298,20 +298,19 @@
   display: grid;
   justify-items: start;
   gap: var(--gap-related);
-  border-top: var(--rule) solid var(--line);
   padding: var(--space-2);
-  border-radius: 0 0 var(--control-radius) var(--control-radius);
+  border-radius: var(--control-radius);
   text-align: start;
 }
 .am-ed-track button[aria-pressed="true"] {
   background: var(--secondary);
 }
-.am-ed-track button[data-past="true"] {
-  border-color: var(--primary);
-}
 .am-ed-track button[aria-current="step"] {
-  border-color: var(--coral);
   font-weight: var(--weight-bold);
+}
+.am-ed-track button[aria-current="step"] i {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 .am-ed-track i {
   inline-size: var(--space-6);

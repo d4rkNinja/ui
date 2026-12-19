@@ -588,7 +588,7 @@
 .am-collection .icon {
   background: var(--paper);
   color: var(--ink);
-  border-radius: 50%;
+  border-radius: var(--control-radius);
   width: calc(var(--unit) * 11);
   height: calc(var(--unit) * 11);
 }
@@ -597,6 +597,7 @@
   height: var(--space-6);
 }
 .am-collection footer small {
+  border-radius: var(--control-radius);
   background: var(--ink);
   padding: var(--space-1) var(--space-2);
 }
@@ -618,6 +619,7 @@
   margin-top: var(--space-3);
 }
 .am-delta {
+  border-radius: var(--control-radius);
   display: flex;
   align-items: center;
   background: var(--mint);
@@ -658,6 +660,7 @@
   outline-offset: calc(-1 * var(--rule));
 }
 .am-trend output {
+  border-radius: var(--control-radius);
   position: absolute;
   top: calc(-1 * var(--space-3));
   transform: translateX(-50%);
@@ -744,6 +747,9 @@
   width: var(--indicator);
   height: var(--indicator);
   box-shadow: inset 0 0 0 var(--rule) var(--ink);
+}
+.am-tick {
+  border-radius: min(var(--control-radius), calc(var(--control-icon) / 4));
 }
 .am-tick:not([data-state="unchecked"]) {
   background: var(--ink);
@@ -843,6 +849,7 @@
   white-space: nowrap;
 }
 .am-amounts .am-entry:last-child {
+  border-radius: var(--sheet-radius);
   background: var(--paper);
   padding: var(--space-3);
 }
@@ -897,6 +904,7 @@
     display: flex;
   }
   & nav button {
+    border-radius: var(--control-radius);
     padding: var(--space-2);
   }
   @media (hover: hover) and (pointer: fine) {
@@ -1017,6 +1025,8 @@
   background: var(--ink);
 }
 .am-ledger table {
+  border-collapse: separate;
+  border-spacing: 0;
   width: 100%;
   text-align: left;
   font-size: var(--text-regular);
@@ -1033,8 +1043,16 @@
 .am-ledger th:first-child {
   width: calc(var(--unit) * 8.5);
 }
-.am-ledger tr[data-selected="true"] {
+.am-ledger tr[data-selected="true"] > td {
   background: var(--lilac);
+}
+.am-ledger :is(th, td):first-child {
+  border-start-start-radius: var(--control-radius);
+  border-end-start-radius: var(--control-radius);
+}
+.am-ledger :is(th, td):last-child {
+  border-start-end-radius: var(--control-radius);
+  border-end-end-radius: var(--control-radius);
 }
 .am-ledger :is(td, th):nth-child(3) {
   text-align: right;
@@ -1056,6 +1074,7 @@
   letter-spacing: var(--tracking-body);
 }
 .am-usage {
+  border-radius: var(--control-radius);
   display: inline-block;
   width: clamp(calc(var(--unit) * 6.25), 12cqi, calc(var(--unit) * 22.5));
   margin-right: var(--space-2);
@@ -1063,6 +1082,7 @@
   background: var(--line);
 }
 .am-usage i {
+  border-radius: inherit;
   display: block;
   background: var(--ink);
   height: 100%;
@@ -1214,6 +1234,7 @@
   rotate: 45deg;
 }
 .am-chapter [data-state="open"] small {
+  border-radius: var(--control-radius);
   background: var(--acid);
   color: var(--print-ink);
 }
@@ -1336,7 +1357,7 @@
   translate: none;
   max-height: none;
   background: var(--stock);
-  border-radius: 0;
+  border-radius: var(--sheet-radius) 0 0 var(--sheet-radius);
 }
 .am-panel.side .am-stamp {
   align-self: start;
@@ -1499,7 +1520,6 @@
 }
 .am-menulist {
   padding: var(--space-2);
-  border-radius: var(--control-radius);
 }
 .am-menulist .am-option:first-child {
   border: 0;
@@ -1513,7 +1533,6 @@
 .am-context-list {
   background: var(--ink);
   color: var(--paper);
-  border-radius: var(--control-radius);
 }
 .am-context-list .am-option:is([data-highlighted]) {
   color: var(--ink);
@@ -1763,6 +1782,7 @@
   border-radius: var(--control-radius);
 }
 .am-stamp.count {
+  border-radius: var(--control-radius);
   background: var(--ink);
   color: var(--paper);
 }
@@ -1834,6 +1854,7 @@
   background: var(--stock);
 }
 .am-editorial > small {
+  border-radius: var(--control-radius);
   background: var(--acid);
   color: var(--print-ink);
   align-self: start;
@@ -1964,7 +1985,7 @@
   background: var(--line);
   height: var(--space-2);
   overflow: hidden;
-  border-radius: var(--space-2);
+  border-radius: var(--control-radius);
 }
 .am [role="progressbar"].am-track > div {
   height: 100%;
@@ -1976,6 +1997,7 @@
   letter-spacing: var(--tracking-display);
 }
 .am-skeleton {
+  border-radius: var(--sheet-radius);
   height: calc(var(--unit) * 11.25);
   background: radial-gradient(
       currentColor var(--hairline),
@@ -2051,6 +2073,7 @@
   list-style: none;
 }
 .am-trace summary output {
+  border-radius: var(--control-radius);
   float: right;
   font: var(--text-caption) var(--mono);
   padding: var(--space-1) var(--space-2);

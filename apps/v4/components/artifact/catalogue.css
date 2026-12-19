@@ -94,7 +94,8 @@
 }
 .am-ratio [data-radix-aspect-ratio-wrapper] {
   background: var(--stock);
-  border-block: var(--hairline) solid var(--ink);
+  border-radius: var(--sheet-radius);
+  overflow: clip;
 }
 .am-ratio figcaption {
   display: flex;

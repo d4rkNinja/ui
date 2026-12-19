@@ -238,7 +238,7 @@
   text-align: left;
   padding-block: var(--space-3);
   padding-inline: var(--space-1);
-  border-block-start: var(--hairline) solid var(--line);
+  border-radius: var(--control-radius);
 }
 .am-sc-events > button > svg {
   grid-column: 2;
@@ -389,4 +389,3 @@
     }
   }
 }
-

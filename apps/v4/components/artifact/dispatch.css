@@ -35,7 +35,7 @@
   letter-spacing: var(--tracking-tight);
 }
 .am-dp small {
-  font: var(--text-caption) / 1.4 var(--mono);
+  font: var(--text-caption) / var(--leading-body) var(--mono);
   text-transform: uppercase;
   color: var(--gray);
 }

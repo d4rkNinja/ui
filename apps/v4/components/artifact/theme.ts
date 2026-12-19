@@ -269,7 +269,13 @@ export function spacingTokens(t: Theme): Record<string, string> {
     Object.entries(values).map(([name, n]) => [name, n + "px"])
   )
 }
-export function parseTheme(value: unknown) {
+export function parseTheme(input: unknown) {
+  // A design-token export carries the editable preset alongside derived CSS.
+  // Recalculate the latter locally, even when the file includes both modes.
+  const value =
+    input && typeof input === "object" && "preset" in input
+      ? input.preset
+      : input
   const t = JSON.parse(JSON.stringify(defaults)) as Theme
   if (!value || typeof value !== "object") throw Error("Invalid preset")
   for (const key of Object.keys(t) as (keyof Theme)[]) {
@@ -322,7 +328,73 @@ export function variables(t: Theme, dark = false) {
     Linear: "linear",
     Snappy: "cubic-bezier(.16,1,.3,1)",
   }[t.easing]!
+  const em = (n: number) => Number(n.toFixed(4)) + "em"
+  const strength = t.reduced ? 0 : t.feedback / 100
   const v: Record<string, string> = {
+    // Shared foundations and component roles must travel with exported tokens.
+    "scroll-size": "var(--space-3)",
+    "scroll-mark": "var(--space-2)",
+    "scroll-track": "color-mix(in srgb, var(--ink) 8%, var(--paper))",
+    "scroll-thumb":
+      "linear-gradient( var(--coral) 0 var(--scroll-mark), var(--ink) var(--scroll-mark) 100% )",
+    "drawer-width": "calc(16 * var(--control-large))",
+    "popup-width": "calc(10 * var(--control-large))",
+    "calendar-width": "calc(7 * var(--control-large) + 2 * var(--space-4))",
+    "popup-gutter": "var(--space-2)",
+    unit: "0.25rem",
+    "touch-input-size": "1rem",
+    rule: "2px",
+    "mark-small": "calc(var(--unit) / 2)",
+    "mark-medium": "calc(1.5 * var(--unit))",
+    "leading-tight": String(
+      Number(Math.max(1, t.leading / 100 - 0.35).toFixed(2))
+    ),
+    "tracking-tight": em(t.tracking / 100 - 0.045),
+    "tracking-mono": "0.02em",
+    stroke: "1.8",
+    disabled: "0.44",
+    "label-opacity": String(Number((1 - 0.22 * strength).toFixed(3))),
+    "presence-buffer": "calc(1s / 60)",
+    rest: "1",
+    "field-fill": "color-mix(in srgb, var(--ink) 8%, transparent)",
+    "field-hover": "color-mix(in srgb, var(--ink) 12%, transparent)",
+    "field-focus": "var(--paper)",
+    "handle-press": String(1 + strength * 0.05),
+    "compact-scale": String(1 - strength * 0.03),
+    "enter-scale": "var(--compact-scale)",
+    hidden: "0",
+    shift: "var(--space-1)",
+    lift: "var(--space-2)",
+    origin: "center",
+    "indicator-motion": "transform var(--motion) var(--ease)",
+    arrival:
+      "opacity var(--float-time) var(--ease-fade), transform var(--panel-time) var(--ease-enter)",
+    "ink-motion":
+      "color var(--ink-time) var(--ease-fade), background-color var(--ink-time) var(--ease-fade)",
+    feedback:
+      "opacity var(--press) var(--ease), transform var(--press) var(--ease)",
+    "layer-local": "5",
+    "layer-veil": "100",
+    "layer-panel": "110",
+    "layer-popover": "150",
+    "layer-toast": "190",
+    success: "var(--green)",
+    error: "var(--red)",
+    info: "var(--focus)",
+    hover: "color-mix(in srgb, var(--ink) 10%, transparent)",
+    selected: "var(--lilac)",
+    dot: "2px",
+    "mark-large": "calc(2.5 * var(--unit))",
+    indicator: "var(--icon)",
+    "form-width": "52rem",
+    scrim: "#16141950",
+    shade: "#1414141c",
+    "print-ink": "#19191a",
+    "tracking-display": em(t.tracking / 100 - 0.06),
+    "leading-display": String(
+      Number(Math.max(0.98, t.leading / 100 - 0.42).toFixed(2))
+    ),
+    "reduced-motion": t.reduced ? "1" : "0",
     ...c,
     "on-primary": luminance(c.primary) > 0.179 ? "#000000" : "#ffffff",
     "on-accent": luminance(c.accent) > 0.179 ? "#000000" : "#ffffff",
@@ -393,9 +465,9 @@ export function variables(t: Theme, dark = false) {
     "ease-fade": ease,
     "ease-edge": ease,
     "label-time": ms(t.text ? 160 : 0),
-    "label-drop": px((1.5 * t.feedback) / 100),
-    "motion-strength": String(t.feedback / 100),
-    pressed: String(1 - t.feedback * 0.0002),
+    "label-drop": px(1.5 * strength),
+    "motion-strength": String(strength),
+    pressed: String(1 - strength * 0.02),
     press: ms(120),
     release: ms(100),
     fast: ms(t.hover),
@@ -433,18 +505,75 @@ function rule(selector: string, values: Record<string, string>) {
     "\n}"
   )
 }
-export function themeCSS(t: Theme) {
-  return (
-    rule(":root .am, :root .am-veil, :root:has(.am-gallery)", variables(t)) +
-    "\n" +
-    rule(
-      ":root:has(.am[data-dark=true]) .am, :root:has(.am[data-dark=true]) .am-veil, :root:has(.am-gallery[data-dark=true])",
-      variables(t, true)
-    ) +
-    (t.reduced
-      ? "\n.am *, .am, .am-veil, .am *::after, .am *::before {animation:none!important;transition:none!important;scroll-behavior:auto!important}"
-      : "")
+// Keep size aliases scoped. A nested control can override its parent's size
+// without overriding the palette or opting out of coarse-pointer sizing.
+const sizeAliases = {
+  '.am, .am [data-size="medium"]': {
+    "control-height": "var(--control-medium)",
+    "control-pad": "var(--pad-x)",
+    "control-font": "var(--text-small)",
+    "control-icon": "var(--icon-small)",
+    "control-gap": "var(--gap-related)",
+  },
+  '.am[data-size="small"], .am [data-size="small"]': {
+    "control-height": "var(--control-small)",
+    "control-pad": "max(var(--space-1), calc(var(--pad-x) - var(--space-1)))",
+    "control-font": "var(--text-caption)",
+    "control-icon": "calc(var(--icon-small) - var(--rule))",
+    "control-gap": "var(--gap-label)",
+  },
+  '.am[data-size="large"], .am [data-size="large"]': {
+    "control-height": "var(--control-large)",
+    "control-pad": "calc(var(--pad-x) + var(--space-1))",
+    "control-font": "var(--text-regular)",
+    "control-icon": "var(--icon)",
+    "control-gap": "var(--gap-related)",
+  },
+}
+const coarseSelector = ".am, .am[data-size], .am [data-size]"
+const coarseAliases = { "control-height": "var(--control-large)" }
+const sizeCSS = [
+  ...Object.entries(sizeAliases).map(([selector, values]) =>
+    rule(selector, values)
+  ),
+  "@media (pointer: coarse) {" + rule(coarseSelector, coarseAliases) + "}",
+].join("\n")
+
+const lightDefaults = variables(defaults)
+const darkDefaults = new Set(
+  Object.entries(variables(defaults, true))
+    .filter(([name, value]) => lightDefaults[name] !== value)
+    .map(([name]) => name)
+)
+const darkSelector =
+  ":root:has(.am[data-dark=true]) .am, :root:has(.am[data-dark=true]) .am-veil, :root:has(.am-gallery[data-dark=true])"
+const reducedSelector = ".am *, .am, .am-veil, .am *::after, .am *::before"
+export function themeCSS(t: Theme, standalone = false) {
+  const light = variables(t)
+  // A custom theme may use the same pigment in both modes. Explicitly
+  // override the bundled dark defaults even when both colors match.
+  const dark = Object.fromEntries(
+    Object.entries(variables(t, true)).filter(
+      ([key, value]) =>
+        light[key] !== value || (!standalone && darkDefaults.has(key))
+    )
   )
+  return [
+    sizeCSS,
+    rule(
+      standalone
+        ? ".am, .am-veil, :where(:root:has(.am-gallery))"
+        : ":root .am, :root .am-veil, :root:has(.am-gallery)",
+      light
+    ),
+    rule(darkSelector, dark),
+    ...(t.reduced
+      ? [
+          reducedSelector +
+            " {animation:none!important;transition:none!important;scroll-behavior:auto!important}",
+        ]
+      : []),
+  ].join("\n")
 }
 export const install =
   "npm install react@19 react-dom@19 @base-ui/react cmdk embla-carousel-react input-otp lucide-react radix-ui react-day-picker@9 react-resizable-panels@4 sonner vaul"
@@ -475,6 +604,10 @@ export function siteTokens(t: Theme, dark: boolean) {
 }
 export function formats(t: Theme) {
   const css = themeCSS(t)
+  const properties = (values: Record<string, string>) =>
+    Object.fromEntries(
+      Object.entries(values).map(([key, value]) => ["--" + key, value])
+    )
   const mapped = (dark: boolean) => siteTokens(t, dark)
   const json = (v: unknown) => JSON.stringify(v, null, 2)
   return {
@@ -483,6 +616,8 @@ export function formats(t: Theme) {
     "Design tokens": json({
       light: variables(t),
       dark: variables(t, true),
+      sizes: sizeAliases,
+      coarse: coarseAliases,
       preset: t,
     }),
     "Tailwind v4":
@@ -509,20 +644,26 @@ export function formats(t: Theme) {
       css: {
         ...(t.reduced
           ? {
-              ".am *, .am, .am-veil, .am *::after, .am *::before": {
+              [reducedSelector]: {
                 animation: "none!important",
                 transition: "none!important",
                 "scroll-behavior": "auto!important",
               },
             }
           : {}),
-        ":root .am, :root .am-veil": Object.fromEntries(
-          Object.entries(variables(t)).map(([k, v]) => ["--" + k, v])
+        ...Object.fromEntries(
+          Object.entries(sizeAliases).map(([selector, values]) => [
+            selector,
+            properties(values),
+          ])
         ),
-        ":root:has(.am[data-dark=true]) .am, :root:has(.am[data-dark=true]) .am-veil":
-          Object.fromEntries(
-            Object.entries(variables(t, true)).map(([k, v]) => ["--" + k, v])
-          ),
+        "@media (pointer: coarse)": {
+          [coarseSelector]: properties(coarseAliases),
+        },
+        ":root .am, :root .am-veil, :root:has(.am-gallery)": properties(
+          variables(t)
+        ),
+        [darkSelector]: properties(variables(t, true)),
       },
     }),
   }

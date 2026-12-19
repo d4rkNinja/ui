@@ -58,14 +58,14 @@
 .am-studio > aside input[type="text"],
 .am-studio :is(aside, .am-workbench > .am-row) select,
 .am-guide-tools select {
-  padding-inline: var(--space-2);
+  padding-inline: var(--control-pad);
   border-radius: var(--control-radius);
   min-height: var(--control-height);
   background: var(--field-fill);
   border: 0;
   min-width: 0;
   max-width: 100%;
-  font-size: var(--text-small);
+  font-size: var(--control-font);
 }
 .am-tabs-studio {
   display: grid;
@@ -77,28 +77,41 @@
   grid-column: span 3;
 }
 .am-tabs-studio button {
+  position: relative;
+  isolation: isolate;
   grid-column: span 2;
   overflow-wrap: anywhere;
   min-height: var(--control-small);
   padding-inline: var(--space-1);
   border-radius: var(--control-radius);
 }
-.am-tabs-studio button[aria-pressed="true"],
+.am-tabs-studio [data-selection] {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.am-tabs-studio button[aria-pressed="true"] [data-selection],
 .am-group .am-btn.icon[aria-pressed="true"] {
   background: var(--secondary);
 }
 .am-setting {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--gap-related);
-  min-height: var(--space-6);
+  min-height: var(--control-small);
 }
 .am-setting label {
-  flex: none;
+  flex: 0 1 auto;
+  overflow-wrap: anywhere;
   min-width: 34%;
   margin-inline-end: auto;
 }
 .am-setting input {
+  min-width: 0;
+  flex: 1 1 4em;
   accent-color: var(--primary);
 }
 .am-setting input:is([type="checkbox"], [type="color"]) {
@@ -125,15 +138,15 @@
   display: grid;
   place-items: center;
   border-radius: var(--control-radius);
-  min-width: var(--space-6);
-  min-height: var(--space-6);
+  min-width: var(--control-small);
+  min-height: var(--control-small);
   color: var(--gray);
 }
 .am-setting button:hover {
   background: var(--fog);
 }
 .am-setting button svg.lucide {
-  width: var(--space-3);
+  width: var(--control-icon);
 }
 .am-setting output {
   min-width: 3ch;
@@ -335,7 +348,7 @@
 }
 .am-density-presets button {
   min-height: var(--control-small);
-  padding-inline: var(--space-2);
+  padding-inline: var(--control-pad);
   border-radius: var(--control-radius);
   cursor: pointer;
 }

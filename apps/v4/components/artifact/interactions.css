@@ -30,7 +30,7 @@
   padding-block: var(--space-1);
 }
 .am-ix-counter {
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: var(--numeric);
   display: inline-flex;
   font-family: var(--number-font);
   letter-spacing: var(--tracking-tight);

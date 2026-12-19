@@ -1,52 +1,48 @@
-.motion-page {
-  --control-tint: color-mix(in srgb, var(--color-text) 9%, var(--color-canvas));
-  --control-hover: color-mix(in srgb, var(--color-text) 15%, var(--color-canvas));
-  --menu-shadow: 0 var(--space-2) var(--space-6) color-mix(in srgb, var(--color-text) 12%, transparent);
-  --control-transition: scale var(--button-time) var(--ease-brand), background-color var(--hover-time) var(--ease-brand), color var(--hover-time) var(--ease-brand);
-  --color-accent-hover: color-mix(in srgb, var(--color-accent) 85%, var(--hero-on-media));
+.motion-page,
+.motion-page :is(.mp-stage-dark, .mp-hero) {
+  --control-tint: color-mix(in srgb, var(--ink) 9%, var(--paper));
+  --control-hover: color-mix(in srgb, var(--ink) 15%, var(--paper));
+  --control-transition: scale var(--press) var(--ease), background-color var(--ink-time) var(--ease), color var(--ink-time) var(--ease);
+  --color-accent-hover: color-mix(in srgb, var(--accent) 85%, var(--hero-on-media));
   --radius-round: 50%;
-  --space-section: var(--space-10);
-  --space-gutter: var(--space-8);
-  --space-column: var(--space-10);
+  --space-section: calc(2 * var(--gap-section));
+  --space-gutter: calc(var(--gap-section) + var(--layout-gap));
+  --space-column: calc(2 * var(--gap-section));
+  --page-control: var(--control-medium);
+  --home-pad: calc(var(--pad-x) + var(--space-1));
+  --home-heading-tracking: calc(var(--tracking-body) - 0.03em);
+  --home-heading-leading: max(1.04, calc(var(--leading-body) - 0.34));
+  --home-subheading-leading: max(1.1, calc(var(--leading-body) - 0.2));
+  --home-travel: calc(var(--gap-group) * var(--motion-strength));
+  --home-enter: calc(2 * var(--float-time));
+  --home-instant: 0ms;
+  --home-action: max(var(--nav-height), calc(var(--control-medium) + var(--space-1)));
+  --home-badge: calc(var(--control-large) + var(--space-3));
+  --home-icon-large: calc(var(--icon) * 1.5);
+  --home-switch: calc(var(--control-large) + var(--space-2));
+  --home-thumb: calc(var(--control-large) - var(--space-4));
+  --home-column: 82.5rem;
+  --home-wide-copy: 42rem;
+  --home-copy: 34rem;
+  --home-summary: 24rem;
+  --home-stage-width: 32.5rem;
+  --home-stage-height: calc(8 * var(--control-large));
+  --home-menu-width: min(100%, calc(6 * var(--control-medium)));
+  --home-example-width: calc(3 * var(--control-large));
+  --home-context-offset: calc(var(--home-example-width) + var(--space-3));
+  --home-frame-tall: calc(4 * var(--control-large) - var(--space-2));
+  --home-frame-small: calc(3 * var(--control-large) - var(--space-1));
+  --home-dialog-stage: var(--field-width);
+  --home-faq-stage: calc(4 * var(--control-large) + var(--space-2));
+  /* Keep contrast against the fixed dark ring artwork across presets. */
   --hero-on-media: white;
-  --home-rise: 14px;
-  --home-proof-rise: 10px;
   --hero-ground: #050605;
   --hero-ink: #fafbf8;
   --hero-shade: linear-gradient(90deg, #050605ef, #05060588 38%, transparent 75%);
-  --hero-title: clamp(28px, 3.6vw, 48px);
+  --hero-title: clamp(var(--text-large), 3.6vw, calc(1.35 * var(--text-masthead)));
   --hero-shade-small: #0007;
   --hero-secondary: #ffffff26;
   --hero-secondary-hover: #ffffff38;
   --hero-play: #0006;
   --hero-play-hover: #000c;
-  --home-enter: 400ms;
-  --home-stagger: 40ms;
-  --home-proof-enter: 320ms;
-  --home-proof-ink: 200ms;
-  --home-indicator: 180ms;
-  --home-expand: 220ms;
-  --home-instant: 1ms;
-  --home-touch: 44px;
-  --home-action: 36px;
-  --home-badge: 56px;
-  --home-icon: 16px;
-  --home-icon-large: 24px;
-  --home-switch: 52px;
-  --home-thumb: 28px;
-  --home-rule: 2px;
-  --home-column: 1320px;
-  --home-stage-width: 520px;
-  --home-stage-height: 352px;
-  --home-menu-width: 180px;
-  --home-example-width: 132px;
-  --home-context-offset: 144px;
-  --home-frame-tall: 168px;
-  --home-frame-small: 128px;
-  --home-dialog-stage: 212px;
-  --home-faq-stage: 184px;
-}
-
-.motion-page :is(.mp-stage-dark, .mp-hero) {
-  --color-accent-hover: color-mix(in srgb, var(--color-accent) 85%, var(--hero-on-media));
 }

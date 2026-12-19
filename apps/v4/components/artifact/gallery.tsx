@@ -1,6 +1,12 @@
 "use client"
 
-import { useCallback, useEffect, useState, type ReactNode } from "react"
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useState,
+  type ReactNode,
+} from "react"
 import {
   ArrowUpRight,
   Check,
@@ -56,7 +62,7 @@ import {
 import { Analytics, Calendar, DatePicker, Ledger } from "./data"
 import { Print } from "./graphics"
 import { swatches } from "./metrics"
-import { arriveCollection } from "./motion"
+import { arriveCollection, stopMotion } from "./motion"
 import {
   CodeBlock,
   Comparison,
@@ -88,7 +94,7 @@ import {
   Split,
   Tray,
 } from "./surfaces"
-import { themeCSS } from "./theme"
+import { themeCSS, type Theme } from "./theme"
 
 const inks = Object.keys(swatches)
 const rows = inks.map((name, i) => ({
@@ -366,12 +372,12 @@ function Draft() {
     </div>
   )
 }
-function Foundations() {
+function Foundations({ theme }: { theme: Theme }) {
   return (
     <section className="am-grid">
       <div className="am-cell">
         <h3>01 / Pigments</h3>
-        {["ink", "coral", "orange", "green", "acid"].map((x) => (
+        {["ink", "primary", "secondary", "accent", "focus"].map((x) => (
           <div className="am-row" key={x}>
             <i
               style={{
@@ -384,9 +390,9 @@ function Foundations() {
       </div>
       <div className="am-cell">
         <small>02 / Typography</small>
-        <h2>Geist Sans</h2>
-        <p>Editorial headings and interface text.</p>
-        <kbd>Geist Mono · 0123456789</kbd>
+        <h2>{theme.heading}</h2>
+        <p>{theme.body} · Interface text</p>
+        <kbd>{theme.mono} · 0123456789</kbd>
       </div>
       <div className="am-cell">
         <small>03 / Halftone</small>
@@ -440,6 +446,9 @@ function deferOffscreen(grid: HTMLDivElement | null) {
 
 export function Gallery() {
   const editor = useThemeEditor()
+  useLayoutEffect(() => {
+    if (editor.theme.reduced) stopMotion()
+  }, [editor.theme.reduced])
   const { dark, switchTheme } = useColorMode()
   const [list, layout] = useState(false),
     [group, filter] = useState(0),
@@ -1021,7 +1030,11 @@ export function Gallery() {
     })),
   ]
   return (
-    <main className="am am-gallery" data-dark={dark}>
+    <main
+      className="am am-gallery"
+      data-dark={dark}
+      data-reduced-motion={editor.theme.reduced || undefined}
+    >
       <style>{themeCSS(editor.theme)}</style>
       <header className="am-topbar">
         <div className="am-wrap am-row">
@@ -1155,7 +1168,7 @@ export function Gallery() {
             <Proofs key={route} id={route} />
           ) : guide ? (
             <>
-              <Foundations />
+              <Foundations theme={editor.theme} />
               <MotionExamples />
               <Sizing />
             </>

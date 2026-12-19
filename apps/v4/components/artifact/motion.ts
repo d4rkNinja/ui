@@ -14,6 +14,38 @@ export const motion = {
   stack: { stiffness: 500, mass: 1, dampingRatio: 1 },
 } as const
 
+export function prefersReducedMotion(node: Element) {
+  return (
+    matchMedia(motion.reduced).matches ||
+    getComputedStyle(node).getPropertyValue("--reduced-motion").trim() === "1"
+  )
+}
+
+// CSS cannot interrupt Web Animations already running on a portal or a label.
+// Track only animations started by this library, never the host application's.
+const running = new Set<Animation>()
+let preference: MediaQueryList | undefined
+export function stopMotion() {
+  for (const animation of running) animation.cancel()
+}
+
+function track(animation: Animation) {
+  if (!preference) {
+    preference = matchMedia(motion.reduced)
+    preference.addEventListener("change", stopMotion)
+  }
+  running.add(animation)
+  const release = () => {
+    running.delete(animation)
+    if (!running.size) {
+      preference?.removeEventListener("change", stopMotion)
+      preference = undefined
+    }
+  }
+  animation.finished.then(release, release)
+  return animation
+}
+
 // Sample a critically damped response on stack changes. WAAPI plays the transform on
 // each title, independently of the viewport's dismissal and swipe transforms.
 const { stiffness, mass, dampingRatio } = motion.stack
@@ -23,8 +55,9 @@ function remaining(seconds: number) {
   return (1 + t) * Math.exp(-t)
 }
 function milliseconds(style: CSSStyleDeclaration, token: string) {
+  if (style.getPropertyValue("--reduced-motion").trim() === "1") return 0
   const time = style.getPropertyValue(token).trim()
-  return parseFloat(time) * (time.endsWith("ms") ? 1 : 1000)
+  return (parseFloat(time) || 0) * (time.endsWith("ms") ? 1 : 1000)
 }
 // Radix reconnects the viewport ref on each render. Keep measurements
 // with the surviving DOM nodes across these observer replacements.
@@ -59,7 +92,7 @@ export function watchStack(viewport: HTMLElement | null) {
         const weight = (remaining((duration * i) / 20000) - end) / (1 - end)
         return { transform: "translateY(" + delta * weight + "px)" }
       })
-      active.set(label, label.animate(frames, { duration }))
+      active.set(label, track(label.animate(frames, { duration })))
     }
   })
   observer.observe(viewport)
@@ -98,18 +131,20 @@ export function bindActionText(label: HTMLSpanElement | null) {
         ? { transform: style.transform, opacity: style.opacity, easing }
         : rest
     feedback?.cancel()
-    feedback = label.animate(
-      [
-        start,
-        {
-          transform: "translateY(var(--label-drop))",
-          opacity: "var(--label-opacity)",
-          offset: 0.38,
-          easing,
-        },
-        rest,
-      ],
-      { duration }
+    feedback = track(
+      label.animate(
+        [
+          start,
+          {
+            transform: "translateY(var(--label-drop))",
+            opacity: "var(--label-opacity)",
+            offset: 0.38,
+            easing,
+          },
+          rest,
+        ],
+        { duration }
+      )
     )
   }
   target.addEventListener("pointerdown", press)
@@ -345,7 +380,7 @@ function morphPanel(
     ],
     { duration, easing }
   )
-  return animation
+  return track(animation)
 }
 
 // Read the actual in-flight position before a move, then let React commit the
@@ -359,24 +394,62 @@ function runMotion(
   easing: string,
   delay = 0
 ) {
-  const media = matchMedia(motion.reduced)
-  if (!duration || media.matches || !node.animate) return
-  const animation = node.animate(frames, {
-    duration,
-    easing,
-    delay,
-    fill: delay ? "backwards" : "none",
-  })
+  if (!duration || matchMedia(motion.reduced).matches || !node.animate) return
+  const animation = track(
+    node.animate(frames, {
+      duration,
+      easing,
+      delay,
+      fill: delay ? "backwards" : "none",
+    })
+  )
   moving.set(node, animation)
   const stop = () => animation.cancel()
-  media.addEventListener("change", stop)
   const release = () => {
-    media.removeEventListener("change", stop)
     if (moving.get(node) === animation) moving.delete(node)
   }
   animation.finished.then(release, release)
   return stop
 }
+// Move the background only. When switching rows, fade at the destination
+// so the indicator never crosses unrelated choices.
+export function useSelectionMotion(selection: string) {
+  const group = useRef<HTMLDivElement>(null)
+  const previous = useRef<HTMLElement | null>(null)
+  useLayoutEffect(() => {
+    const next = group.current?.querySelector<HTMLElement>(
+      '[aria-pressed="true"] > [data-selection]'
+    )
+    const last = previous.current
+    previous.current = next ?? null
+    if (!next || !last || next === last) return
+    const from = last.getBoundingClientRect()
+    moving.get(last)?.cancel()
+    if (
+      next.parentElement?.matches(":focus-visible") ||
+      prefersReducedMotion(next)
+    )
+      return
+    const to = next.getBoundingClientRect()
+    if (!to.width || !from.width) return
+    const style = getComputedStyle(next)
+    const slide =
+      Math.abs(from.top - to.top) < 1 && Math.abs(from.width - to.width) < 2
+    runMotion(
+      next,
+      [
+        slide
+          ? { transform: `translateX(${from.left - to.left}px)` }
+          : { opacity: 0, transform: "translateY(var(--shift))" },
+        { opacity: 1, transform: "none" },
+      ],
+      milliseconds(style, "--motion"),
+      style.getPropertyValue("--ease-move").trim()
+    )
+  }, [selection])
+  return group
+}
+
 export function useReorderMotion(
   root: RefObject<HTMLElement | null>,
   selector: string

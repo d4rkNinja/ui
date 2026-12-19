@@ -11,16 +11,17 @@ import { Button, Lever, Scale, Segments } from "@/components/artifact/controls"
 
 import { SegmentedMeasurement } from "@/components/artifact/impressions"
 import { useColorMode, useStoredTheme } from "@/components/artifact/stored-theme"
-import { spacingTokens, themeCSS, variables, type Theme } from "@/components/artifact/theme"
+import { stopMotion } from "@/components/artifact/motion"
+import { themeCSS, variables } from "@/components/artifact/theme"
 
 import "@/components/pixelcn-fonts.css"
 import "@/components/artifact/artifact.css"
 import { InkRings } from "./ink-rings"
 import "./motion.css"
 
-const EASE = "cubic-bezier(0.22, 0.61, 0.36, 1)"
-
-function installReferenceReveals(root: HTMLElement) {
+function installReferenceReveals(root: HTMLElement, tokens: Record<string, string>) {
+  const distance = Number.parseFloat(tokens["gap-group"]) * Number(tokens["motion-strength"])
+  const duration = Number.parseFloat(tokens["float-time"])
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)")
   const animations = new Map<Element, Animation>()
   let active = true
@@ -49,7 +50,7 @@ function installReferenceReveals(root: HTMLElement) {
               else animations.get(element)?.play()
             }
           },
-          { threshold: 0, rootMargin: "0px 0px 96px 0px" }
+          { threshold: 0, rootMargin: "0px 0px " + tokens["space-24"] + " 0px" }
         )
       : undefined
   const stop = () => {
@@ -76,16 +77,16 @@ function installReferenceReveals(root: HTMLElement) {
     const type = (element as HTMLElement).dataset.reveal
     const transform =
       type === "media"
-        ? "scale(0.98)"
+        ? "scale(" + tokens.pressed + ")"
         : type === "slide"
-          ? "translateX(-12px)"
-          : "translateY(12px)"
+          ? "translateX(-" + distance + "px)"
+          : "translateY(" + distance + "px)"
     const animation = element.animate(
       [
         { opacity: 0, transform },
         { opacity: 1, transform: "none" },
       ],
-      { duration: 320, easing: EASE, fill: "backwards" }
+      { duration, easing: tokens.ease, fill: "backwards" }
     )
     animation.pause()
     animation.onfinish = () => finish(element)
@@ -233,7 +234,7 @@ function MicroDemos() {
           <p className="mp-frame-note" aria-live="polite">{presses} {presses === 1 ? "press" : "presses"}</p>
         </div>
         <h3>Press and release</h3>
-        <p>Hold the button to see it shrink by 2%. Release it to update the count.</p>
+        <p>Hold the button to try the current press feedback. Release it to update the count.</p>
       </div>
       <div className="mp-micro" data-reveal="media">
         <div className="mp-frame">
@@ -253,7 +254,7 @@ function MicroDemos() {
           </div>
         </div>
         <h3>Selection indicators</h3>
-        <p>Indicators slide to the new selection in 120 to 200ms.</p>
+        <p>Select another option to compare the indicator and the switch.</p>
       </div>
       <div className="mp-micro" data-reveal="media">
         <div className="mp-frame">
@@ -384,61 +385,30 @@ function PrintPreview() {
 }
 
 // The hero and closing panel always sit on dark artwork.
-function pagePalette(theme: Theme, dark: boolean) {
-  const v = variables(theme, dark)
-  return {
-    ...Object.fromEntries(Object.entries(spacingTokens(theme)).map(([key, value]) => ["--" + key, value])),
-    "--text-label": v["text-caption"],
-    "--button-time": v.press,
-    "--hover-time": v["ink-time"],
-    "--menu-time": v["float-time"],
-    "--text-body": v["text-body"],
-    "--text-small": v["text-small"],
-    "--text-h3": v["text-lead"],
-    "--reading-size": v["text-lead"],
-    "--text-h2": v["text-title"],
-    "--text-h1": v["text-large"],
-    "--page-control": v["control-medium"],
-    "--page-primary": v.primary,
-    "--page-on-primary": v["on-primary"],
-    "--color-canvas": v.paper,
-    "--color-surface": v.fog,
-    "--color-surface-alt": v.stock,
-    "--color-text": v.ink,
-    "--color-text-muted": v.gray,
-    "--color-accent": v.accent,
-    "--color-on-accent": v["on-accent"],
-    "--color-accent-text": v.primary,
-    "--color-focus-ring": v.focus,
-    "--font-primary": v["font-sans"],
-    "--font-display": v["font-heading"],
-    "--font-secondary": v.mono,
-    "--radius-1": v["control-radius"],
-    "--radius-3": v["sheet-radius"],
-    "--ease-brand": v.ease,
-    "--ink": v.ink,
-    "--paper": v.paper,
-    "--coral": v.accent,
-  } as React.CSSProperties
+function pagePalette(values: Record<string, string>) {
+  return Object.fromEntries(
+    Object.entries(values).map(([key, value]) => ["--" + key, value])
+  ) as React.CSSProperties
 }
 
 export default function MotionPage() {
   const theme = useStoredTheme()
   const { dark, switchTheme } = useColorMode()
-  const stage = pagePalette(theme, true)
+  const tokens = React.useMemo(() => variables(theme, dark), [theme, dark])
+  const stage = React.useMemo(() => pagePalette(variables(theme, true)), [theme])
   const rootRef = React.useRef<HTMLDivElement>(null)
   const [navOpen, setNavOpen] = React.useState(false)
   const [instant, setInstant] = React.useState(false)
   const [openFaq, setOpenFaq] = React.useState(0)
 
   React.useEffect(() => {
+    if (theme.reduced) return stopMotion()
     if (!rootRef.current) return
-    const cleanup = installReferenceReveals(rootRef.current)
-    return cleanup
-  }, [])
+    return installReferenceReveals(rootRef.current, tokens)
+  }, [theme.reduced, tokens])
 
   return (
-    <div className="motion-page" ref={rootRef} data-dark={dark} style={pagePalette(theme, dark)}>
+    <div className="motion-page" ref={rootRef} data-dark={dark} data-reduced={theme.reduced} style={pagePalette(tokens)}>
       <style>{themeCSS(theme)}</style>
       <header className="mp-header">
         <a href="/" className="mp-word">
@@ -463,7 +433,7 @@ export default function MotionPage() {
         </nav>
       </header>
       <section style={stage} className="mp-hero" id="hero_motion_stage" aria-labelledby="hero-heading">
-        <InkRings />
+        <InkRings reducedMotion={theme.reduced} speed={theme.speed} />
         <div className="mp-hero-copy">
           <p className="mp-byline" data-hero-el>TypeScript and Tailwind CSS</p>
           <h1 id="hero-heading" data-hero-el>Components with<br />motion built in.</h1>
@@ -499,23 +469,23 @@ export default function MotionPage() {
             Shared motion tokens
           </h2>
           <p className="mp-body" data-reveal="rise">
-            Change a timing value once to update every control that uses it. Start with these defaults or adjust them in Creator Studio.
+            Change a timing value once to update every control that uses it. These values follow your Creator Studio settings.
           </p>
           <div className="mp-token-groups">
             <div data-reveal="rise">
               <h3>Durations</h3>
-              <code>--press: 120ms</code>
-              <code>--menu: 160ms</code>
+              <code>--press: {tokens.press}</code>
+              <code>--menu: {tokens.menu}</code>
             </div>
             <div data-reveal="rise">
               <h3>Easing and exit</h3>
-              <code>--ease: cubic-bezier(0.22, 0.61, 0.36, 1)</code>
-              <code>--exit-time: 150ms</code>
+              <code>--ease: {tokens.ease}</code>
+              <code>--exit-time: {tokens["exit-time"]}</code>
             </div>
             <div data-reveal="rise">
               <h3>Origins and travel</h3>
-              <code>--enter-scale: 0.97</code>
-              <code>--shift: 4px</code>
+              <code>--pressed: {tokens.pressed}</code>
+              <code>--space-1: {tokens["space-1"]}</code>
             </div>
           </div>
         </div>
@@ -529,21 +499,21 @@ export default function MotionPage() {
             <div className="mp-timing-row" data-reveal="slide">
               <span className="mp-timing-num">01</span>
               <div>
-                <h3>Micro-interactions, 80 to 120ms</h3>
+                <h3>Button press, {tokens.press}</h3>
                 <p>Button press and release, checkbox marks, switch travel, focus indicators. Fast enough to never delay the click.</p>
               </div>
             </div>
             <div className="mp-timing-row" data-reveal="slide">
               <span className="mp-timing-num">02</span>
               <div>
-                <h3>Compact overlays and menus, 100 to 220ms</h3>
-                <p>Tooltips at 100 to 150ms, dropdowns and popovers at 120 to 180ms, dialogs and larger overlays at 160 to 220ms. Entrances decelerate; exits run shorter.</p>
+                <h3>Menus, {tokens.menu}</h3>
+                <p>The current preset gives floating surfaces {tokens["float-time"]} to enter and {tokens["exit-time"]} to exit.</p>
               </div>
             </div>
             <div className="mp-timing-row" data-reveal="slide">
               <span className="mp-timing-num">03</span>
               <div>
-                <h3>Panels and drawers, 200 to 280ms</h3>
+                <h3>Panels and drawers, {tokens["edge-time"]}</h3>
                 <p>Sheets and drawers travel from their edge while the backdrop fades on the same clock.</p>
               </div>
             </div>

@@ -66,17 +66,19 @@ void main() {
 }
 `
 
-export function InkRings() {
+export function InkRings({ reducedMotion, speed }: { reducedMotion: boolean; speed: number }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const [paused, setPaused] = useState(false)
   const [available, setAvailable] = useState(false)
   const syncPlayback = useRef<() => void>(() => {})
   const pausedRef = useRef(false)
+  const rate = useRef(speed / 100)
 
   useEffect(() => {
-    pausedRef.current = paused
+    rate.current = speed / 100
+    pausedRef.current = paused || reducedMotion
     syncPlayback.current()
-  }, [paused])
+  }, [paused, reducedMotion, speed])
 
   useEffect(() => {
     const el = canvas.current!
@@ -122,7 +124,7 @@ export function InkRings() {
     }
     function tick(now: number) {
       if (now - last >= 32) {
-        elapsed += Math.min(now - last, 64) / 1000
+        elapsed += (Math.min(now - last, 64) * rate.current) / 1000
         last = now
         draw()
       }
@@ -175,7 +177,7 @@ export function InkRings() {
         aria-hidden="true"
         hidden={!available}
       />
-      {available && (
+      {available && !reducedMotion && (
         <button
           type="button"
           className="mp-playback"

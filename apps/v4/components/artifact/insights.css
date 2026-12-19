@@ -57,7 +57,7 @@
 }
 .am-in-brand {
   font-size: var(--text-heading);
-  font-weight: 600;
+  font-weight: var(--weight-bold);
   letter-spacing: var(--tracking-display);
 }
 .am-in-brand i {

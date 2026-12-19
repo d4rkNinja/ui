@@ -25,7 +25,7 @@ The form uses browser GET submission to the current route. In an application, co
 
 ## Theme ownership
 
-[theme.ts](../../apps/v4/components/artifact/theme.ts) owns default values, presets, export formats and conversions. [tokens.css](../../apps/v4/components/artifact/tokens.css) holds shared component roles above a generated section. Change the theme source and run `node sync-theme.mjs` from that directory. Existing Studio settings can override defaults.
+[theme.ts](../../apps/v4/components/artifact/theme.ts) owns default values, presets, export formats and conversions. [tokens.css](../../apps/v4/components/artifact/tokens.css) is generated from the same definitions as Studio previews and exported themes. Change the theme source and run `node sync-theme.mjs` from that directory. Run `node sync-theme.mjs --check` to detect drift. Studio saves changes locally and synchronizes open tabs. If storage rejects a write, download the theme preset before closing the tab. Both the preset and Design tokens JSON can restore settings. CSS variables, Tailwind v4 and shadcn exports support integration.
 
 | Decision | Primitive or source | Use in components |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ Set Corners in Creator Studio to change both themes. A sheet uses the full setti
 | --- | --- | --- |
 | Press a button | `--press` 120ms, label feedback inside a stable target | Focus, disabled and busy state |
 | Enter a field | `--menu` 160ms for label and surface changes | Caret, typing, error description and focus ring |
-| Open a menu | Shared popup arrival, `--panel-time` 200ms | Keyboard selection and return path |
+| Open a menu | `--float-time` 200ms in and `--exit-time` 150ms out | Keyboard selection and return path |
 | Change navigation | `--ink-motion` uses a 140ms fade | Current item semantics |
 | Reveal a section | First exposure only | Content with reduced motion |
 
@@ -56,4 +56,4 @@ Use the shared reduced-motion path. Keep exported theme timing and portal behavi
 
 ## Updating the reference
 
-Edit the relevant component and its example in the matching spec. From `apps/v4/components/artifact`, run `node usage.mjs` after changing example code, then `node --import tsx generate-reference.mjs`. Edit [guidance.mjs](../../apps/v4/components/artifact/guidance.mjs) to update both the live reference and generated usage guidance. The generator reads the catalogue, server-rendered examples, import signatures and CSS classes. Run `node --import tsx catalogue-test.mjs` to check all initial renders and the primary control contracts without a browser. Related selectors are an index for investigation. They can include shared rules or omit dynamically assembled names. Check inherited styles and nested controls in the linked source. Run `node theme-test.mjs`, `node build.mjs` and `pnpm exec tsc -p tsconfig.artifact.json --noEmit` before publishing.
+Edit the relevant component and its example in the matching spec. From `apps/v4/components/artifact`, run `node usage.mjs` after changing example code, then `node --import tsx generate-reference.mjs`. Edit [guidance.mjs](../../apps/v4/components/artifact/guidance.mjs) to update both the live reference and generated usage guidance. The generator reads the catalogue, server-rendered examples, import signatures and CSS classes. Run `node --import tsx catalogue-test.mjs` to check all initial renders and the primary control contracts without a browser. Related selectors are an index for investigation. They can include shared rules or omit dynamically assembled names. Check inherited styles and nested controls in the linked source. From a full workspace, run `node --import tsx theme-storage-test.mjs` and `node --import tsx studio-dom-test.mjs` to exercise storage, editor controls, motion preferences and exports. Run `node theme-test.mjs`, `node build.mjs` and `pnpm exec tsc -p tsconfig.artifact.json --noEmit` before publishing.

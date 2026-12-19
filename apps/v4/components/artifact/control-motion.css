@@ -332,7 +332,7 @@
     }
   }
   .am-scale output {
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: var(--numeric);
     transition: transform var(--menu) var(--ease-enter);
   }
   .am-scale:has(.am-slider:active:not([data-disabled])) output {

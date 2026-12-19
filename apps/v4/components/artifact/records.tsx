@@ -14,7 +14,7 @@ import { NavigationMenu } from "radix-ui"
 import { Stamp } from "./cards"
 import { ActionText, Button, Entry, Radios, type ControlSize } from "./controls"
 import { Bubble, Direction, RemoveRecord } from "./documents"
-import { motion } from "./motion"
+import { prefersReducedMotion } from "./motion"
 import { Portrait } from "./surfaces"
 
 export function Information({
@@ -292,7 +292,7 @@ export function Thread() {
     feed.current?.scrollTo({
       top: feed.current.scrollHeight,
       behavior:
-        pointer && !matchMedia(motion.reduced).matches ? "smooth" : "instant",
+        pointer && !prefersReducedMotion(feed.current) ? "smooth" : "instant",
     })
   }
   return (

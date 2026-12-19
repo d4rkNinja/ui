@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState, type ReactNode } from "react"
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { ArrowDownToLine, Copy, Redo2, RotateCcw, Undo2 } from "lucide-react"
 
 import { RecordsDemo } from "./advanced-data-spec"
@@ -10,9 +10,9 @@ import { DevicePicker } from "./devices"
 import { SegmentedMeasurement } from "./impressions"
 import { FieldMark } from "./impressions-spec"
 import { ReviewDesk } from "./interactions-spec"
-import { usePreviewMotion } from "./motion"
+import { usePreviewMotion, useSelectionMotion } from "./motion"
 import { collectionNames, PreviewIndex } from "./showcase"
-import { themeKey, useStoredTheme } from "./stored-theme"
+import { useStoredValue } from "./stored-theme"
 import {
   defaults,
   formats,
@@ -25,34 +25,49 @@ import {
   type PaletteKey,
   type Theme,
 } from "./theme"
+import {
+  activeTheme,
+  appendTheme,
+  library,
+  readLibrary,
+  readTheme,
+  saveTheme,
+  type History,
+} from "./theme-storage"
 import { WorkspaceDemo } from "./workspace-spec"
 
 export function useThemeEditor() {
-  const saved = useStoredTheme()
-  const [edits, set] = useState<{ items: Theme[]; at: number }>()
+  const source = useStoredValue(activeTheme)
+  const [edits, set] = useState<History & { source: string; error: string }>()
+  // A different snapshot came from outside this editor. Its value starts
+  // a fresh undo stack, even if another tab later restores the old value.
+  if (edits && edits.source !== source) set(undefined)
+  const saved = useMemo(() => readTheme(source), [source])
   const history = edits ?? { items: [saved], at: 0 }
-  const [error, warn] = useState("")
-  function commit(items: Theme[], at: number) {
-    set({ items, at })
-    try {
-      localStorage.setItem(themeKey, JSON.stringify(items[at]))
-      warn("")
-    } catch {
-      warn("Storage unavailable. Export your preset to keep changes.")
-    }
-  }
-  function change(next: Theme) {
-    const items = [...history.items.slice(0, history.at + 1), next].slice(-100)
-    commit(items, items.length - 1)
+  function commit(next: History) {
+    if (history === next) return
+    const source = JSON.stringify(next.items[next.at])
+    const persisted = activeTheme.write(source)
+    set({
+      ...next,
+      source,
+      error: persisted
+        ? ""
+        : "Storage unavailable. Export your preset to keep changes.",
+    })
   }
   return {
     theme: history.items[history.at],
-    change,
-    error,
-    undo: history.at ? () => commit(history.items, history.at - 1) : undefined,
+    change(next: Theme) {
+      commit(appendTheme(history, next))
+    },
+    error: edits?.error ?? "",
+    undo: history.at
+      ? () => commit({ ...history, at: history.at - 1 })
+      : undefined,
     redo:
       history.at < history.items.length - 1
-        ? () => commit(history.items, history.at + 1)
+        ? () => commit({ ...history, at: history.at + 1 })
         : undefined,
   }
 }
@@ -196,8 +211,6 @@ function Setting({
     </div>
   )
 }
-type Saved = { name: string; theme: Theme }
-const library = themeKey + ":saved"
 export function Studio({
   editor,
   dark,
@@ -207,11 +220,10 @@ export function Studio({
   editor: ReturnType<typeof useThemeEditor>
   dark: boolean
 }) {
-  const { theme: t, change, undo, redo } = editor
+  const { theme: t, undo, redo } = editor
   const mode = dark ? "dark" : "light",
     colors = t[mode]
   const [name, rename] = useState("My edition"),
-    [saved, setSaved] = useState<Saved[]>([]),
     [message, notify] = useState(""),
     [device, resize] = useState("Desktop"),
     [scene, select] = useState(initial ?? "Application"),
@@ -219,38 +231,27 @@ export function Studio({
     [format, output] =
       useState<keyof ReturnType<typeof formats>>("Theme preset")
   const [tab, open] = useState<keyof typeof groups | "Export">("Appearance")
-  useEffect(() => {
-    try {
-      const data: Saved[] = JSON.parse(localStorage.getItem(library) ?? "[]")
-      setSaved(
-        data.map((item) => ({
-          name: String(item.name),
-          theme: parseTheme(item.theme),
-        }))
-      )
-    } catch {
-      notify("Saved themes could not be read.")
-    }
-  }, [])
+  const tabs = useSelectionMotion(tab)
+  const source = useStoredValue(library)
+  const { saved, error, unreadable } = useMemo(
+    () => readLibrary(source),
+    [source]
+  )
+  const pendingImport = useRef(0)
+  useEffect(
+    () => () => {
+      pendingImport.current++
+    },
+    [t]
+  )
+  function change(next: Theme) {
+    notify("")
+    editor.change(next)
+  }
   function save(duplicate: boolean) {
-    let title = name.trim() || "Untitled"
-    if (duplicate) {
-      let i = 1
-      while (saved.some((s) => s.name === title + " " + i)) i++
-      title += " " + i
-    }
-    const next = [
-      ...saved.filter((s) => s.name !== title),
-      { name: title, theme: t },
-    ]
-    try {
-      localStorage.setItem(library, JSON.stringify(next))
-      setSaved(next)
-      rename(title)
-      notify("Saved " + title)
-    } catch {
-      notify("Storage full. Download a preset instead.")
-    }
+    const { title, message } = saveTheme(name, t, duplicate)
+    rename(title)
+    notify(message)
   }
   const exports = tab === "Export" ? formats(t) : undefined,
     code = exports?.[format] ?? "",
@@ -302,7 +303,10 @@ export function Studio({
               kind="icon"
               aria-label="Undo"
               disabled={!undo}
-              onClick={undo}
+              onClick={() => {
+                notify("")
+                undo?.()
+              }}
             >
               <Undo2 />
             </Button>
@@ -310,7 +314,10 @@ export function Studio({
               kind="icon"
               aria-label="Redo"
               disabled={!redo}
-              onClick={redo}
+              onClick={() => {
+                notify("")
+                redo?.()
+              }}
             >
               <Redo2 />
             </Button>
@@ -322,9 +329,14 @@ export function Studio({
           onChange={(e) => {
             const value = e.target.value
             const item = saved[Number(value)]
-            change(presets[value] ?? item.theme)
-            rename(presets[value] ? value.slice(5) + " edit" : item.name)
-            notify("")
+            if (!value) return
+            if (presets[value]) {
+              change(presets[value])
+              rename(value.slice(5) + " edit")
+            } else if (item) {
+              change(item.theme)
+              rename(item.name)
+            } else notify("This saved theme is no longer available.")
           }}
         >
           <option value="" disabled>
@@ -362,7 +374,12 @@ export function Studio({
             <Copy />
           </Button>
         </div>
-        <div className="am-tabs-studio">
+        <div
+          ref={tabs}
+          className="am-tabs-studio"
+          role="group"
+          aria-label="Theme settings"
+        >
           {([...Object.keys(groups), "Export"] as (typeof tab)[]).map((k) => (
             <button
               key={k}
@@ -372,13 +389,17 @@ export function Studio({
                 notify("")
               }}
             >
+              <span aria-hidden="true" data-selection="" />
               {k}
             </button>
           ))}
         </div>
         <div role="status">
-          {(editor.error || message) && (
-            <span key={editor.error || message}>{editor.error || message}</span>
+          {editor.error && <span>{editor.error} </span>}
+          {message && <span key={message}>{message}</span>}
+          {!message && error && <span>{error}</span>}
+          {!message && unreadable.length > 0 && (
+            <span>Some saved themes could not be read.</span>
           )}
         </div>
         {tab === "Export" ? (
@@ -417,10 +438,10 @@ export function Studio({
               <small>Install</small>
               <a href="/artifact/source">Download source (.zip) ↗</a>
               <p>
-                Extract into your source directory. Install the dependencies
-                and load Tailwind v4, artifact/artifact.css and your exported
-                CSS in order. Wrap content in .am and set
-                data-dark=&quot;true&quot; for night mode.
+                Extract into your source directory. Install the dependencies and
+                load Tailwind v4, artifact/artifact.css and your exported CSS in
+                order. Wrap content in .am and set data-dark=&quot;true&quot;
+                for night mode.
               </p>
               <pre aria-label="Install command">{install}</pre>
               <Button kind="quiet" onClick={() => copy(install)}>
@@ -530,7 +551,7 @@ export function Studio({
                         value={value}
                         onChange={(e) => update(+e.target.value)}
                       />
-                      <output>{value}</output>
+                      <output htmlFor={id}>{value}</output>
                     </>
                   )}
                 </Setting>
@@ -550,12 +571,24 @@ export function Studio({
                 const file = e.target.files?.[0]
                 e.target.value = ""
                 if (!file) return
+                const request = ++pendingImport.current
+                if (file.size > 100000) {
+                  notify("Preset too large. Choose a file up to 100 KB.")
+                  return
+                }
+                const snapshot = activeTheme.read()
                 try {
-                  if (file.size > 100000) throw Error()
-                  const data = JSON.parse(await file.text())
-                  change(parseTheme(data.preset ?? data))
+                  const text = await file.text()
+                  if (
+                    request !== pendingImport.current ||
+                    activeTheme.read() !== snapshot
+                  )
+                    return
+                  const data = JSON.parse(text)
+                  change(parseTheme(data))
                   notify("Imported preset")
                 } catch {
+                  if (request !== pendingImport.current) return
                   notify(
                     "Invalid preset. Choose a Pixelcn preset or token JSON."
                   )

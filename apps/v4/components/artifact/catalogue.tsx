@@ -8,6 +8,7 @@ import { advancedFormsSpecs } from "./advanced-forms-spec"
 import { Button, Directory, Entry, Finder, type ControlSize } from "./controls"
 import { DatePicker } from "./data"
 import { DevicePicker } from "./devices"
+import { dispatchSpecs } from "./dispatch-spec"
 import { documentSpecs } from "./documents-spec"
 import { editionsSpecs } from "./editions-spec"
 import { InputGroup, NativeSelect } from "./forms"
@@ -19,7 +20,6 @@ import { layerSpecs } from "./layers-spec"
 import { motion } from "./motion"
 import { plateSpecs } from "./plates-spec"
 import { pressSpecs } from "./press-spec"
-import { dispatchSpecs } from "./dispatch-spec"
 import { Reference } from "./reference"
 import { scheduleSpecs } from "./schedule-spec"
 import { slug, type Spec } from "./spec"
@@ -83,6 +83,7 @@ export function observeExample(cell: HTMLDivElement | null) {
   if (
     !cell ||
     !window.IntersectionObserver ||
+    cell.closest("[data-reduced-motion]") ||
     matchMedia(motion.reduced).matches
   )
     return

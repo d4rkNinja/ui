@@ -1,6 +1,10 @@
 /* State transitions retarget on reversal. Radix Presence listens to an
    animationend on the portaled node, so hold it for the exit transition
    without ever driving its visual properties from a restarting keyframe. */
+.am-popup, .am-submenu, .am-hint, .am-nav-layer, .am-panel, .am-veil, .am-tray, .am-toasts > li {
+  --leave-time: var(--exit-time);
+}
+
 @keyframes am-presence {
   from,
   to {
@@ -14,23 +18,11 @@
 ) {
   pointer-events: none;
 }
-/* The expandable beat owns only the independent scale property. Placement
-   transforms and opacity stay on the established layer paths, so collision
-   flips, exit presence, and gesture drawers keep their current behavior. */
-@keyframes am-expand {
-  from {
-    scale: var(--enter-compact, 0.9);
-  }
-  to {
-    scale: 1;
-  }
-}
 .am-popup[data-side],
 .am-hint,
 .am-nav-layer {
-  --enter-scale: var(--compact-scale);
+  --layer-scale: var(--compact-scale);
   --layer-time: var(--float-time);
-  --leave-time: var(--menu);
   --layer-offset: translateY(calc(-1 * var(--shift)));
   transform-origin: var(
     --radix-popper-transform-origin,
@@ -48,7 +40,6 @@
 }
 .am.am-hint {
   --layer-time: var(--fast);
-  --leave-time: var(--press);
 }
 .am-nav-layer {
   transform-origin: top left;
@@ -58,20 +49,18 @@
 }
 .am-panel,
 .am-veil {
-  --enter-scale: var(--compact-scale);
+  --layer-scale: var(--compact-scale);
   --layer-time: var(--panel-time);
-  --leave-time: var(--float-time);
   --layer-offset: translateY(var(--lift));
   transform-origin: var(--origin);
 }
 .am-veil {
   --layer-offset: translateY(0);
-  --enter-scale: var(--rest);
+  --layer-scale: var(--rest);
 }
 .am-palette,
 .am-veil[data-palette] {
   --layer-time: var(--float-time);
-  --leave-time: var(--fast);
   --layer-offset: translateY(var(--shift));
 }
 .am-veil[data-palette] {
@@ -81,9 +70,7 @@
 .am-tray,
 .am-veil[data-edge] {
   --layer-time: var(--edge-time);
-  --leave-time: var(--slow);
-  --enter-scale: var(--rest);
-  --enter-compact: 1;
+  --layer-scale: var(--rest);
   --layer-ease: var(--ease-edge);
 }
 .am-panel.side {
@@ -99,9 +86,8 @@
 }
 .am-toasts > li {
   --layer-time: var(--motion);
-  --leave-time: var(--fast);
   --layer-offset: translateY(var(--lift));
-  --enter-scale: var(--pressed);
+  --layer-scale: var(--pressed);
   transform-origin: bottom right;
 }
 .am-toasts {
@@ -145,10 +131,8 @@
 /* Base UI owns positioner transforms. Only animate the popup so a closing
    positioner cannot cancel its child transition before unmount. */
 .am-submenu {
-  --enter-scale: var(--compact-scale);
+  --layer-scale: var(--compact-scale);
   --layer-time: var(--float-time);
-  --leave-time: var(--menu);
-  --enter-compact: 0.9;
 }
 
 /* Retain the gesture engine's pointer tracking and velocity calculation. */
@@ -194,23 +178,9 @@
   ) {
     opacity: var(--rest);
     transform: none;
-    scale: 1;
     transition:
       transform var(--layer-time) var(--layer-ease, var(--ease-enter)),
       opacity var(--layer-time) var(--ease-fade);
-  }
-  /* Expand the footprint on its own property, after the surface lands.
-     The second scale beat restarts from the rendered frame on reversal. */
-  :is(
-    .am-popup[data-side],
-    .am-submenu,
-    .am-hint,
-    .am-nav-layer,
-    .am-panel,
-    .am-tray
-  ) {
-    animation: am-expand var(--layer-time)
-      var(--layer-ease, var(--ease-enter));
   }
   @starting-style {
     :is(
@@ -224,7 +194,7 @@
       .am-toasts > li
     ) {
       opacity: var(--layer-alpha, var(--hidden));
-      transform: var(--layer-offset) scale(var(--enter-scale));
+      transform: var(--layer-offset) scale(var(--layer-scale));
     }
   }
   :is(
@@ -238,7 +208,7 @@
     .am-toasts > li
   ):is([data-state="closed"], [data-ending-style], [data-starting-style]) {
     opacity: var(--layer-alpha, var(--hidden));
-    transform: var(--layer-offset) scale(var(--enter-scale));
+    transform: var(--layer-offset) scale(var(--layer-scale));
     pointer-events: none !important;
     transition-duration: var(--leave-time);
     transition-timing-function: var(--ease-exit);
@@ -407,7 +377,7 @@
     --layer-time: var(--press);
     --leave-time: var(--release);
     --layer-offset: translateY(0);
-    --enter-scale: var(--rest);
+    --layer-scale: var(--rest);
   }
 }
 .am-tray[data-vaul-drawer][data-state="closed"] {

@@ -105,8 +105,9 @@
 }
 .am-af-number {
   appearance: textfield;
+  font-family: var(--number-font);
   text-align: center;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: var(--numeric);
 }
 .am-af-number::-webkit-inner-spin-button,
 .am-af-number::-webkit-outer-spin-button {

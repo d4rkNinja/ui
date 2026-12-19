@@ -5,7 +5,7 @@ import { ArrowDown, ArrowUp, X } from "lucide-react"
 import { Direction as Reading, Separator as Rule } from "radix-ui"
 
 import { Button, type ControlSize } from "./controls"
-import { motion } from "./motion"
+import { prefersReducedMotion } from "./motion"
 
 // Keep the live record mounted through its own exit. Only its transitions
 // matter here, never an unrelated animation on a descendant or ancestor.
@@ -23,7 +23,7 @@ export function RemoveRecord({
       onClick={async (e) => {
         const record = e.currentTarget.parentElement
         if (!record || record.hasAttribute("data-removing")) return
-        if (e.detail === 0 || matchMedia(motion.reduced).matches) {
+        if (e.detail === 0 || prefersReducedMotion(record)) {
           remove()
           return
         }
@@ -160,7 +160,7 @@ export function MessageScroller({
     feed.current?.scrollTo({
       top: end ? feed.current.scrollHeight : 0,
       behavior:
-        pointer && !matchMedia(motion.reduced).matches ? "smooth" : "instant",
+        pointer && !prefersReducedMotion(feed.current) ? "smooth" : "instant",
     })
   }
   return (

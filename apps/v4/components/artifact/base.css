@@ -74,9 +74,6 @@
     gap: var(--gap-fields);
     align-items: center;
   }
-  & output {
-    font-variant-numeric: tabular-nums;
-  }
   & .am-sr {
     position: absolute;
     clip-path: inset(100%);
@@ -530,8 +527,8 @@
   font: var(--control-font) var(--mono);
 }
 .am-lever[data-state="checked"] {
-  background: var(--coral);
-  color: var(--print-ink);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 .am-lever > span {
   height: 200%;
@@ -800,7 +797,7 @@
   box-shadow: inset 0 0 0 var(--space-1) var(--ink);
 }
 .am [role="radiogroup"] {
-  gap: var(--space-5);
+  gap: var(--gap-section);
   flex-wrap: wrap;
 }
 .am [role="radiogroup"] label {
@@ -891,7 +888,8 @@
 .am-cal {
   position: relative;
   min-width: calc(var(--unit) * 57);
-  font-variant-numeric: tabular-nums;
+  font-family: var(--number-font);
+  font-variant-numeric: var(--numeric);
   font-size: var(--text-regular);
   & table {
     width: 100%;
@@ -913,6 +911,7 @@
     }
   }
   & .rdp-month_caption {
+    font-family: var(--font-heading);
     font-size: clamp(var(--text-heading), 7cqi, var(--text-display));
     letter-spacing: var(--tracking-display);
     line-height: var(--space-8);
@@ -1030,7 +1029,7 @@
   width: 100%;
   text-align: left;
   font-size: var(--text-regular);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: var(--numeric);
 }
 .am-ledger th,
 .am-ledger td {

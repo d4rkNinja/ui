@@ -55,11 +55,6 @@
     )
   );
 }
-.am:is(.am-panel, .am-tray, .am-popup, .am-hint, .am-nav-layer),
-.am-veil,
-.am-toasts > li {
-  --leave-time: var(--exit-time);
-}
 .am-gallery > header nav button {
   min-height: var(--nav-height);
   white-space: nowrap;
@@ -85,7 +80,7 @@
   min-height: calc(var(--nav-height) + var(--space-4));
 }
 .am-brand {
-  font-weight: 600;
+  font-weight: var(--weight-bold);
   letter-spacing: var(--tracking-display);
 }
 .am-brand svg {
@@ -276,7 +271,7 @@
 }
 .am-technical b {
   font-size: var(--text-heading);
-  font-weight: 600;
+  font-weight: var(--weight-bold);
   letter-spacing: 0.08em;
 }
 .am-technical svg {

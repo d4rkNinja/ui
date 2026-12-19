@@ -89,6 +89,15 @@ for (const t of Object.values(presets)) {
   assert.deepEqual(parseTheme(JSON.parse(files["Theme preset"])), t)
   const tokens = JSON.parse(files["Design tokens"])
   assert.deepEqual(parseTheme(tokens.preset), t)
+  assert.deepEqual(parseTheme(tokens), t)
+  for (const mode of ["light", "dark"]) {
+    for (const [name, value] of Object.entries(tokens[mode])) {
+      assert.doesNotMatch(value, /NaN|undefined/, name)
+      for (const [, ref] of value.matchAll(/var\(--([\w-]+)/g)) {
+        assert.ok(Object.hasOwn(tokens[mode], ref), name + " references " + ref)
+      }
+    }
+  }
   const mapped = registryItemSchema.parse(JSON.parse(files.shadcn))
   for (const dark of [true, false]) {
     const mode = dark ? "dark" : "light"

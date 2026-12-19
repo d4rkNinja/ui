@@ -52,7 +52,12 @@ import { Drawer } from "vaul"
 import { ActionText, Button } from "./controls"
 import { Print, Signature } from "./graphics"
 import { placement } from "./metrics"
-import { motion, useExpandableSheet, watchStack } from "./motion"
+import {
+  motion,
+  prefersReducedMotion,
+  useExpandableSheet,
+  watchStack,
+} from "./motion"
 
 export type Surface = { title: string; children: ReactNode; trigger: ReactNode }
 
@@ -504,9 +509,9 @@ export function Slides({
     if (!api) return
     // Embla computes a separate duration for drag momentum. Keep direct
     // manipulation but settle immediately on its chosen slide when reduced.
-    const reduced = matchMedia(motion.reduced)
     const settle = () => {
-      if (reduced.matches) api.scrollTo(api.selectedScrollSnap(), true)
+      if (prefersReducedMotion(api.rootNode()))
+        api.scrollTo(api.selectedScrollSnap(), true)
     }
     api.on("pointerUp", settle)
     return () => {
@@ -562,7 +567,11 @@ export function Slides({
           kind="quiet"
           aria-label="Previous slide"
           disabled={titles.length < 2 || (!loop && !selected)}
-          onClick={(event) => api?.scrollPrev(event.detail === 0)}
+          onClick={(event) =>
+            api?.scrollPrev(
+              event.detail === 0 || prefersReducedMotion(event.currentTarget)
+            )
+          }
         >
           <ArrowLeft />
         </Button>
@@ -572,7 +581,11 @@ export function Slides({
           disabled={
             titles.length < 2 || (!loop && selected === titles.length - 1)
           }
-          onClick={(event) => api?.scrollNext(event.detail === 0)}
+          onClick={(event) =>
+            api?.scrollNext(
+              event.detail === 0 || prefersReducedMotion(event.currentTarget)
+            )
+          }
         >
           <ArrowRight />
         </Button>

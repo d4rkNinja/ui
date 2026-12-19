@@ -70,7 +70,9 @@ function milliseconds(style: CSSStyleDeclaration, token: string) {
 // Prefer the entering surface when rapid reversal briefly mounts two drawers
 // with the same selector: the morph belongs on the open one, never the
 // dismissed twin. getClientRects filters out display:none portals that match
-// the selector but paint nothing.
+// the selector but paint nothing. A closed panel never morphs: without this
+// guard a click that closes the surface (including the trigger toggle)
+// would replay the entrance over the exit and read as a reopen.
 function findPanel(target: ExpandableTarget): HTMLElement | null {
   const selector =
     target === "side"
@@ -82,7 +84,7 @@ function findPanel(target: ExpandableTarget): HTMLElement | null {
   const open = visible.filter(
     (node) => node.getAttribute("data-state") !== "closed"
   )
-  return open[open.length - 1] ?? visible[visible.length - 1] ?? null
+  return open[open.length - 1] ?? null
 }
 
 // Invert the drawer into the trigger rect, then play to identity on the
@@ -203,6 +205,19 @@ export function useExpandableSheet(target: ExpandableTarget) {
   const capture = React.useCallback(
     (trigger: HTMLElement | null) => {
       if (reduce || !trigger || !trigger.isConnected) return
+      // Portal clicks bubble through the React tree, so interior clicks
+      // (toggles, buttons, close) reach the wrapper handler too. Only the
+      // press that opens the surface may start a morph: ignore anything
+      // inside the open panel, and cancel any pending morph so a closing
+      // press cannot replay the entrance over the exit animation.
+      if (
+        trigger.closest(
+          '[data-slot="sheet-content"], [data-slot="drawer-content"]'
+        )
+      ) {
+        pending.current?.cancel()
+        return
+      }
       const box = trigger.getBoundingClientRect()
       if (!box.width || !box.height) return
       pending.current?.cancel()
@@ -240,7 +255,13 @@ export function useExpandableSheet(target: ExpandableTarget) {
             return
           }
           const panel = findPanel(target)
-          if (!panel || !trigger.isConnected) {
+          // Re-check at play time: the press may have closed the surface
+          // (trigger toggle) before these frames ran.
+          if (
+            !panel ||
+            !trigger.isConnected ||
+            panel.getAttribute("data-state") === "closed"
+          ) {
             cancel()
             return
           }
@@ -271,8 +292,18 @@ function Drawer({
       onClickCapture={(event) => {
         // Capture phase: the portal does not exist yet, so only record the
         // trigger rect here. Never preventDefault, never touch Vaul APIs.
+        // Clicks inside the open panel also reach this handler (portals
+        // bubble through React), so only the real trigger may capture.
         const el = event.target instanceof HTMLElement ? event.target : null
-        if (expand) expand(el?.closest("button") ?? el)
+        const trigger = el?.closest("button") ?? el
+        if (
+          expand &&
+          trigger &&
+          !trigger.closest(
+            '[data-slot="sheet-content"], [data-slot="drawer-content"]'
+          )
+        )
+          expand(trigger)
       }}
     >
       <DrawerPrimitive.Root data-slot="drawer" {...props} />

@@ -87,11 +87,15 @@ export function Overlay({
         // Resolve the real button even when the click lands on an icon or
         // label padding inside it. Radix keeps its own trigger/focus/Escape
         // ownership; this only records the rect the hook morphs from.
+        // Portal clicks bubble through the React tree onto this wrapper, so
+        // clicks inside the open panel (toggles, close) must never capture:
+        // only the press that opens the sheet starts a morph.
         const trigger =
           event.target instanceof HTMLElement
             ? (event.target.closest("button") ?? event.target)
             : null
-        if (expand) expand(trigger)
+        if (expand && trigger && !trigger.closest(".am-panel.side"))
+          expand(trigger)
       }
     : undefined
   return (
@@ -143,11 +147,14 @@ export function Tray({ title, children, trigger }: Surface) {
       onClickCapture={(event: SyntheticEvent) => {
         // Same trigger resolution as the sheet: nearest button, else the
         // clicked element itself. Never calls Vaul APIs or preventDefault.
+        // Portal clicks bubble through the React tree onto this wrapper, so
+        // clicks inside the open tray (toggles, close) must never capture:
+        // only the press that opens the tray starts a morph.
         const trigger =
           event.target instanceof HTMLElement
             ? (event.target.closest("button") ?? event.target)
             : null
-        if (expand) expand(trigger)
+        if (expand && trigger && !trigger.closest(".am-tray")) expand(trigger)
       }}
     >
       <Drawer.Root autoFocus>

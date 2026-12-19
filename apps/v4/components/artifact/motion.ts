@@ -176,7 +176,10 @@ type Rect = { x: number; y: number; width: number; height: number }
 // one. Rapid reversal briefly mounts two panels with the same selector; the
 // morph belongs on the open one, never the dismissed twin. `data-state` is
 // the Radix/Vaul lifecycle attribute, and `getClientRects` filters out
-// display:none portals that match the selector but paint nothing.
+// display:none portals that match the selector but paint nothing. A closed
+// panel never morphs: without this guard a click that closes the surface
+// (including the trigger toggle) would replay the entrance over the exit
+// and read as a reopen.
 function findPanel(target: "side" | "tray"): HTMLElement | null {
   const nodes = Array.from(
     document.querySelectorAll<HTMLElement>(
@@ -188,7 +191,7 @@ function findPanel(target: "side" | "tray"): HTMLElement | null {
   const open = visible.filter(
     (node) => node.getAttribute("data-state") !== "closed"
   )
-  return open[open.length - 1] ?? visible[visible.length - 1] ?? null
+  return open[open.length - 1] ?? null
 }
 export function useExpandableSheet(
   target: "side" | "tray"
@@ -271,6 +274,16 @@ export function useExpandableSheet(
   const capture = useCallback(
     (trigger: HTMLElement | null) => {
       if (reduce || !trigger || !trigger.isConnected) return
+      // Portal clicks bubble through the React tree, so interior clicks
+      // (toggles, buttons, close) reach the wrapper handler too. Only the
+      // press that opens the surface may start a morph: ignore anything
+      // inside the open panel, and cancel any pending morph so a closing
+      // press cannot replay the entrance over the exit animation.
+      const panelSelector = target === "side" ? ".am-panel.side" : ".am-tray"
+      if (trigger.closest(panelSelector)) {
+        pending.current?.cancel()
+        return
+      }
       // The trigger commits before the portal exists, so the portal
       // stylesheet is still cold. Read only the trigger rect here and defer
       // every panel measurement until the portaled surface mounts.
@@ -312,7 +325,13 @@ export function useExpandableSheet(
             return
           }
           const panel = findPanel(target)
-          if (!panel || !trigger.isConnected) {
+          // Re-check at play time: the press may have closed the surface
+          // (trigger toggle) before these frames ran.
+          if (
+            !panel ||
+            !trigger.isConnected ||
+            panel.getAttribute("data-state") === "closed"
+          ) {
             cancel()
             return
           }

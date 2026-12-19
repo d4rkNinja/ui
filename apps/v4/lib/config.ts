@@ -18,8 +18,12 @@ export const siteConfig = {
       label: "Docs",
     },
     {
-      href: "/artifact#components",
+      href: "/components-page",
       label: "Components",
+    },
+    {
+      href: "/artifact#components",
+      label: "Library",
     },
     {
       href: "/artifact#studio",

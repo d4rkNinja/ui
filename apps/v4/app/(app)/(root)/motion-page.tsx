@@ -330,7 +330,7 @@ function ComponentShelf({ dark }: { dark: boolean }) {
     <section className="am mp-shelf" data-dark={dark} aria-labelledby="shelf-title">
       <div className="am-row">
         <h2 id="shelf-title">Print controls</h2>
-        <a href="/artifact#components">All components <ArrowUpRight /></a>
+        <a href="/components-page">All components <ArrowUpRight /></a>
       </div>
       <p className="mp-shelf-intro">Change the ink density or paper finish to see the proof update.</p>
       <div className="mp-samples">
@@ -417,7 +417,7 @@ export default function MotionPage() {
           {navOpen ? <X /> : <Menu />}
         </button>
         <nav id="mp-links" aria-label="Main" data-open={navOpen} onClick={() => setNavOpen(false)}>
-          <a href="/artifact#components">Components</a>
+          <a href="/components-page">Components</a>
           <a href="/artifact#studio">Creator Studio</a>
           <a href="#motion_foundation">Motion guide</a>
           <a href="https://github.com/d4rkNinja/ui">GitHub <ArrowUpRight /></a>
@@ -430,7 +430,7 @@ export default function MotionPage() {
           <h1 id="hero-heading" data-hero-el>Components with<br />motion built in.</h1>
           <p className="mp-hero-intro" data-hero-el>Try the controls, adjust the theme and download the source for your React app.</p>
           <div className="mp-hero-actions" data-hero-el>
-            <a className="mp-btn-primary mp-press" href="/artifact#components">Browse components <ArrowRight /></a>
+            <a className="mp-btn-primary mp-press" href="/components-page">Browse components <ArrowRight /></a>
             <a className="mp-btn-secondary mp-press" href="/artifact#studio">Creator Studio</a>
           </div>
         </div>

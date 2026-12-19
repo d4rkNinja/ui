@@ -633,86 +633,139 @@ export function Scroll({
     </ScrollArea.Root>
   )
 }
+export type SidebarGroup = { label: string; items: string[] }
+
 export function Sidebar({
   items,
+  groups,
+  label = "Workspace",
+  value,
+  defaultValue,
   defaultCompact = false,
+  compact,
+  onCompactChange,
   counts,
   onChange,
 }: {
-  items: string[]
-  onChange?: (v: string) => void
+  /** Flat list (its own "Sections" disclosure becomes the overflow list). */
+  items?: string[]
+  /** Grouped list. When present, each group is a disclosure section. */
+  groups?: SidebarGroup[]
+  /** Toggle-row label and nav aria-label. */
+  label?: string
+  /** Controlled active item. Falls back to internal state when omitted. */
+  value?: string
+  defaultValue?: string
   defaultCompact?: boolean
+  /** Controlled collapsed state. */
+  compact?: boolean
+  onCompactChange?: (compact: boolean) => void
   counts?: Record<string, number>
+  onChange?: (v: string) => void
 }) {
-  const [active, set] = useState(items[0]),
-    [compact, toggle] = useState(defaultCompact)
+  const all = groups ? groups.flatMap((g) => g.items) : (items ?? [])
+  const [local, setLocal] = useState(defaultValue ?? all[0])
+  const active = value ?? local
+  const [localCompact, toggleLocal] = useState(defaultCompact)
+  const collapsed = compact ?? localCompact
+  const setCompact = (next: boolean) => {
+    toggleLocal(next)
+    onCompactChange?.(next)
+  }
   const [expanded, expand] = useState(false)
-  return (
-    <nav className="am-sidebar" data-compact={compact} aria-label="Workspace">
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(() =>
+    Object.fromEntries((groups ?? []).map((g) => [g.label, true]))
+  )
+  const pick = (x: string) => {
+    setLocal(x)
+    onChange?.(x)
+  }
+  const row = (x: string, i: number) => {
+    const Icon = [Layers, Folder, Box, File][i % 4]
+    return (
       <button
         type="button"
-        onClick={() => toggle(!compact)}
+        key={x}
+        data-sidebar-item={x}
+        title={x}
+        aria-label={counts?.[x] === undefined ? x : x + ", " + counts[x]}
+        aria-current={active === x}
+        onClick={() => pick(x)}
+      >
+        <Icon />
+        <span className="am-rail-label" aria-hidden>
+          <ActionText>{x}</ActionText>
+          {counts?.[x] !== undefined && (
+            <small className="am-stamp id">{counts[x]}</small>
+          )}
+        </span>
+      </button>
+    )
+  }
+  return (
+    <nav className="am-sidebar" data-compact={collapsed} aria-label={label}>
+      <button
+        type="button"
+        onClick={() => setCompact(!collapsed)}
         aria-label="Toggle sidebar"
-        aria-expanded={!compact}
+        aria-expanded={!collapsed}
       >
         <ChevronsLeft />
         <span className="am-rail-label" aria-hidden>
-          <ActionText>Workspace</ActionText>
+          <ActionText>{label}</ActionText>
         </span>
       </button>
-      {items.map((x, i) => {
-        const Icon = [Layers, Folder, Box, File][i % 4]
-        return (
-          <button
-            type="button"
-            key={x}
-            title={x}
-            aria-label={counts?.[x] === undefined ? x : x + ", " + counts[x]}
-            aria-current={active === x}
-            onClick={() => {
-              set(x)
-              onChange?.(x)
-            }}
-          >
-            <Icon />
-            <span className="am-rail-label" aria-hidden>
-              <ActionText>{x}</ActionText>
-              {counts?.[x] !== undefined && (
-                <small className="am-stamp id">{counts[x]}</small>
-              )}
-            </span>
-          </button>
-        )
-      })}
-      <div className="am-disclosure" inert={compact}>
-        <Collapsible.Root
-          className="am-rail-sections"
-          open={expanded}
-          onOpenChange={expand}
-        >
-          <Collapsible.Trigger>
-            <ActionText>Sections</ActionText> <ChevronRight />
-          </Collapsible.Trigger>
-          <Collapsible.Content forceMount inert={!expanded}>
-            <div className="am-disclosure">
-              <div>
-                {items.map((x) => (
-                  <button
-                    type="button"
-                    key={x}
-                    onClick={() => {
-                      set(x)
-                      onChange?.(x)
-                    }}
-                  >
-                    <ActionText>{x}</ActionText>
-                  </button>
-                ))}
-              </div>
+      {groups
+        ? groups.map((group) => (
+            <div className="am-disclosure" key={group.label} inert={collapsed}>
+              <Collapsible.Root
+                className="am-rail-group"
+                open={openGroups[group.label] ?? true}
+                onOpenChange={(open) =>
+                  setOpenGroups((prev) => ({ ...prev, [group.label]: open }))
+                }
+              >
+                <Collapsible.Trigger>
+                  <ActionText>{group.label}</ActionText>
+                  <small>{group.items.length}</small>
+                  <ChevronRight />
+                </Collapsible.Trigger>
+                <Collapsible.Content
+                  forceMount
+                  inert={!(openGroups[group.label] ?? true)}
+                >
+                  <div className="am-disclosure">
+                    <div>{group.items.map((x, i) => row(x, i))}</div>
+                  </div>
+                </Collapsible.Content>
+              </Collapsible.Root>
             </div>
-          </Collapsible.Content>
-        </Collapsible.Root>
-      </div>
+          ))
+        : all.map((x, i) => row(x, i))}
+      {!groups && (
+        <div className="am-disclosure" inert={collapsed}>
+          <Collapsible.Root
+            className="am-rail-sections"
+            open={expanded}
+            onOpenChange={expand}
+          >
+            <Collapsible.Trigger>
+              <ActionText>Sections</ActionText> <ChevronRight />
+            </Collapsible.Trigger>
+            <Collapsible.Content forceMount inert={!expanded}>
+              <div className="am-disclosure">
+                <div>
+                  {all.map((x) => (
+                    <button type="button" key={x} onClick={() => pick(x)}>
+                      <ActionText>{x}</ActionText>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </Collapsible.Content>
+          </Collapsible.Root>
+        </div>
+      )}
     </nav>
   )
 }

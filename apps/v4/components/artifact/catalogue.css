@@ -201,6 +201,20 @@
 .am-gallery > .am-topbar nav [data-route="studio"]::before {
   content: none;
 }
+.am-gallery > .am-topbar nav a[data-route="library"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: max(var(--nav-height), var(--control-height));
+  padding-inline: var(--pad-x);
+  border-radius: var(--control-radius);
+  color: inherit;
+  text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .am-gallery > .am-topbar nav a[data-route="library"]:hover {
+    background: var(--hover);
+  }
+}
 .am-gallery > .am-topbar .am-wrap nav button[aria-current="true"] {
   background: var(--fog);
   color: var(--ink);

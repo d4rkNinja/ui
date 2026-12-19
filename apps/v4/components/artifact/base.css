@@ -1313,6 +1313,27 @@
   border-left: var(--hairline) dotted;
   margin-left: var(--space-5);
 }
+/* Grouped sidebar sections (Sidebar `groups` prop) */
+.am-rail-group > button {
+  font: var(--text-micro) var(--mono);
+  text-transform: uppercase;
+  justify-content: space-between;
+  opacity: 0.72;
+}
+.am-rail-group > button small {
+  margin-inline-start: auto;
+}
+.am-rail-group > button[data-state="open"] svg {
+  rotate: 90deg;
+}
+.am-rail-group > div {
+  border-left: var(--hairline) dotted;
+  margin-left: var(--space-5);
+}
+.am-sidebar button[aria-current="true"] {
+  background: var(--hover);
+  font-weight: var(--weight-medium);
+}
 .am-crumbs {
   flex-direction: column;
   align-items: start;

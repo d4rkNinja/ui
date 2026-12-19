@@ -1081,6 +1081,9 @@ export function Gallery() {
                   <ActionText>{label}</ActionText>
                 </button>
               ))}
+              <a data-route="library" href="/components-page">
+                <ActionText>Component Library</ActionText>
+              </a>
             </nav>
           </div>
           <div className="am-flex">
